@@ -2,22 +2,22 @@
 
 /* ===== DATA ===== */
 const IG = 'https://www.instagram.com/adywasonaroll/';
-const EMAIL = 'adhvikaggarwalgno@gmail.com'; // put your email here, e.g. 'you@example.com'
+const EMAIL = ''; // put your email here, e.g. 'you@example.com'
 const CREDIT = 'CONCEPTUALISED · SHOT · DESIGNED · EDITED BY ADY';
 
 const videos = [
   { slug: '4-raws', n: 'V-001', title: '4 RAWS', cover: 'img/cover-4-raws.jpg', url: '', tag: 'COMING SOON', featured: true },
-  { slug: 'comic-con', n: 'V-002', title: 'COMIC CON', cover: 'img/cover-comic-con.jpg', url: 'https://www.instagram.com/share/BAYbtczjYl' },
-  { slug: 'creativity', n: 'V-003', title: 'CREATIVITY', cover: 'img/cover-creativity.jpg', url: 'https://www.instagram.com/share/_vlcsTGZO', tag: 'WTF STOP WINNER' },
-  { slug: 'jugni-ji', n: 'V-004', title: 'JUGNI JI', cover: 'img/cover-jugni-ji.jpg', url: 'https://www.instagram.com/share/_mzB2jAqj' },
-  { slug: 'touch-the-sky', n: 'V-005', title: 'TOUCH THE SKY', cover: 'img/cover-touch-the-sky.jpg', url: 'https://www.instagram.com/share/_p_K4ObS-', tag: 'SCHOOL ANNUAL DAY · PERSONAL' },
+  { slug: 'comic-con', video: 'video/comic-con.mp4', n: 'V-002', title: 'COMIC CON', cover: 'img/cover-comic-con.jpg', url: 'https://www.instagram.com/share/BAYbtczjYl' },
+  { slug: 'creativity', video: 'video/creativity.mp4', n: 'V-003', title: 'CREATIVITY', cover: 'img/cover-creativity.jpg', url: 'https://www.instagram.com/share/_vlcsTGZO', tag: 'WTF STOP WINNER' },
+  { slug: 'jugni-ji', video: 'video/jugni-ji.mp4', n: 'V-004', title: 'JUGNI JI', cover: 'img/cover-jugni-ji.jpg', url: 'https://www.instagram.com/share/_mzB2jAqj' },
+  { slug: 'touch-the-sky', video: 'video/touch-the-sky.mp4', n: 'V-005', title: 'TOUCH THE SKY', cover: 'img/cover-touch-the-sky.jpg', url: 'https://www.instagram.com/share/_p_K4ObS-', tag: 'SCHOOL ANNUAL DAY · PERSONAL' },
 ];
 const photos = [
-  { src: 'img/photo-1.jpg', alt: 'LIGHT UPON LADDERS' },
-  { src: 'img/photo-2.jpg', alt: 'TEEKHI SABZI' },
-  { src: 'img/photo-3.jpg', alt: 'JAIPUR ALLEYWAYS' },
-  { src: 'img/photo-4.jpg', alt: 'HAWAN OR HAVEN' },
-  { src: 'img/photo-5.jpg', alt: 'ECOLOGICAL' },
+  { src: 'img/photo-1.jpg', alt: 'A wooden ladder lit against black' },
+  { src: 'img/photo-2.jpg', alt: 'Black and white portrait of a vegetable vendor looking over his shoulder' },
+  { src: 'img/photo-3.jpg', alt: 'A narrow shuttered alley with a strip of light' },
+  { src: 'img/photo-4.jpg', alt: 'Flames and sparks rising from a metal fire bowl' },
+  { src: 'img/photo-5.jpg', alt: 'A street sweeper in a green shirt sweeping fallen leaves' },
 ];
 const designs = [
   { src: 'img/design-1.jpg', alt: 'Poster: Creativity. Corporatized.' },
@@ -59,12 +59,15 @@ function vlist() {
 }
 function vdetail(v) {
   const img = `<img src="${v.cover}" alt="Cover frame from ${v.title}" style="width:100%;border:1px solid var(--grey)">`;
+  const media = v.video
+    ? `<video controls playsinline preload="metadata" poster="${v.cover}" src="${v.video}" style="width:100%;border:1px solid var(--grey);background:#000"></video>`
+    : (v.url ? `<a href="${v.url}" target="_blank" rel="noopener">${img}</a>` : img);
   return `<main class="wrap"><a class="back mono" href="#/videography">← VIDEOGRAPHY</a>
   <div class="mono" style="margin-bottom:8px">${v.n} ${tagOf(v)}</div>
   <h1 class="page" style="margin:0 0 24px">${v.title}</h1>
-  ${v.url ? `<a href="${v.url}" target="_blank" rel="noopener">${img}</a>` : img}
+  ${media}
   <p class="mono cap" style="margin-top:12px">${v.n} · ${CREDIT}</p>
-  ${v.url ? `<a class="btn" href="${v.url}" target="_blank" rel="noopener">Watch on Instagram ↗</a>` : `<span class="btn off">Coming soon</span>`}</main>`;
+  ${v.url ? `<a class="btn" href="${v.url}" target="_blank" rel="noopener">Also on Instagram ↗</a>` : `<span class="btn off">Coming soon</span>`}</main>`;
 }
 const plist = () => `<main class="wrap">${head('Photography', pad(photos.length) + ' IMAGES')}<div class="photos">${photos.map(lbBtn).join('')}</div></main>`;
 const dlist = () => `<main class="wrap">${head('Design', pad(designs.length) + ' POSTERS')}<div class="pw">${designs.map(lbBtn).join('')}</div></main>`;
@@ -86,7 +89,7 @@ function bcd() {
   <section>${head('Activities', '')}
   ${competitions.map((c, i) => `<h2 class="mono" style="font-size:14px;margin-bottom:12px">${pad(i + 1)} ${c.title}</h2><div class="ent">${[c.poster, ...c.entries].map(s => `<button data-lb="${s}" style="background:none;border:0;cursor:zoom-in"><img src="${s}" alt="${c.title}" loading="lazy"></button>`).join('')}</div>`).join('')}
   <h2 class="mono" style="font-size:14px;margin-bottom:12px">03 DOUBLE EXPOSURE COLLABORATION</h2>
-  <p style="max-width:62ch;margin-bottom:16px">After a group discussion, two members collaborated on a double-exposure photograph, published on BCD’s Instagram.</p><button data-lb="img/double-exposure.jpg" style="background:none;border:0;cursor:zoom-in"><img src="img/double-exposure.jpg" alt="Double-exposure photograph made by two BCD members" style="max-width:420px;width:100%;border:1px solid var(--grey)"></button></section></main>`;
+  <p style="max-width:62ch;margin-bottom:16px">After a group discussion, two members collaborated on a double-exposure photograph, published on BCD’s Instagram.</p><div class="ph mono">IMAGE TO BE ADDED</div></section></main>`;
 }
 function contact() {
   return `<main class="wrap"><h1 class="page">Contact</h1><div class="mono" style="font-size:16px;line-height:2.2">
