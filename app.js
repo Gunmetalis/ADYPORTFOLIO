@@ -13,11 +13,11 @@ const videos = [
   { slug: 'touch-the-sky', n: 'V-005', title: 'TOUCH THE SKY', cover: 'img/cover-touch-the-sky.jpg', url: 'https://www.instagram.com/share/_p_K4ObS-', tag: 'SCHOOL ANNUAL DAY · PERSONAL' },
 ];
 const photos = [
-  { src: 'img/photo-1.jpg', alt: 'A wooden ladder lit against black' },
-  { src: 'img/photo-2.jpg', alt: 'Black and white portrait of a vegetable vendor looking over his shoulder' },
-  { src: 'img/photo-3.jpg', alt: 'A narrow shuttered alley with a strip of light' },
-  { src: 'img/photo-4.jpg', alt: 'Flames and sparks rising from a metal fire bowl' },
-  { src: 'img/photo-5.jpg', alt: 'A street sweeper in a green shirt sweeping fallen leaves' },
+  { src: 'img/photo-1.jpg', alt: 'LIGHT UPON LADDERS' },
+  { src: 'img/photo-2.jpg', alt: 'TEEKHI SABZI' },
+  { src: 'img/photo-3.jpg', alt: 'JAIPUR ALLEYWAYS' },
+  { src: 'img/photo-4.jpg', alt: 'HAWAN OR HAVEN' },
+  { src: 'img/photo-5.jpg', alt: 'ECOLOGICAL' },
 ];
 const designs = [
   { src: 'img/design-1.jpg', alt: 'Poster: Creativity. Corporatized.' },
