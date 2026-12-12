@@ -86,7 +86,7 @@ function bcd() {
   <section>${head('Activities', '')}
   ${competitions.map((c, i) => `<h2 class="mono" style="font-size:14px;margin-bottom:12px">${pad(i + 1)} ${c.title}</h2><div class="ent">${[c.poster, ...c.entries].map(s => `<button data-lb="${s}" style="background:none;border:0;cursor:zoom-in"><img src="${s}" alt="${c.title}" loading="lazy"></button>`).join('')}</div>`).join('')}
   <h2 class="mono" style="font-size:14px;margin-bottom:12px">03 DOUBLE EXPOSURE COLLABORATION</h2>
-  <p style="max-width:62ch;margin-bottom:16px">After a group discussion, two members collaborated on a double-exposure photograph, published on BCD’s Instagram.</p><div class="ph mono">IMAGE TO BE ADDED</div></section></main>`;
+  <p style="max-width:62ch;margin-bottom:16px">After a group discussion, two members collaborated on a double-exposure photograph, published on BCD’s Instagram.</p><button data-lb="img/double-exposure.jpg" style="background:none;border:0;cursor:zoom-in"><img src="img/double-exposure.jpg" alt="Double-exposure photograph made by two BCD members" style="max-width:420px;width:100%;border:1px solid var(--grey)"></button></section></main>`;
 }
 function contact() {
   return `<main class="wrap"><h1 class="page">Contact</h1><div class="mono" style="font-size:16px;line-height:2.2">
