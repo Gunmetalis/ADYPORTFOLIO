@@ -20,6 +20,7 @@ const photos = [
   { src: 'img/photo-1.jpg', set: 'bw', alt: 'A wooden ladder lit against black' },
   { src: 'img/photo-2.jpg', set: 'bw', alt: 'Black and white portrait of a vegetable vendor looking over his shoulder' },
   { src: 'img/photo-3.jpg', set: 'bw', alt: 'A narrow shuttered alley with a strip of light' },
+  { src: 'img/photo-6.jpg', set: 'bw', alt: 'Black and white portrait with half the face in shadow beside a lattice window' },
   { src: 'img/photo-4.jpg', set: 'color', alt: 'Flames and sparks rising from a metal fire bowl' },
   { src: 'img/photo-5.jpg', set: 'color', alt: 'A street sweeper in a green shirt sweeping fallen leaves' },
   { src: 'img/jaipur-1.jpg', set: 'jaipur', alt: 'A red-lit gateway at night beside a traffic light' },
@@ -55,6 +56,10 @@ const competitions = [
   { title: 'DOG PHOTOGRAPHY COMPETITION', poster: 'img/dog-poster.jpg', entries: ['img/dog-1.jpg', 'img/dog-2.jpg', 'img/dog-3.jpg'] },
   { title: 'CAT PHOTOGRAPHY COMPETITION', poster: 'img/cat-poster.jpg', entries: ['img/cat-1.jpg', 'img/cat-2.jpg', 'img/cat-3.jpg'] },
 ];
+// Music for the player. Upload mp3 files to the audio/ folder, then add one line per track:
+// { title: 'Track name', src: 'audio/track-1.mp3' },
+const TRACKS = [];
+
 const sets = [['bw', 'Black & White'], ['color', 'Colour'], ['jaipur', 'Jaipur']];
 
 /* ===== PAGES ===== */
@@ -64,20 +69,27 @@ const bgw = t => `<div class="bgword" aria-hidden="true"><span>${t}</span></div>
 const head = (t, c) => `<div class="head">${bgw(t)}<h1 class="sr">${t}</h1><span class="mono cap">${c}</span></div>`;
 const tagOf = v => v.tag ? `<span class="tag">${v.tag}</span>` : '';
 
+const SHELVES = {};
+function shelfHTML(id) {
+  const S = SHELVES[id], it = S.items, k = S.i;
+  const tapes = it.map((x, j) => j === k
+    ? `<a class="case" href="${x.href}"><div class="band">VHS · ${x.n}</div><img class="art" src="${x.img}" alt="Cover: ${x.t}"><div class="lbl"><b>${x.t}</b><span class="mono">${x.sub}</span><span class="bars"></span></div></a>`
+    : `<button class="spine c-${x.c}" data-shelf="${id}" data-i="${j}" aria-label="Select ${x.t}"><span class="sn mono">${x.n}</span><span class="st">${x.t}</span><span class="sn mono">▶</span></button>`).join('');
+  return `<div class="shelf"><button class="arr" data-shelf="${id}" data-d="-1" aria-label="Previous tape">←</button>${tapes}<button class="arr" data-shelf="${id}" data-d="1" aria-label="Next tape">→</button></div><p class="mono cap" style="text-align:center">TAPE ${pad(k + 1)} / ${pad(it.length)} — CLICK THE TAPE TO OPEN</p>`;
+}
 function home() {
-  const b = (n, t, c, h, img, nog) => `<a class="block" href="${h}"><span class="mono">${n}</span><div class="im${nog ? ' nog' : ''}"><img src="${img}" alt="" loading="lazy"></div><h2>${t}</h2><span class="mono">${pad(c)} ENTRIES →</span></a>`;
+  SHELVES.home = { i: 0, items: [
+    { t: 'VIDEOGRAPHY', n: '01', sub: pad(videos.length) + ' TAPES', img: videos[2].cover, href: '#/videography', c: 'a' },
+    { t: 'PHOTOGRAPHY', n: '02', sub: pad(photos.length) + ' FRAMES', img: photos[0].src, href: '#/photography', c: 'b' },
+    { t: 'DESIGN', n: '03', sub: pad(designs.length) + ' POSTERS', img: designs[0].src, href: '#/design', c: 'c' }] };
   return `<header class="hero"><h1 class="sr">ADY</h1><canvas id="adycv" aria-hidden="true"></canvas><div class="sub">FILMMAKER · PHOTOGRAPHER · DESIGNER</div><div class="hint mono cap">SCROLL ↓</div></header>
-  <section id="work" class="wrap" style="padding-top:24px"><div class="blocks">
-  ${b('01', 'VIDEOGRAPHY', videos.length, '#/videography', videos[2].cover, true)}
-  ${b('02', 'PHOTOGRAPHY', photos.length, '#/photography', photos[0].src)}
-  ${b('03', 'DESIGN', designs.length, '#/design', designs[0].src)}</div></section>
+  <section id="work" class="wrap" style="padding-top:40px"><span class="lab mono">SECTIONS</span><div id="shelfw-home">${shelfHTML('home')}</div></section>
   <section class="rome"><a href="#/about" aria-label="About ADY"><img src="img/rome.jpg" alt="Poster: Rome wasn’t built in a day, neither will I be. Ady, filmmaker, photographer, designer, in the making."></a></section>
   <section class="wrap" style="padding-top:8px"><a class="bcdbar" href="#/bcd"><b>BCD</b><span class="mono">BUREAU OF CINEMATIC DESIGN</span><strong style="font-size:22px">IDEAS FIND PEOPLE. PEOPLE MAKE THINGS. →</strong></a></section>`;
 }
 function vlist() {
-  const f = videos.find(v => v.featured) || videos[0];
-  const card = (v, big) => `<a class="card${big ? ' big' : ''}" href="#/videography/${v.slug}"><img src="${v.cover}" alt="Cover frame from ${v.title}" loading="lazy"><div class="t">${v.title}</div><div class="mono cap">${v.n} ${tagOf(v)}</div></a>`;
-  return `<main class="wrap">${head('Videography', pad(videos.length) + ' ENTRIES')}<div class="grid2">${card(f, true)}${videos.filter(v => v !== f).map(v => card(v)).join('')}</div></main>`;
+  SHELVES.vid = { i: Math.max(0, videos.findIndex(v => v.featured)), items: videos.map((v, i) => ({ t: v.title, n: v.n, sub: v.tag || 'WATCH', img: v.cover, href: '#/videography/' + v.slug, c: ['a', 'b', 'c'][i % 3] })) };
+  return `<main class="wrap">${head('Videography', pad(videos.length) + ' TAPES')}<div id="shelfw-vid">${shelfHTML('vid')}</div></main>`;
 }
 function vdetail(v) {
   const img = `<img src="${v.cover}" alt="Cover frame from ${v.title}" style="width:100%;border:1px solid var(--grey)">`;
@@ -108,10 +120,13 @@ function about() {
   <p>I’m interested in where storytelling meets visual experiments, and in making things that don’t have to ask permission.</p>
   <p>Creativity should stay personal and experimental, not shaped by formulas or expectations.</p></div>
   <button data-lb="img/rome.jpg" aria-label="View larger: Rome poster"><img src="img/rome.jpg" alt="Poster: Rome wasn’t built in a day, neither will I be. Ady, filmmaker, photographer, designer, in the making."></button></div></div>
+  <section class="wrap"><span class="lab mono" style="margin-top:56px">PIXEL STUDIES</span><div class="dual">
+  <button data-lb="img/pixel-a.png" aria-label="View larger: dithered ladder, pixel study 01"><img src="img/pixel-a.png" alt="Pixel study 01: the ladder photograph dithered into turquoise pixels on dark blue" loading="lazy"><span class="mono">STUDY 01 · THE LADDER</span></button>
+  <button data-lb="img/pixel-alley.png" aria-label="View larger: dithered alley, pixel study 02"><img src="img/pixel-alley.png" alt="Pixel study 02: the alley photograph dithered into turquoise pixels on dark blue" loading="lazy"><span class="mono">STUDY 02 · THE ALLEY</span></button></div></section>
   <div class="band2" style="margin-top:80px"><div class="wrap"><p>Creativity has been corporatized. Take it back.</p><p class="mono" style="margin-top:24px">Expression is not a product.</p></div></div>
   <section class="wrap"><div class="head"><span class="mono">ACHIEVEMENTS</span></div>
-  <div class="ach"><b>DRISHYAM</b><div>Photography competition, JCC College. Winner. <a href="#/photography" style="color:var(--green)">Winning photograph: Teekhi Sabzi ↗</a></div></div>
-  <div class="ach"><b>WTF STOP</b><div>Reel-making competition by Invictus, Sri Guru Gobind Singh College (online). Winner. <a href="#/videography/creativity" style="color:var(--green)">Winning reel: Creativity ↗</a></div></div></section></main>`;
+  <div class="ach"><b>DRISHYAM</b><div>Photography competition, JCC College. Winner. <a href="#/photography" style="color:var(--sea)">Winning photograph: Teekhi Sabzi ↗</a></div></div>
+  <div class="ach"><b>WTF STOP</b><div>Reel-making competition by Invictus, Sri Guru Gobind Singh College (online). Winner. <a href="#/videography/creativity" style="color:var(--sea)">Winning reel: Creativity ↗</a></div></div></section></main>`;
 }
 function bcd() {
   return `<main class="wrap">${bgw('BCD')}<div style="margin-top:24px"><img src="img/bcd-logo.jpg" alt="BCD logo" style="width:200px;margin:0 auto 24px;border:1px solid var(--grey)"><h1 class="page" style="margin:0;font-size:clamp(32px,6vw,72px)">Bureau of Cinematic Design</h1><p class="mono" style="margin-top:12px">IDEAS FIND PEOPLE. PEOPLE MAKE THINGS.</p></div>
@@ -125,8 +140,8 @@ function bcd() {
 }
 function contact() {
   return `<main class="wrap">${bgw('Contact')}<h1 class="sr">Contact</h1><div class="mono" style="font-size:16px;line-height:2.2;margin-top:24px">
-  <div>INSTAGRAM <a href="${IG}" target="_blank" rel="noopener" style="color:var(--green)">@adywasonaroll ↗</a></div>
-  <div>EMAIL ${EMAIL ? `<a href="mailto:${EMAIL}" style="color:var(--green)">${EMAIL}</a>` : '<span class="cap">[TO BE ADDED]</span>'}</div>
+  <div>INSTAGRAM <a href="${IG}" target="_blank" rel="noopener" style="color:var(--sea)">@adywasonaroll ↗</a></div>
+  <div>EMAIL ${EMAIL ? `<a href="mailto:${EMAIL}" style="color:var(--sea)">${EMAIL}</a>` : '<span class="cap">[TO BE ADDED]</span>'}</div>
   <div>OTHER LINKS <span class="cap">[TO BE ADDED]</span></div></div></main>`;
 }
 const footer = () => `<footer class="mono"><span>© ACID TM® — STILL IN THE MAKING.</span><span class="cap">CREATIVITY WITHOUT PERMISSION.</span></footer>`;
@@ -169,11 +184,11 @@ function heroStart() {
     o.globalCompositeOperation = 'source-over';
     ctx.clearRect(0, 0, W, H);
     ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2, fs * 0.007);
-    ctx.strokeStyle = '#B8FF00'; ctx.strokeText('ADY', bx + J.ax, by + J.ay);
-    ctx.globalAlpha = .85; ctx.strokeStyle = '#E8E4DB'; ctx.strokeText('ADY', bx + J.bx, by + J.by); ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#64DBE8'; ctx.strokeText('ADY', bx + J.ax, by + J.ay);
+    ctx.globalAlpha = .9; ctx.strokeStyle = '#FF6D04'; ctx.strokeText('ADY', bx + J.bx, by + J.by); ctx.globalAlpha = 1;
     const dx = burst ? 8 + Math.random() * 10 : 3;
-    ctx.fillStyle = '#8B5CF6'; ctx.fillText('ADY', bx - dx, by);
-    ctx.fillStyle = '#B8FF00'; ctx.fillText('ADY', bx + dx, by);
+    ctx.fillStyle = '#FF6D04'; ctx.fillText('ADY', bx - dx, by);
+    ctx.fillStyle = '#64DBE8'; ctx.fillText('ADY', bx + dx, by);
     ctx.drawImage(off, J.lx, J.ly, W, H);
     if (burst) for (let k = 0; k < 5; k++) {
       const sy = by - bh + Math.random() * bh, sh = 4 + Math.random() * 24;
@@ -245,10 +260,12 @@ function render() {
   heroStart(); fitWords(); startCycle();
   document.querySelectorAll('video').forEach(el => el.addEventListener('error', () => {
     if (el.dataset.failed) return; el.dataset.failed = 1; const s = el.getAttribute('src');
-    el.insertAdjacentHTML('afterend', `<p class="ph mono" style="margin-top:12px">COULD NOT LOAD <a href="${s}" style="color:var(--green)">${s}</a>. CHECK THAT THE video FOLDER IS AT THE TOP OF THE REPOSITORY AND THE FILE NAME MATCHES EXACTLY.</p>`);
+    el.insertAdjacentHTML('afterend', `<p class="ph mono" style="margin-top:12px">COULD NOT LOAD <a href="${s}" style="color:var(--sea)">${s}</a>. CHECK THAT THE video FOLDER IS AT THE TOP OF THE REPOSITORY AND THE FILE NAME MATCHES EXACTLY.</p>`);
   }));
 }
 document.addEventListener('click', e => {
+  const sh = e.target.closest('[data-shelf]');
+  if (sh) { const S = SHELVES[sh.dataset.shelf], n = S.items.length; S.i = sh.dataset.i !== undefined ? +sh.dataset.i : (S.i + +sh.dataset.d + n) % n; document.getElementById('shelfw-' + sh.dataset.shelf).innerHTML = shelfHTML(sh.dataset.shelf); return; }
   const s = e.target.closest('[data-set]');
   if (s) { openLB(photos.filter(p => p.set === s.dataset.set).map(p => p.src), 0); return; }
   const t = e.target.closest('[data-lb]');
@@ -262,3 +279,30 @@ window.addEventListener('hashchange', render);
 window.addEventListener('resize', fitWords);
 if (document.fonts) document.fonts.ready.then(fitWords);
 render();
+
+/* ===== MUSIC PLAYER ===== */
+(function () {
+  const el = document.getElementById('player'); if (!el) return;
+  const au = new Audio(); au.preload = 'none'; let ti = 0, ready = false;
+  const fmt = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
+  el.innerHTML = `<button class="pbtn" aria-label="Open music player"><img class="spin" src="logo.svg" alt=""></button>
+  <div class="pcard" role="region" aria-label="Music player"><div class="ptop"><span class="lab mono" style="margin:0">NOW PLAYING</span><button class="px" aria-label="Close player">✕</button></div>
+  <div class="arch"><img class="spin" src="logo.svg" alt=""></div><div class="pill mono" id="pt">${TRACKS.length ? '' : 'NO TRACKS YET'}</div>
+  <div class="bar" id="pb"><i></i></div><div class="times mono"><span id="pc">0:00</span><span id="pd">0:00</span></div>
+  <div class="ctl"><button id="pp" aria-label="Previous track">‹‹</button><button id="pl" class="big" aria-label="Play">▶</button><button id="pn" aria-label="Next track">››</button></div>
+  <div class="tl">${TRACKS.map((t, i) => `<button data-t="${i}">${pad(i + 1)} ${t.title}</button>`).join('')}</div></div>`;
+  const $ = s => el.querySelector(s);
+  function load(i) { ti = (i + TRACKS.length) % TRACKS.length; au.src = TRACKS[ti].src; ready = true; $('#pt').textContent = TRACKS[ti].title; el.querySelectorAll('.tl button').forEach((b, j) => b.classList.toggle('on', j === ti)); }
+  function toggle() { if (!TRACKS.length) return; if (!ready) load(0); au.paused ? au.play().catch(() => {}) : au.pause(); }
+  au.onplay = () => { el.classList.add('playing'); $('#pl').textContent = '❚❚'; };
+  au.onpause = () => { el.classList.remove('playing'); $('#pl').textContent = '▶'; };
+  au.onended = () => { load(ti + 1); au.play().catch(() => {}); };
+  au.ontimeupdate = () => { $('#pc').textContent = fmt(au.currentTime); $('#pd').textContent = fmt(au.duration); $('#pb i').style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + '%'; };
+  $('#pb').onclick = e => { if (au.duration) au.currentTime = au.duration * (e.offsetX / e.currentTarget.clientWidth); };
+  $('#pl').onclick = toggle;
+  $('#pp').onclick = () => { if (TRACKS.length) { load(ti - 1); au.play().catch(() => {}); } };
+  $('#pn').onclick = () => { if (TRACKS.length) { load(ti + 1); au.play().catch(() => {}); } };
+  el.querySelectorAll('.tl button').forEach(b => b.onclick = () => { load(+b.dataset.t); au.play().catch(() => {}); });
+  $('.pbtn').onclick = () => el.classList.add('open');
+  $('.px').onclick = () => el.classList.remove('open');
+})();

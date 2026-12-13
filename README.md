@@ -33,3 +33,15 @@ Each section (Black & White, Colour, Jaipur) shows one frame that cycles through
 
 ## The ADY letters
 The grainy gradients inside the letters are `img/fill-1.jpg` to `fill-4.jpg` (the `FILLS` list at the top of `app.js`).
+
+## Palette (Black Pearl, Turquoise Sea, Flush Orange)
+Colours are variables at the top of `style.css`: `--pearl` (#04141E), `--sea` (#64DBE8), `--orange` (#FF6D04), `--txt` (#D4F6FA).
+For a green CRT look, change `--sea` to `#B8FF00`.
+
+## Music player
+Upload mp3 files to a folder named `audio` (under 25 MB each), then add a line per track to `TRACKS` in `app.js`:
+`{ title: 'Track name', src: 'audio/track-1.mp3' },`
+Only use music you have the rights to share publicly.
+
+## Logo
+`logo.svg` is the star (vector). It is the favicon, the nav icon and the player icon.
