@@ -11,8 +11,19 @@ Open `app.js`. Everything you change is in the DATA section at the top.
 
 - **Add your email:** set `EMAIL = 'you@example.com'`.
 - **Post 4 RAWS:** in the `4 RAWS` entry, paste the reel link between the quotes after `url:` and delete `tag: 'COMING SOON',`.
-- **Add a video:** upload a cover image to `img/`, then copy one line in `videos` and change the slug, number, title, cover and url.
+- **Add a video:** upload the compressed .mp4 to `video/` (under 25 MB) and a cover to `img/`, then add `video: 'video/name.mp4'` and copy one line in `videos` and change the slug, number, title, cover and url.
 - **Add a photo or poster:** upload to `img/`, then add a line to `photos` or `designs`.
 - **Change a link:** edit the `url` of that video.
 
 On GitHub you can edit any file in the browser with the pencil icon, then press Commit changes. The site updates in about a minute.
+
+## Jaipur photos
+The first 14 are already in. To add more, upload them to `img/`, then in `app.js` add lines inside `photos` like:
+`{ src: 'img/jaipur-1.jpg', set: 'jaipur', alt: 'Describe the photo' },`
+Use `set: 'bw'`, `'color'` or `'jaipur'` to choose the section.
+
+## The ADY letters on the home page
+The work that shows through the letters is the `HERO` list at the top of `app.js`. Add or remove image paths there.
+
+## If a video won't play
+The page now says which file it couldn't find. The `video` folder must sit at the top of the repository, next to `index.html`, and the file names must match exactly (lowercase).
