@@ -57,9 +57,6 @@ const competitions = [
   { title: 'CAT PHOTOGRAPHY COMPETITION', poster: 'img/cat-poster.jpg', entries: ['img/cat-1.jpg', 'img/cat-2.jpg', 'img/cat-3.jpg'] },
 ];
 
-// Music for the player. Upload mp3 files to the audio/ folder, then add one line per track:
-// { title: 'Track name', src: 'audio/track-1.mp3' },
-const TRACKS = [];
 
 const sets = [
   ['bw', 'Black & White'],
@@ -153,6 +150,7 @@ function home() {
         <span>CREATIVITY WITHOUT PERMISSION</span>
         <span>SCROLL ↓</span>
       </div>
+      <button class="motion-btn mono" id="motion-btn" aria-pressed="false">PAUSE MOTION</button>
     </header>
 
     <div class="ticker">
@@ -284,9 +282,9 @@ function plist() {
     <main>
       ${pageHeader('02 // STILL ARCHIVE', 'Photo', 'Stills', pad(photos.length) + ' UNALTERED FRAMES', 'CLICK ANY FRAME FOR FULLSCREEN')}
       <div class="wrap">
-        <div class="filter-bar" role="tablist" aria-label="Photo series">
+        <div class="filter-bar" role="group" aria-label="Photo series">
           ${filters.map(([k, t, count]) => `
-            <button class="fbtn mono ${activeSet === k ? 'on' : ''}" data-filter="${k}">
+            <button class="fbtn mono ${activeSet === k ? 'on' : ''}" data-filter="${k}" aria-pressed="${activeSet === k}">
               ${t} (${pad(count)})
             </button>`).join('')}
         </div>
@@ -495,6 +493,12 @@ const footer = () => `
 
 /* ===== ADY HERO CANVAS (HIGH-CONTRAST BLACK + CYAN & ORANGE EDGE HIGHLIGHTS) ===== */
 let heroStop = null;
+let motionPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function applyMotion() {
+  document.body.classList.toggle('motion-off', motionPaused);
+  const b = document.getElementById('motion-btn');
+  if (b) { b.textContent = motionPaused ? 'PLAY MOTION' : 'PAUSE MOTION'; b.setAttribute('aria-pressed', String(motionPaused)); }
+}
 function heroStart() {
   if (heroStop) { heroStop(); heroStop = null; }
   const cv = document.getElementById('adycv');
@@ -560,6 +564,7 @@ function heroStart() {
   function tick(now) {
     if (dead) return;
     raf = requestAnimationFrame(tick);
+    if (motionPaused) return;
     if (now - tDraw < 40) return;
     tDraw = now;
     if (now - tJit > 80) {
@@ -582,8 +587,9 @@ function heroStart() {
     if (dead) return;
     size();
     draw(performance.now());
-    if (!still) raf = requestAnimationFrame(tick);
+    raf = requestAnimationFrame(tick);
   });
+  applyMotion();
 }
 
 /* ===== LIGHTBOX (PURE FULL-RESOLUTION ARTWORK VIEW) ===== */
@@ -594,6 +600,8 @@ function openLB(items, k) {
   el.className = 'lb';
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-modal', 'true');
+  el.setAttribute('aria-label', 'Image viewer');
+  const opener = document.activeElement;
   el.innerHTML = `
     <button class="lbx mono" aria-label="Close">ESC ✕</button>
     <img alt="">
@@ -628,12 +636,18 @@ function openLB(items, k) {
     closeLB();
   };
 
+  lb.opener = opener;
   document.body.appendChild(el);
   lb.show();
+  el.querySelector('.lbx').focus();
 }
 
 function closeLB() {
-  if (lb) { lb.el.remove(); lb = null; }
+  if (lb) {
+    const o = lb.opener;
+    lb.el.remove(); lb = null;
+    if (o && document.contains(o) && o.focus) o.focus();
+  }
 }
 
 /* ===== ROUTER ===== */
@@ -654,6 +668,7 @@ function render() {
   const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
   const v = a === 'videography' && b && videos.find(x => x.slug === b);
   app.innerHTML = (v ? vdetail(v) : (routes[a] || home)()) + footer();
+  const mn = app.querySelector('main'); if (mn) { mn.id = 'main'; mn.tabIndex = -1; }
   document.title = (v ? v.title : a ? a.toUpperCase() : 'ADY') + ' — ACID TM®';
 
   document.querySelectorAll('.nav-links a').forEach(link => {
@@ -739,69 +754,18 @@ document.addEventListener('click', e => {
 
 document.addEventListener('keydown', e => {
   if (!lb) return;
-  if (e.key === 'Escape') closeLB();
+  if (e.key === 'Tab') {
+    const f = [...lb.el.querySelectorAll('button')];
+    const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  }
+  else if (e.key === 'Escape') closeLB();
   else if (e.key === 'ArrowRight') lb.go(1);
   else if (e.key === 'ArrowLeft') lb.go(-1);
 });
 
+document.addEventListener('click', e => { if (e.target.closest('#motion-btn')) { motionPaused = !motionPaused; applyMotion(); return; } if (e.target.closest('.skip')) { e.preventDefault(); const m = document.getElementById('main'); if (m) m.focus(); } });
 window.addEventListener('hashchange', render);
 window.addEventListener('resize', drawBoardStrings);
 render();
-
-/* ===== MUSIC PLAYER ===== */
-(function () {
-  const el = document.getElementById('player');
-  if (!el) return;
-  const au = new Audio();
-  au.preload = 'none';
-  let ti = 0, ready = false;
-  const fmt = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
-
-  el.innerHTML = `
-    <button class="pbtn" aria-label="Open music player"><img class="spin" src="logo.svg" alt=""></button>
-    <div class="pcard" role="region" aria-label="Music player">
-      <div class="ptop">
-        <span class="mono">AUDIO DECK</span>
-        <button class="px mono" aria-label="Close player">✕</button>
-      </div>
-      <div class="arch"><img class="spin" src="logo.svg" alt=""></div>
-      <div class="pill mono" id="pt">${TRACKS.length ? '' : 'NO TRACKS YET'}</div>
-      <div class="bar" id="pb"><i></i></div>
-      <div class="times mono"><span id="pc">0:00</span><span id="pd">0:00</span></div>
-      <div class="ctl">
-        <button id="pp" class="mono" aria-label="Previous track">‹‹</button>
-        <button id="pl" class="big mono" aria-label="Play">▶</button>
-        <button id="pn" class="mono" aria-label="Next track">››</button>
-      </div>
-      <div class="tl">${TRACKS.map((t, i) => `<button class="mono" data-t="${i}">${pad(i + 1)} ${esc(t.title)}</button>`).join('')}</div>
-    </div>`;
-
-  const $ = s => el.querySelector(s);
-  function load(i) {
-    ti = (i + TRACKS.length) % TRACKS.length;
-    au.src = TRACKS[ti].src;
-    ready = true;
-    $('#pt').textContent = TRACKS[ti].title;
-    el.querySelectorAll('.tl button').forEach((b, j) => b.classList.toggle('on', j === ti));
-  }
-  function toggle() {
-    if (!TRACKS.length) return;
-    if (!ready) load(0);
-    au.paused ? au.play().catch(() => {}) : au.pause();
-  }
-  au.onplay = () => { el.classList.add('playing'); $('#pl').textContent = '❚❚'; };
-  au.onpause = () => { el.classList.remove('playing'); $('#pl').textContent = '▶'; };
-  au.onended = () => { load(ti + 1); au.play().catch(() => {}); };
-  au.ontimeupdate = () => {
-    $('#pc').textContent = fmt(au.currentTime);
-    $('#pd').textContent = fmt(au.duration);
-    $('#pb i').style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + '%';
-  };
-  $('#pb').onclick = e => { if (au.duration) au.currentTime = au.duration * (e.offsetX / e.currentTarget.clientWidth); };
-  $('#pl').onclick = toggle;
-  $('#pp').onclick = () => { if (TRACKS.length) { load(ti - 1); au.play().catch(() => {}); } };
-  $('#pn').onclick = () => { if (TRACKS.length) { load(ti + 1); au.play().catch(() => {}); } };
-  el.querySelectorAll('.tl button').forEach(b => b.onclick = () => { load(+b.dataset.t); au.play().catch(() => {}); });
-  $('.pbtn').onclick = () => el.classList.add('open');
-  $('.px').onclick = () => el.classList.remove('open');
-})();

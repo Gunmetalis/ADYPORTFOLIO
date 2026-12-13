@@ -55,7 +55,7 @@ body {
     radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.55) 100%);
 }
 
-#app, nav, footer, #player {
+#app, nav, footer {
   position: relative;
   z-index: 1;
 }
@@ -138,7 +138,7 @@ a:focus-visible, button:focus-visible {
   background: var(--sea);
   color: var(--pearl);
   padding: 3px 8px;
-  font: 500 11px/1.3 var(--mono);
+  font: 500 12px/1.3 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -248,7 +248,7 @@ nav {
   left: 0;
   right: 0;
   text-align: center;
-  font: 400 clamp(11px, 1.4vw, 14px) var(--mono);
+  font: 400 clamp(12px, 1.4vw, 14px) var(--mono);
   letter-spacing: 0.36em;
   text-transform: uppercase;
   color: var(--txt);
@@ -463,7 +463,7 @@ section {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font: 500 11px/1.3 var(--mono);
+  font: 500 12px/1.3 var(--mono);
   letter-spacing: 0.12em;
 }
 
@@ -1119,180 +1119,6 @@ section {
   color: var(--pearl);
 }
 
-/* Floating Music Player */
-#player {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 60;
-}
-
-.pbtn {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  border: 1px solid var(--sea);
-  background: var(--pearl);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 18px rgba(100, 219, 232, 0.3);
-  transition: border-color 0.2s, transform 0.2s;
-}
-
-.pbtn img {
-  width: 28px;
-  height: 28px;
-}
-
-.pbtn:hover {
-  border-color: var(--orange);
-  transform: scale(1.05);
-}
-
-.playing .spin {
-  animation: spin 8s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-.pcard {
-  display: none;
-  width: min(300px, calc(100vw - 32px));
-  background: var(--pearl-deep);
-  border: 1px solid var(--sea);
-  padding: 14px;
-  box-shadow: 10px 10px 0 var(--orange);
-}
-
-#player.open .pcard { display: block; }
-#player.open .pbtn { display: none; }
-
-.ptop {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-  color: var(--sea);
-}
-
-.px {
-  background: none;
-  border: 1px solid var(--line-strong);
-  color: var(--sea);
-  width: 28px;
-  height: 28px;
-  cursor: pointer;
-}
-
-.px:hover {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: var(--pearl);
-}
-
-.arch {
-  height: 132px;
-  border: 1px solid var(--line);
-  border-radius: 80px 80px 0 0;
-  background: radial-gradient(circle at 50% 60%, rgba(255, 109, 4, 0.28), transparent 65%), rgba(100, 219, 232, 0.05);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.arch img {
-  width: 72px;
-  height: 72px;
-}
-
-.pill {
-  margin: 10px 0;
-  border: 1px solid var(--line-strong);
-  padding: 6px 12px;
-  text-align: center;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: var(--txt);
-}
-
-.bar {
-  height: 8px;
-  border: 1px solid var(--line-strong);
-  cursor: pointer;
-  position: relative;
-}
-
-.bar i {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 0;
-  background: var(--orange);
-}
-
-.times {
-  display: flex;
-  justify-content: space-between;
-  margin: 6px 0 10px;
-  color: var(--cap);
-}
-
-.ctl {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  align-items: center;
-}
-
-.ctl button {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  background: none;
-  color: var(--sea);
-  cursor: pointer;
-}
-
-.ctl button.big {
-  width: 52px;
-  height: 52px;
-  background: var(--sea);
-  color: var(--pearl);
-  border-color: var(--sea);
-}
-
-.ctl button:hover {
-  border-color: var(--orange);
-}
-
-.tl {
-  margin-top: 12px;
-  max-height: 120px;
-  overflow: auto;
-}
-
-.tl button {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: 0;
-  border-top: 1px solid var(--line);
-  color: var(--txt);
-  padding: 7px 2px;
-  cursor: pointer;
-}
-
-.tl button.on {
-  color: var(--orange);
-}
 
 /* Footer */
 footer {
@@ -1394,3 +1220,10 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+/* review additions: skip link + motion control */
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--sea);color:var(--pearl);padding:10px 16px;font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.skip:focus{top:12px}
+.motion-btn{position:absolute;right:20px;bottom:56px;z-index:5;background:var(--panel);border:1px solid var(--line-strong);color:var(--sea);padding:10px 14px;min-height:44px;cursor:pointer;font:500 12px var(--mono);letter-spacing:.1em}
+.motion-btn:hover{border-color:var(--orange);color:var(--orange)}
+body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:none!important;transition:none!important}
