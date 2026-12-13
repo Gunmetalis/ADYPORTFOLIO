@@ -27,3 +27,9 @@ The work that shows through the letters is the `HERO` list at the top of `app.js
 
 ## If a video won't play
 The page now says which file it couldn't find. The `video` folder must sit at the top of the repository, next to `index.html`, and the file names must match exactly (lowercase).
+
+## Photography sections
+Each section (Black & White, Colour, Jaipur) shows one frame that cycles through its photos. Clicking it opens all of them. Choose a photo's section with `set: 'bw'`, `'color'` or `'jaipur'` in `app.js`.
+
+## The ADY letters
+The grainy gradients inside the letters are `img/fill-1.jpg` to `fill-4.jpg` (the `FILLS` list at the top of `app.js`).
