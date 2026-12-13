@@ -5,9 +5,6 @@ const IG = 'https://www.instagram.com/adywasonaroll/';
 const EMAIL = ''; // put your email here, e.g. 'you@example.com'
 const CREDIT = 'CONCEPTUALISED · SHOT · DESIGNED · EDITED BY ADY';
 
-// Grainy gradients that fill the big ADY letters (generated, symmetrical)
-const FILLS = ['img/fill-1.jpg', 'img/fill-2.jpg', 'img/fill-3.jpg', 'img/fill-4.jpg'];
-
 const videos = [
   { slug: '4-raws', n: 'V-001', title: '4 RAWS', cover: 'img/cover-4-raws.jpg', url: '', tag: 'COMING SOON', featured: true },
   { slug: 'comic-con', video: 'video/comic-con.mp4', n: 'V-002', title: 'COMIC CON', cover: 'img/cover-comic-con.jpg', url: 'https://www.instagram.com/share/BAYbtczjYl' },
@@ -93,44 +90,53 @@ const pageHeader = (kicker, title, outlineWord, metaLeft, metaRight) => `
     </div>
   </header>`;
 
-/* ===== VHS SHELF ===== */
+/* ===== HORIZONTAL VHS RACK (ALL TAPES START CLOSED) ===== */
 const SHELVES = {};
 function shelfHTML(id) {
   const S = SHELVES[id], it = S.items, k = S.i;
-  const tapes = it.map((x, j) => j === k
-    ? `<a class="case" href="${x.href}">
-        <div class="band"><span>VHS // ${x.n}</span><span>PLAY ▶</span></div>
-        <img class="art" src="${x.img}" alt="Cover: ${esc(x.t)}">
-        <div class="lbl">
-          <b>${x.t}</b>
-          <span class="mono cap">${x.sub}</span>
-          <span class="bars" aria-hidden="true"></span>
+  const rows = it.map((x, j) => j === k
+    ? `<div class="hcase">
+        <div class="hcase-band">
+          <span>VHS // ${x.n} — TAPE LOADED</span>
+          <button class="hcase-close mono" data-shelf="${id}" data-i="-1" aria-label="Close ${esc(x.t)}">CLOSE TAPE ✕</button>
         </div>
-      </a>`
-    : `<button class="spine c-${x.c}" data-shelf="${id}" data-i="${j}" aria-label="Select ${esc(x.t)}">
+        <div class="hcase-body">
+          <a class="hcase-art" href="${x.href}">
+            <img src="${x.img}" alt="Cover: ${esc(x.t)}">
+          </a>
+          <div class="hcase-info">
+            <div>
+              <span class="mono" style="color:var(--sea)">${x.n}</span>
+              <h3>${x.t}</h3>
+              <p class="mono cap">${x.sub}</p>
+            </div>
+            <div class="hcase-actions">
+              <a class="btn accent" href="${x.href}">${x.cta || 'Open Tape →'}</a>
+              <span class="bars" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>`
+    : `<button class="hspine c-${x.c}" data-shelf="${id}" data-i="${j}" aria-label="Open ${esc(x.t)}">
         <span class="sn mono">${x.n}</span>
         <span class="st">${x.t}</span>
-        <span class="sn mono">▶</span>
+        <span class="act mono">[ OPEN ▶ ]</span>
       </button>`
   ).join('');
 
   return `
-    <div class="shelf">
-      <button class="arr" data-shelf="${id}" data-d="-1" aria-label="Previous tape">←</button>
-      ${tapes}
-      <button class="arr" data-shelf="${id}" data-d="1" aria-label="Next tape">→</button>
-    </div>
-    <p class="shelf-foot mono">TAPE ${pad(k + 1)} / ${pad(it.length)} — SELECT SPINE OR CLICK CASE TO OPEN</p>`;
+    <div class="hshelf">${rows}</div>
+    <p class="shelf-foot mono">${k >= 0 ? `TAPE ${pad(k + 1)} / ${pad(it.length)} LOADED` : `${pad(it.length)} TAPES ON RACK — CLICK ANY SPINE TO OPEN`}</p>`;
 }
 
 /* ===== PAGES ===== */
 function home() {
   SHELVES.home = {
-    i: 0,
+    i: -1, // Starts closed so visitor chooses which tape to open
     items: [
-      { t: 'VIDEOGRAPHY', n: '01', sub: pad(videos.length) + ' REELS · MOTION', img: videos[2].cover, href: '#/videography', c: 'a' },
-      { t: 'PHOTOGRAPHY', n: '02', sub: pad(photos.length) + ' STILLS · 35MM / DIGITAL', img: photos[0].src, href: '#/photography', c: 'b' },
-      { t: 'DESIGN', n: '03', sub: pad(designs.length) + ' POSTERS · GRAPHICS', img: designs[0].src, href: '#/design', c: 'c' }
+      { t: 'VIDEOGRAPHY', n: '01', sub: pad(videos.length) + ' REELS · MOTION ARCHIVE', img: videos[2].cover, href: '#/videography', cta: 'Enter Film Archive →', c: 'a' },
+      { t: 'PHOTOGRAPHY', n: '02', sub: pad(photos.length) + ' STILLS · 35MM / DIGITAL', img: photos[0].src, href: '#/photography', cta: 'View Contact Sheet →', c: 'b' },
+      { t: 'DESIGN', n: '03', sub: pad(designs.length) + ' POSTERS · EVIDENCE BOARD', img: designs[0].src, href: '#/design', cta: 'Inspect Board →', c: 'c' }
     ]
   };
 
@@ -154,8 +160,8 @@ function home() {
       <span>EXPRESSION IS NOT A PRODUCT.</span>
     </div>
 
-    <section id="work" class="wrap">
-      ${lab('01 ARCHIVE DECK', 'SELECT MEDIUM')}
+    <section id="work" class="wrap" style="padding-top:44px">
+      ${lab('01 ARCHIVE DECK', 'SELECT A TAPE TO INSPECT')}
       <div id="shelfw-home">${shelfHTML('home')}</div>
     </section>
 
@@ -188,13 +194,14 @@ function home() {
 
 function vlist() {
   SHELVES.vid = {
-    i: Math.max(0, videos.findIndex(v => v.featured)),
+    i: -1, // Starts closed so visitor chooses which reel to open
     items: videos.map((v, i) => ({
       t: v.title,
       n: v.n,
-      sub: v.tag || 'WATCH FILM',
+      sub: v.tag || 'SCREENING REEL',
       img: v.cover,
       href: '#/videography/' + v.slug,
+      cta: 'Watch Tape →',
       c: ['a', 'b', 'c'][i % 3]
     }))
   };
@@ -217,11 +224,11 @@ function vlist() {
     <main>
       ${pageHeader('01 // MOTION ARCHIVE', 'Film &', 'Reels', pad(videos.length) + ' TAPES CATALOGUED', 'DELHI / INDIA')}
       <div class="wrap">
-        ${lab('TAPE SELECTOR', 'INTERACTIVE DECK')}
+        ${lab('TAPE RACK', 'CLICK A SPINE TO OPEN')}
         <div id="shelfw-vid">${shelfHTML('vid')}</div>
 
-        <div style="margin-top:64px">
-          ${lab('FULL INDEX', 'CLICK ANY REEL TO SCREEN')}
+        <div style="margin-top:72px">
+          ${lab('FULL INDEX', 'CENTERED CATALOGUE')}
           <div class="vgrid">${cards}</div>
         </div>
       </div>
@@ -293,20 +300,69 @@ function plist() {
 function dlist() {
   return `
     <main>
-      ${pageHeader('03 // GRAPHIC ARCHIVE', 'Poster', 'Design', pad(designs.length) + ' WORKS', 'PRINT & DIGITAL EXPERIMENTS')}
+      ${pageHeader('03 // CASE FILE: GRAPHICS', 'Evidence', 'Board', pad(designs.length) + ' PINNED EXHIBITS', 'CLICK ANY EXHIBIT TO INSPECT FULLSIZE')}
       <div class="wrap">
-        <div class="poster-grid">
-          ${designs.map((d, i) => `
-            <button class="poster-card" data-lb-design="${i}" aria-label="View larger: ${esc(d.alt)}">
-              <img src="${d.src}" alt="${esc(d.alt)}" loading="lazy">
-              <div class="pcap mono">
-                <span>PL-${pad(i + 1)}</span>
-                <span>VIEW FULL ↗</span>
-              </div>
-            </button>`).join('')}
+        <div class="detective-board" id="detective-board">
+          <div class="board-top mono">
+            <span>CASE // ACID-TM-DESIGN-01</span>
+            <span>CONNECTIONS: ACTIVE — CLICK PINNED WORK TO ENLARGE</span>
+          </div>
+          <svg class="board-strings" id="board-strings" aria-hidden="true"></svg>
+          <div class="board-grid">
+            ${designs.map((d, i) => `
+              <button class="ev-item" data-lb-design="${i}" aria-label="Inspect evidence ${pad(i + 1)}: ${esc(d.alt)}">
+                <span class="ev-pin" aria-hidden="true"></span>
+                <div class="ev-head mono">
+                  <span>EVIDENCE #${pad(i + 1)}</span>
+                  <span>[ EXHIBIT ]</span>
+                </div>
+                <img src="${d.src}" alt="${esc(d.alt)}" loading="lazy">
+                <div class="ev-foot mono">
+                  <span>${esc(d.alt.replace(/^Poster:\s*/i, ''))}</span>
+                  <span>↗</span>
+                </div>
+              </button>`).join('')}
+          </div>
         </div>
       </div>
     </main>`;
+}
+
+function drawBoardStrings() {
+  const board = document.getElementById('detective-board');
+  const svg = document.getElementById('board-strings');
+  if (!board || !svg) return;
+  const pins = [...board.querySelectorAll('.ev-pin')];
+  if (pins.length < 2) return;
+
+  const br = board.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${br.width} ${br.height}`);
+
+  const pts = pins.map(p => {
+    const r = p.getBoundingClientRect();
+    return {
+      x: r.left - br.left + r.width / 2,
+      y: r.top - br.top + r.height / 2
+    };
+  });
+
+  // Investigation links connecting exhibits across the board
+  const links = [
+    [0, 1, '#FF6D04', ''],
+    [0, 2, '#64DBE8', '6 5'],
+    [1, 3, '#FF6D04', ''],
+    [1, 4, '#64DBE8', '6 5'],
+    [2, 3, '#FF6D04', ''],
+    [3, 4, '#FF6D04', '']
+  ].filter(([a, b]) => pts[a] && pts[b]);
+
+  svg.innerHTML = links.map(([a, b, color, dash]) => {
+    const p1 = pts[a], p2 = pts[b];
+    const mx = (p1.x + p2.x) / 2;
+    const my = (p1.y + p2.y) / 2 + 24; // slight realistic string sag
+    return `<path d="M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}"
+      fill="none" stroke="${color}" stroke-width="1.6" stroke-opacity="0.72" ${dash ? `stroke-dasharray="${dash}"` : ''} />`;
+  }).join('');
 }
 
 function about() {
@@ -374,7 +430,7 @@ function bcd() {
         <section style="padding-bottom:24px">
           ${lab('MANIFESTO POSTERS', 'BCD PRINT SERIES')}
           <div class="strip">
-            ${bcdPosters.map((p, i) => `
+            ${bcdPosters.map(p => `
               <button data-lb-single="${p[0]}" data-lb-cap="${esc(p[1])}" aria-label="View larger: ${esc(p[1])}">
                 <img src="${p[0]}" alt="${esc(p[1])}" loading="lazy">
               </button>`).join('')}
@@ -437,18 +493,16 @@ const footer = () => `
     </div>
   </footer>`;
 
-/* ===== ADY HERO CANVAS ===== */
+/* ===== ADY HERO CANVAS (HIGH-CONTRAST BLACK + CYAN & ORANGE EDGE HIGHLIGHTS) ===== */
 let heroStop = null;
 function heroStart() {
   if (heroStop) { heroStop(); heroStop = null; }
   const cv = document.getElementById('adycv');
   if (!cv) return;
-  const ctx = cv.getContext('2d'), off = document.createElement('canvas'), o = off.getContext('2d');
+  const ctx = cv.getContext('2d');
   const sub = document.querySelector('.sub');
-  const imgs = FILLS.map(s => { const i = new Image(); i.src = s; return i; });
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const HOLD = 4200, FADE = 1600;
-  let W, H, d, fs, bx, by, bw, bh, raf = 0, dead = false, t0 = performance.now(), tDraw = 0, tJit = 0, burst = 0, tBurst = t0 + 2500;
+  let W, H, d, fs, bx, by, bw, bh, raf = 0, dead = false, t0 = performance.now(), tDraw = 0, tJit = 0, burst = 0, tBurst = t0 + 2400;
   let J = { ax: 0, ay: 0, bx: 0, by: 0, lx: 0, ly: 0 };
   const F = s => s + 'px "Archivo Black"';
   const rnd = a => (Math.random() * 2 - 1) * a;
@@ -457,13 +511,12 @@ function heroStart() {
     d = Math.min(window.devicePixelRatio || 1, 2);
     W = cv.clientWidth;
     H = cv.clientHeight;
-    cv.width = off.width = W * d;
-    cv.height = off.height = H * d;
+    cv.width = W * d;
+    cv.height = H * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
-    o.setTransform(d, 0, 0, d, 0, 0);
     ctx.font = F(100);
     fs = 100 * W / ctx.measureText('ADY').width * 0.92;
-    ctx.font = o.font = F(fs);
+    ctx.font = F(fs);
     const m = ctx.measureText('ADY');
     bw = m.width;
     bh = m.actualBoundingBoxAscent;
@@ -472,47 +525,29 @@ function heroStart() {
     if (sub) sub.style.top = (by + Math.max(18, fs * 0.07)) + 'px';
   }
 
-  function paint(im, alpha, now) {
-    if (!(im.complete && im.naturalWidth)) return;
-    const s = Math.max(bw * 1.12 / im.naturalWidth, bh / im.naturalHeight);
-    const w = im.naturalWidth * s, h = im.naturalHeight * s;
-    const drift = Math.sin(now / 3200) * (w - bw) / 2;
-    o.globalAlpha = alpha;
-    o.drawImage(im, bx + (bw - w) / 2 + drift, by - bh + (bh - h) / 2, w, h);
-    o.globalAlpha = 1;
-  }
-
   function draw(now) {
-    const el = now - t0, cur = Math.floor(el / HOLD) % imgs.length, ph = el % HOLD;
-    const mix = ph > HOLD - FADE ? (ph - (HOLD - FADE)) / FADE : 0;
-    o.clearRect(0, 0, W, H);
-    o.globalCompositeOperation = 'source-over';
-    o.fillStyle = '#fff';
-    o.fillText('ADY', bx, by);
-    o.globalCompositeOperation = 'source-in';
-    paint(imgs[cur], 1, now);
-    if (mix > 0) {
-      o.globalCompositeOperation = 'source-atop';
-      paint(imgs[(cur + 1) % imgs.length], mix, now);
-    }
-    o.globalCompositeOperation = 'source-over';
-
     ctx.clearRect(0, 0, W, H);
     ctx.lineJoin = 'round';
-    ctx.lineWidth = Math.max(2, fs * 0.007);
+    ctx.lineWidth = Math.max(2.5, fs * 0.008);
+
+    // Cyan & Orange electric edge outlines
     ctx.strokeStyle = '#64DBE8';
-    ctx.strokeText('ADY', bx + J.ax, by + J.ay);
-    ctx.globalAlpha = 0.9;
+    ctx.strokeText('ADY', bx + J.ax - 2, by + J.ay);
+    ctx.globalAlpha = 0.95;
     ctx.strokeStyle = '#FF6D04';
-    ctx.strokeText('ADY', bx + J.bx, by + J.by);
+    ctx.strokeText('ADY', bx + J.bx + 2, by + J.by);
     ctx.globalAlpha = 1;
 
-    const dx = burst ? 8 + Math.random() * 10 : 3;
+    // Chromatic RGB split behind solid black core
+    const dx = burst ? 9 + Math.random() * 10 : 4;
     ctx.fillStyle = '#FF6D04';
     ctx.fillText('ADY', bx - dx, by);
     ctx.fillStyle = '#64DBE8';
     ctx.fillText('ADY', bx + dx, by);
-    ctx.drawImage(off, J.lx, J.ly, W, H);
+
+    // Pure deep black core so only the cyan & orange edge highlights pop
+    ctx.fillStyle = '#02070B';
+    ctx.fillText('ADY', bx + J.lx, by + J.ly);
 
     if (burst) {
       for (let k = 0; k < 5; k++) {
@@ -529,8 +564,8 @@ function heroStart() {
     tDraw = now;
     if (now - tJit > 80) {
       tJit = now;
-      const a = fs * 0.006;
-      J = { ax: rnd(a), ay: rnd(a), bx: rnd(a * 1.4), by: rnd(a * 1.4), lx: rnd(1.1), ly: rnd(1.1) };
+      const a = fs * 0.0055;
+      J = { ax: rnd(a), ay: rnd(a), bx: rnd(a * 1.4), by: rnd(a * 1.4), lx: rnd(1), ly: rnd(1) };
       if (burst) burst--;
     }
     if (now > tBurst) {
@@ -547,12 +582,11 @@ function heroStart() {
     if (dead) return;
     size();
     draw(performance.now());
-    imgs[0].onload = () => { if (!dead) draw(performance.now()); };
     if (!still) raf = requestAnimationFrame(tick);
   });
 }
 
-/* ===== LIGHTBOX ===== */
+/* ===== LIGHTBOX (PURE FULL-RESOLUTION ARTWORK VIEW) ===== */
 let lb = null;
 function openLB(items, k) {
   closeLB();
@@ -635,6 +669,13 @@ function render() {
 
   heroStart();
 
+  if (a === 'design') {
+    drawBoardStrings();
+    app.querySelectorAll('#detective-board img').forEach(im => {
+      if (!im.complete) im.addEventListener('load', drawBoardStrings, { once: true });
+    });
+  }
+
   document.querySelectorAll('video').forEach(el => el.addEventListener('error', () => {
     if (el.dataset.failed) return;
     el.dataset.failed = 1;
@@ -644,11 +685,11 @@ function render() {
 }
 
 document.addEventListener('click', e => {
-  // VHS Shelf controls
+  // Horizontal VHS Rack controls
   const sh = e.target.closest('[data-shelf]');
   if (sh) {
-    const S = SHELVES[sh.dataset.shelf], n = S.items.length;
-    S.i = sh.dataset.i !== undefined ? +sh.dataset.i : (S.i + +sh.dataset.d + n) % n;
+    const S = SHELVES[sh.dataset.shelf];
+    S.i = +sh.dataset.i;
     document.getElementById('shelfw-' + sh.dataset.shelf).innerHTML = shelfHTML(sh.dataset.shelf);
     return;
   }
@@ -672,7 +713,7 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Design gallery lightbox
+  // Design evidence board lightbox
   const lbd = e.target.closest('[data-lb-design]');
   if (lbd) {
     openLB(designs, +lbd.dataset.lbDesign);
@@ -704,6 +745,7 @@ document.addEventListener('keydown', e => {
 });
 
 window.addEventListener('hashchange', render);
+window.addEventListener('resize', drawBoardStrings);
 render();
 
 /* ===== MUSIC PLAYER ===== */

@@ -1,6 +1,6 @@
 :root {
   --pearl: #04141E;
-  --pearl-deep: #020B11;
+  --pearl-deep: #02090E;
   --panel: rgba(4, 20, 30, 0.92);
   --txt: #D4F6FA;
   --sea: #64DBE8;
@@ -43,8 +43,8 @@ body {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(55vw 45vh at 0% 0%, rgba(100, 219, 232, 0.14), transparent 65%),
-    radial-gradient(50vw 45vh at 100% 100%, rgba(255, 109, 4, 0.12), transparent 65%),
+    radial-gradient(55vw 45vh at 0% 0%, rgba(100, 219, 232, 0.12), transparent 65%),
+    radial-gradient(50vw 45vh at 100% 100%, rgba(255, 109, 4, 0.10), transparent 65%),
     repeating-linear-gradient(
       0deg,
       rgba(0, 0, 0, 0.28) 0px,
@@ -160,7 +160,7 @@ nav {
   justify-content: space-between;
   align-items: center;
   padding: 0 24px;
-  background: rgba(4, 20, 30, 0.9);
+  background: rgba(2, 9, 14, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -212,14 +212,14 @@ nav {
   text-shadow: 0 0 8px rgba(100, 219, 232, 0.45);
 }
 
-/* Hero (A24 Cinema Slate + ADY Glitch Canvas) */
+/* High-Contrast Black Hero with Cyan & Orange Edge Highlights */
 .hero {
   position: relative;
-  height: 92vh;
-  min-height: 540px;
+  height: 90vh;
+  min-height: 520px;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
-  background: url(img/hero-bg.jpg) center/cover, var(--pearl-deep);
+  background: #02070B;
 }
 
 .hero-top {
@@ -266,12 +266,14 @@ nav {
   color: var(--sea);
 }
 
-/* Manifesto Ticker Strip */
+/* Manifesto Ticker Strip (Cleanly separated from Archive Deck) */
 .ticker {
   background: var(--orange);
   color: var(--pearl);
-  border-bottom: 1px solid var(--line);
-  padding: 10px 24px;
+  border-top: 1px solid var(--orange);
+  border-bottom: 1px solid var(--orange);
+  padding: 12px 24px;
+  margin-bottom: 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -283,7 +285,7 @@ nav {
 
 /* Sections & Page Headers */
 section {
-  padding: 64px 0;
+  padding: 56px 0;
 }
 
 .page-head {
@@ -328,7 +330,7 @@ section {
   gap: 10px;
   border: 1px solid var(--sea);
   color: var(--sea);
-  background: rgba(4, 20, 30, 0.7);
+  background: rgba(4, 20, 30, 0.8);
   padding: 12px 20px;
   font: 500 12px var(--mono);
   text-transform: uppercase;
@@ -370,124 +372,159 @@ section {
   color: var(--orange);
 }
 
-/* Pure Artwork Frame (Zero CRT filters or overlays on media) */
-.art-frame {
-  background: #000;
-  border: 1px solid var(--line-strong);
-  padding: 0;
-  overflow: hidden;
-  transition: border-color 0.2s, transform 0.2s;
-}
-
-.art-frame:hover {
-  border-color: var(--orange);
-}
-
-/* VHS Shelf (Neo-Brutalist Film Archive) */
-.shelf {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 440px;
-}
-
-.spine {
-  width: 48px;
-  height: 330px;
-  border: 1px solid var(--sea);
-  color: var(--sea);
-  background: var(--pearl);
-  cursor: pointer;
+/* Horizontal VHS Tape Rack (Starts Closed) */
+.hshelf {
+  max-width: 780px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
+  gap: 12px;
+}
+
+.hspine {
+  width: 100%;
+  min-height: 62px;
+  border: 1px solid var(--sea);
+  background: var(--pearl-deep);
+  color: var(--txt);
+  padding: 14px 20px;
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  padding: 10px 0;
-  transition: height 0.15s, transform 0.15s;
-  flex: none;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
 }
 
-.spine:hover {
-  height: 350px;
+.hspine:hover {
+  transform: translateX(6px);
+  border-color: var(--orange);
+  box-shadow: -6px 0 0 var(--orange);
 }
 
-.spine .st {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font: 400 15px/1 var(--ab);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.hspine.c-a {
+  border-left: 6px solid var(--sea);
 }
 
-.spine .sn {
-  font-size: 10px;
-  background: var(--txt);
+.hspine.c-b {
+  border-left: 6px solid var(--orange);
+}
+
+.hspine.c-c {
+  border-left: 6px solid var(--txt);
+}
+
+.hspine .sn {
+  background: var(--sea);
   color: var(--pearl);
-  padding: 2px 4px;
+  padding: 3px 8px;
+  text-align: center;
+  font-weight: 500;
 }
 
-.spine.c-a {
+.hspine.c-b .sn {
+  background: var(--orange);
+}
+
+.hspine .st {
+  font: 400 clamp(20px, 3vw, 28px)/1 var(--ab);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.hspine .act {
+  color: var(--sea);
+  white-space: nowrap;
+}
+
+.hspine:hover .act {
+  color: var(--orange);
+}
+
+/* Opened Horizontal VHS Case */
+.hcase {
+  border: 1px solid var(--sea);
+  background: var(--pearl-deep);
+  box-shadow: 10px 10px 0 var(--orange);
+  overflow: hidden;
+  animation: tapeOpen 0.2s ease-out;
+}
+
+@keyframes tapeOpen {
+  from { opacity: 0.6; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hcase-band {
+  background: var(--orange);
+  color: var(--pearl);
+  padding: 6px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 11px/1.3 var(--mono);
+  letter-spacing: 0.12em;
+}
+
+.hcase-close {
+  background: var(--pearl);
+  color: var(--txt);
+  border: 0;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+.hcase-close:hover {
   background: var(--sea);
   color: var(--pearl);
 }
 
-.spine.c-b {
-  background: var(--orange);
-  color: var(--pearl);
-  border-color: var(--orange);
+.hcase-body {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  align-items: stretch;
 }
 
-.case {
-  width: min(330px, 68vw);
-  flex: none;
-  border: 1px solid var(--sea);
-  background: var(--pearl-deep);
-  box-shadow: 10px 10px 0 var(--orange);
+.hcase-art {
   display: block;
-  text-align: left;
-  margin: 0 10px;
-  transition: transform 0.2s;
+  background: #000;
+  border-right: 1px solid var(--line);
 }
 
-.case:hover {
-  transform: translateY(-4px);
-}
-
-.case .band {
-  background: var(--orange);
-  color: var(--pearl);
-  padding: 5px 12px;
-  font: 500 11px/1.3 var(--mono);
-  letter-spacing: 0.12em;
-  display: flex;
-  justify-content: space-between;
-}
-
-.case .art {
+.hcase-art img {
   width: 100%;
+  height: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  background: #000;
-  border-bottom: 1px solid var(--line);
 }
 
-.case .lbl {
-  padding: 14px;
+.hcase-info {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.case .lbl b {
-  display: block;
-  font: 400 26px/1.05 var(--ab);
+.hcase-info h3 {
+  font: 400 clamp(26px, 4vw, 38px)/1 var(--ab);
   text-transform: uppercase;
-  color: var(--txt);
-  margin-bottom: 6px;
+  margin: 6px 0;
 }
 
-.case .bars {
+.hcase-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.bars {
   display: block;
+  width: 110px;
   height: 16px;
-  margin-top: 12px;
   opacity: 0.7;
   background: repeating-linear-gradient(
     90deg,
@@ -500,26 +537,9 @@ section {
   );
 }
 
-.arr {
-  flex: none;
-  background: var(--pearl);
-  border: 1px solid var(--line-strong);
-  color: var(--sea);
-  width: 42px;
-  height: 60px;
-  font: 400 20px var(--mono);
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s;
-}
-
-.arr:hover {
-  background: var(--sea);
-  color: var(--pearl);
-}
-
 .shelf-foot {
   text-align: center;
-  margin-top: 18px;
+  margin-top: 20px;
   color: var(--cap);
 }
 
@@ -602,15 +622,19 @@ section {
   text-shadow: none;
 }
 
-/* Videography Catalog Grid */
+/* Videography Catalog Grid (Centered) */
 .vgrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 32px;
-  margin-top: 48px;
+  max-width: 1020px;
+  margin: 0 auto;
 }
 
 .vcard {
+  flex: 0 1 460px;
+  width: 100%;
   display: block;
   border: 1px solid var(--line);
   background: var(--panel);
@@ -642,11 +666,12 @@ section {
 
 .vcard .vmeta {
   padding: 18px 20px;
+  text-align: center;
 }
 
 .vcard .vtop {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   gap: 12px;
   margin-bottom: 8px;
@@ -749,40 +774,117 @@ section {
   color: var(--cap);
 }
 
-/* Design Poster Grid */
-.poster-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 28px;
+/* Detective Evidence / Crime-Scene Bulletin Board (Design Page) */
+.detective-board {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(circle at 50% 30%, rgba(100, 219, 232, 0.06), transparent 70%),
+    linear-gradient(90deg, rgba(100, 219, 232, 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(0deg, rgba(100, 219, 232, 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    #02090E;
+  padding: 36px 28px 56px;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.85);
 }
 
-.poster-card {
-  display: block;
+.board-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 20px;
+  margin-bottom: 32px;
+  border-bottom: 1px dashed var(--line-strong);
+  color: var(--sea);
+}
+
+.board-strings {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  text-align: left;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.board-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 44px 32px;
+  align-items: start;
+}
+
+.ev-item {
+  position: relative;
   background: var(--pearl-deep);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
+  padding: 12px 12px 14px;
+  text-align: left;
   cursor: zoom-in;
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.75);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
-.poster-card:hover {
-  border-color: var(--sea);
-  box-shadow: 8px 8px 0 var(--orange);
-  transform: translate(-2px, -2px);
+.ev-item:nth-child(1) { grid-column: 1 / 4; transform: rotate(-1.4deg); }
+.ev-item:nth-child(2) { grid-column: 4 / 7; transform: rotate(1.6deg); margin-top: 28px; }
+.ev-item:nth-child(3) { grid-column: 1 / 3; transform: rotate(1.2deg); }
+.ev-item:nth-child(4) { grid-column: 3 / 5; transform: rotate(-1.8deg); margin-top: 24px; }
+.ev-item:nth-child(5) { grid-column: 5 / 7; transform: rotate(1.1deg); }
+
+.ev-item:hover {
+  transform: rotate(0deg) scale(1.02);
+  border-color: var(--orange);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--orange);
+  z-index: 10;
 }
 
-.poster-card img {
+.ev-pin {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 2px solid #fff;
+  box-shadow: 0 0 12px var(--orange), 0 4px 6px rgba(0, 0, 0, 0.8);
+  z-index: 5;
+}
+
+.ev-item:nth-child(even) .ev-pin {
+  background: var(--sea);
+  box-shadow: 0 0 12px var(--sea), 0 4px 6px rgba(0, 0, 0, 0.8);
+}
+
+.ev-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  color: var(--orange);
+}
+
+.ev-item:nth-child(even) .ev-head {
+  color: var(--sea);
+}
+
+.ev-item img {
   width: 100%;
   height: auto;
   background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.poster-card .pcap {
-  padding: 12px 14px;
-  border-top: 1px solid var(--line);
+.ev-foot {
+  margin-top: 10px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 8px;
   color: var(--cap);
 }
 
@@ -950,7 +1052,7 @@ section {
 .lb {
   position: fixed;
   inset: 0;
-  background: rgba(2, 11, 17, 0.96);
+  background: rgba(2, 9, 14, 0.96);
   z-index: 90;
   display: flex;
   flex-direction: column;
@@ -1197,7 +1299,7 @@ footer {
   border-top: 1px solid var(--line);
   padding: 28px 24px;
   margin-top: 72px;
-  background: rgba(2, 11, 17, 0.85);
+  background: rgba(2, 9, 14, 0.9);
 }
 
 .foot-in {
@@ -1219,7 +1321,6 @@ footer {
 @media (max-width: 860px) {
   .manifesto-grid,
   .about-grid,
-  .vgrid,
   .dual {
     grid-template-columns: 1fr;
   }
@@ -1248,36 +1349,33 @@ footer {
     gap: 6px;
   }
 
-  .shelf {
-    min-height: 360px;
-    gap: 6px;
+  .hcase-body {
+    grid-template-columns: 1fr;
   }
 
-  .spine {
-    width: 34px;
-    height: 250px;
+  .hcase-art {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  .spine:hover {
-    height: 262px;
+  .hspine {
+    grid-template-columns: 60px 1fr auto;
+    padding: 12px 14px;
   }
 
-  .spine .st {
-    font-size: 12px;
+  .board-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 
-  .case {
-    width: min(240px, 56vw);
-    margin: 0 4px;
+  .ev-item:nth-child(n) {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    transform: rotate(0deg);
   }
 
-  .case .lbl b {
-    font-size: 20px;
-  }
-
-  .arr {
-    width: 32px;
-    height: 50px;
+  .board-strings {
+    display: none;
   }
 
   nav {
