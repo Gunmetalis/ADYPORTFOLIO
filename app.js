@@ -15,6 +15,7 @@ const videos = [
   { slug: 'jugni-ji', video: 'video/jugni-ji.mp4', n: 'V-004', title: 'JUGNI JI', cover: 'img/cover-jugni-ji.jpg', url: 'https://www.instagram.com/share/_mzB2jAqj' },
   { slug: 'touch-the-sky', video: 'video/touch-the-sky.mp4', n: 'V-005', title: 'TOUCH THE SKY', cover: 'img/cover-touch-the-sky.jpg', url: 'https://www.instagram.com/share/_p_K4ObS-', tag: 'SCHOOL ANNUAL DAY · PERSONAL' },
 ];
+
 // set: 'bw' (black & white), 'color', or 'jaipur'
 const photos = [
   { src: 'img/photo-1.jpg', set: 'bw', alt: 'A wooden ladder lit against black' },
@@ -37,8 +38,8 @@ const photos = [
   { src: 'img/jaipur-12.jpg', set: 'jaipur', alt: 'A crowded market street at night' },
   { src: 'img/jaipur-13.jpg', set: 'jaipur', alt: 'A red-lit gate and a lit ferris wheel at night' },
   { src: 'img/jaipur-14.jpg', set: 'jaipur', alt: 'A dark street with neon hotel signs' },
-  // Add more Jaipur photos above, e.g. { src: 'img/jaipur-15.jpg', set: 'jaipur', alt: 'Describe the photo' },
 ];
+
 const designs = [
   { src: 'img/design-1.jpg', alt: 'Poster: Creativity. Corporatized.' },
   { src: 'img/design-2.jpg', alt: 'Poster: Everyones wrong in their own way' },
@@ -46,107 +47,397 @@ const designs = [
   { src: 'img/design-4.jpg', alt: 'Poster: generic retro BlackBerry design' },
   { src: 'img/design-5.jpg', alt: 'Poster: generic retro Nokia design' },
 ];
+
 const bcdPosters = [
   ['img/bcd-post-1.jpg', 'BCD poster: creative hub for filmmakers, designers, editors'],
   ['img/bcd-post-2.jpg', 'BCD poster: aesthetic attracts'],
   ['img/bcd-post-4.jpg', 'BCD poster: no AI, no minimalism, be bold'],
   ['img/bcd-lotr.jpg', 'BCD poster: one department to rule them all'],
 ];
+
 const competitions = [
   { title: 'DOG PHOTOGRAPHY COMPETITION', poster: 'img/dog-poster.jpg', entries: ['img/dog-1.jpg', 'img/dog-2.jpg', 'img/dog-3.jpg'] },
   { title: 'CAT PHOTOGRAPHY COMPETITION', poster: 'img/cat-poster.jpg', entries: ['img/cat-1.jpg', 'img/cat-2.jpg', 'img/cat-3.jpg'] },
 ];
+
 // Music for the player. Upload mp3 files to the audio/ folder, then add one line per track:
 // { title: 'Track name', src: 'audio/track-1.mp3' },
 const TRACKS = [];
 
-const sets = [['bw', 'Black & White'], ['color', 'Colour'], ['jaipur', 'Jaipur']];
+const sets = [
+  ['bw', 'Black & White'],
+  ['color', 'Colour'],
+  ['jaipur', 'Jaipur']
+];
 
-/* ===== PAGES ===== */
+/* ===== HELPERS & SHARED UI ===== */
 const pad = n => String(n).padStart(2, '0');
-const lbBtn = p => `<button data-lb="${p.src}" aria-label="View larger: ${p.alt}"><img src="${p.src}" alt="${p.alt}" loading="lazy"></button>`;
-const bgw = t => `<div class="bgword" aria-hidden="true"><span>${t}</span></div>`;
-const head = (t, c) => `<div class="head">${bgw(t)}<h1 class="sr">${t}</h1><span class="mono cap">${c}</span></div>`;
-const tagOf = v => v.tag ? `<span class="tag">${v.tag}</span>` : '';
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const tagOf = v => v.tag ? `<span class="tag ${v.tag.includes('WINNER') ? 'hot' : ''}">${v.tag}</span>` : '';
 
+const lab = (left, right = '') => `
+  <div class="lab mono">
+    <span>${left}<i class="cursor">_</i></span>
+    ${right ? `<span class="cap">${right}</span>` : ''}
+  </div>`;
+
+const pageHeader = (kicker, title, outlineWord, metaLeft, metaRight) => `
+  <header class="page-head">
+    <div class="wrap">
+      <span class="kicker mono">${kicker}</span>
+      <h1 class="display-title">${title} ${outlineWord ? `<span class="outline">${outlineWord}</span>` : ''}</h1>
+      <div class="page-meta mono">
+        <span>${metaLeft}</span>
+        <span>${metaRight}</span>
+      </div>
+    </div>
+  </header>`;
+
+/* ===== VHS SHELF ===== */
 const SHELVES = {};
 function shelfHTML(id) {
   const S = SHELVES[id], it = S.items, k = S.i;
   const tapes = it.map((x, j) => j === k
-    ? `<a class="case" href="${x.href}"><div class="band">VHS · ${x.n}</div><img class="art" src="${x.img}" alt="Cover: ${x.t}"><div class="lbl"><b>${x.t}</b><span class="mono">${x.sub}</span><span class="bars"></span></div></a>`
-    : `<button class="spine c-${x.c}" data-shelf="${id}" data-i="${j}" aria-label="Select ${x.t}"><span class="sn mono">${x.n}</span><span class="st">${x.t}</span><span class="sn mono">▶</span></button>`).join('');
-  return `<div class="shelf"><button class="arr" data-shelf="${id}" data-d="-1" aria-label="Previous tape">←</button>${tapes}<button class="arr" data-shelf="${id}" data-d="1" aria-label="Next tape">→</button></div><p class="mono cap" style="text-align:center">TAPE ${pad(k + 1)} / ${pad(it.length)} — CLICK THE TAPE TO OPEN</p>`;
+    ? `<a class="case" href="${x.href}">
+        <div class="band"><span>VHS // ${x.n}</span><span>PLAY ▶</span></div>
+        <img class="art" src="${x.img}" alt="Cover: ${esc(x.t)}">
+        <div class="lbl">
+          <b>${x.t}</b>
+          <span class="mono cap">${x.sub}</span>
+          <span class="bars" aria-hidden="true"></span>
+        </div>
+      </a>`
+    : `<button class="spine c-${x.c}" data-shelf="${id}" data-i="${j}" aria-label="Select ${esc(x.t)}">
+        <span class="sn mono">${x.n}</span>
+        <span class="st">${x.t}</span>
+        <span class="sn mono">▶</span>
+      </button>`
+  ).join('');
+
+  return `
+    <div class="shelf">
+      <button class="arr" data-shelf="${id}" data-d="-1" aria-label="Previous tape">←</button>
+      ${tapes}
+      <button class="arr" data-shelf="${id}" data-d="1" aria-label="Next tape">→</button>
+    </div>
+    <p class="shelf-foot mono">TAPE ${pad(k + 1)} / ${pad(it.length)} — SELECT SPINE OR CLICK CASE TO OPEN</p>`;
 }
+
+/* ===== PAGES ===== */
 function home() {
-  SHELVES.home = { i: 0, items: [
-    { t: 'VIDEOGRAPHY', n: '01', sub: pad(videos.length) + ' TAPES', img: videos[2].cover, href: '#/videography', c: 'a' },
-    { t: 'PHOTOGRAPHY', n: '02', sub: pad(photos.length) + ' FRAMES', img: photos[0].src, href: '#/photography', c: 'b' },
-    { t: 'DESIGN', n: '03', sub: pad(designs.length) + ' POSTERS', img: designs[0].src, href: '#/design', c: 'c' }] };
-  return `<header class="hero"><h1 class="sr">ADY</h1><canvas id="adycv" aria-hidden="true"></canvas><div class="sub">FILMMAKER · PHOTOGRAPHER · DESIGNER</div><div class="hint mono cap">SCROLL ↓</div></header>
-  <section id="work" class="wrap" style="padding-top:40px"><span class="lab mono">SECTIONS</span><div id="shelfw-home">${shelfHTML('home')}</div></section>
-  <section class="rome"><a href="#/about" aria-label="About ADY"><img src="img/rome.jpg" alt="Poster: Rome wasn’t built in a day, neither will I be. Ady, filmmaker, photographer, designer, in the making."></a></section>
-  <section class="wrap" style="padding-top:8px"><a class="bcdbar" href="#/bcd"><b>BCD</b><span class="mono">BUREAU OF CINEMATIC DESIGN</span><strong style="font-size:22px">IDEAS FIND PEOPLE. PEOPLE MAKE THINGS. →</strong></a></section>`;
+  SHELVES.home = {
+    i: 0,
+    items: [
+      { t: 'VIDEOGRAPHY', n: '01', sub: pad(videos.length) + ' REELS · MOTION', img: videos[2].cover, href: '#/videography', c: 'a' },
+      { t: 'PHOTOGRAPHY', n: '02', sub: pad(photos.length) + ' STILLS · 35MM / DIGITAL', img: photos[0].src, href: '#/photography', c: 'b' },
+      { t: 'DESIGN', n: '03', sub: pad(designs.length) + ' POSTERS · GRAPHICS', img: designs[0].src, href: '#/design', c: 'c' }
+    ]
+  };
+
+  return `
+    <header class="hero">
+      <div class="hero-top mono">
+        <span>ARCHIVE // DELHI, IN</span>
+        <span>CH-01 · REC ●</span>
+      </div>
+      <h1 class="sr">ADY — ACID TM®</h1>
+      <canvas id="adycv" aria-hidden="true"></canvas>
+      <div class="sub">FILMMAKER · PHOTOGRAPHER · DESIGNER</div>
+      <div class="hint mono">
+        <span>CREATIVITY WITHOUT PERMISSION</span>
+        <span>SCROLL ↓</span>
+      </div>
+    </header>
+
+    <div class="ticker">
+      <span>CREATIVITY HAS BEEN CORPORATIZED. TAKE IT BACK.</span>
+      <span>EXPRESSION IS NOT A PRODUCT.</span>
+    </div>
+
+    <section id="work" class="wrap">
+      ${lab('01 ARCHIVE DECK', 'SELECT MEDIUM')}
+      <div id="shelfw-home">${shelfHTML('home')}</div>
+    </section>
+
+    <section class="wrap" style="padding-top:16px">
+      <div class="manifesto-grid">
+        <div>
+          <span class="mono glow" style="color:var(--sea)">// 02 MANIFESTO</span>
+          <h2 class="manifesto-quote">Creativity has been <em>corporatized.</em> Take it back.</h2>
+          <p class="manifesto-copy">I shoot, edit and design my own work—interested in where storytelling meets visual experiments, and making things that don’t ask permission.</p>
+          <a class="btn accent" href="#/about">Read Statement →</a>
+        </div>
+        <a class="rome-card" href="#/about" aria-label="About ADY">
+          <img src="img/rome.jpg" alt="Poster: Rome wasn’t built in a day, neither will I be. Ady, filmmaker, photographer, designer, in the making.">
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-top:16px">
+      ${lab('03 COLLECTIVE', 'DELHI CREATIVE HUB')}
+      <a class="bcdbar" href="#/bcd">
+        <b>BCD</b>
+        <div class="bcd-mid">
+          <span class="mono">BUREAU OF CINEMATIC DESIGN</span>
+          <strong>IDEAS FIND PEOPLE. PEOPLE MAKE THINGS.</strong>
+        </div>
+        <span class="btn">Enter Collective →</span>
+      </a>
+    </section>`;
 }
+
 function vlist() {
-  SHELVES.vid = { i: Math.max(0, videos.findIndex(v => v.featured)), items: videos.map((v, i) => ({ t: v.title, n: v.n, sub: v.tag || 'WATCH', img: v.cover, href: '#/videography/' + v.slug, c: ['a', 'b', 'c'][i % 3] })) };
-  return `<main class="wrap">${head('Videography', pad(videos.length) + ' TAPES')}<div id="shelfw-vid">${shelfHTML('vid')}</div></main>`;
+  SHELVES.vid = {
+    i: Math.max(0, videos.findIndex(v => v.featured)),
+    items: videos.map((v, i) => ({
+      t: v.title,
+      n: v.n,
+      sub: v.tag || 'WATCH FILM',
+      img: v.cover,
+      href: '#/videography/' + v.slug,
+      c: ['a', 'b', 'c'][i % 3]
+    }))
+  };
+
+  const cards = videos.map(v => `
+    <a class="vcard" href="#/videography/${v.slug}">
+      <div class="vthumb">
+        <img src="${v.cover}" alt="Cover frame from ${esc(v.title)}" loading="lazy">
+      </div>
+      <div class="vmeta">
+        <div class="vtop mono">
+          <span>${v.n}</span>
+          ${tagOf(v)}
+        </div>
+        <h2>${v.title}</h2>
+      </div>
+    </a>`).join('');
+
+  return `
+    <main>
+      ${pageHeader('01 // MOTION ARCHIVE', 'Film &', 'Reels', pad(videos.length) + ' TAPES CATALOGUED', 'DELHI / INDIA')}
+      <div class="wrap">
+        ${lab('TAPE SELECTOR', 'INTERACTIVE DECK')}
+        <div id="shelfw-vid">${shelfHTML('vid')}</div>
+
+        <div style="margin-top:64px">
+          ${lab('FULL INDEX', 'CLICK ANY REEL TO SCREEN')}
+          <div class="vgrid">${cards}</div>
+        </div>
+      </div>
+    </main>`;
 }
+
 function vdetail(v) {
-  const img = `<img src="${v.cover}" alt="Cover frame from ${v.title}" style="width:100%;border:1px solid var(--grey)">`;
+  const posterImg = `<img src="${v.cover}" alt="Cover frame from ${esc(v.title)}">`;
   const media = v.video
-    ? `<video controls playsinline preload="metadata" poster="${v.cover}" src="${v.video}" style="width:100%;border:1px solid var(--grey);background:#000"></video>`
-    : (v.url ? `<a href="${v.url}" target="_blank" rel="noopener">${img}</a>` : img);
-  return `<main class="wrap"><a class="back mono" href="#/videography">← VIDEOGRAPHY</a>
-  <div class="mono" style="margin-bottom:8px">${v.n} ${tagOf(v)}</div>
-  <h1 class="page" style="margin:0 0 24px">${v.title}</h1>
-  ${media}
-  <p class="mono cap" style="margin-top:12px">${v.n} · ${CREDIT}</p>
-  ${v.url ? `<a class="btn" href="${v.url}" target="_blank" rel="noopener">Also on Instagram ↗</a>` : `<span class="btn off">Coming soon</span>`}</main>`;
+    ? `<video controls playsinline preload="metadata" poster="${v.cover}" src="${v.video}"></video>`
+    : (v.url ? `<a href="${v.url}" target="_blank" rel="noopener">${posterImg}</a>` : posterImg);
+
+  return `
+    <main class="wrap">
+      <a class="back mono" href="#/videography">← BACK TO FILM ARCHIVE</a>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+        <span class="mono" style="color:var(--sea)">${v.n}</span>
+        ${tagOf(v)}
+      </div>
+      <h1 class="display-title">${v.title}</h1>
+
+      <div class="theater">${media}</div>
+
+      <div class="vspec">
+        <span class="mono cap">${v.n} · ${CREDIT}</span>
+        ${v.url
+          ? `<a class="btn" href="${v.url}" target="_blank" rel="noopener">Watch on Instagram ↗</a>`
+          : `<span class="btn off">Release Coming Soon</span>`}
+      </div>
+    </main>`;
 }
+
+let activeSet = 'all';
+function renderPhotosGrid(filter) {
+  const list = filter === 'all' ? photos : photos.filter(p => p.set === filter);
+  if (!list.length) return `<p class="mono cap">NO IMAGES IN THIS SET YET.</p>`;
+  return list.map((p, i) => {
+    const label = sets.find(s => s[0] === p.set)?.[1] || p.set;
+    return `
+      <button class="shot" data-lb-set="${filter}" data-lb-idx="${i}" aria-label="View larger: ${esc(p.alt)}">
+        <img src="${p.src}" alt="${esc(p.alt)}" loading="${i < 6 ? 'eager' : 'lazy'}">
+        <div class="shot-cap mono">
+          <span>#${pad(i + 1)} · ${label}</span>
+          <span>EXPAND ↗</span>
+        </div>
+      </button>`;
+  }).join('');
+}
+
 function plist() {
-  return `<main class="wrap">${head('Photography', pad(photos.length) + ' IMAGES')}${sets.map(([k, t], i) => {
-    const p = photos.filter(x => x.set === k);
-    return `<section class="set"><h2>${pad(i + 1)} ${t}</h2>${p.length
-      ? `<button class="frame" data-set="${k}" aria-label="Open all ${p.length} ${t} photos">${p.map((x, j) => `<img class="${j ? '' : 'on'}" src="${x.src}" alt="${x.alt}" loading="${j ? 'lazy' : 'eager'}">`).join('')}</button><p class="mono cap">OPEN ALL ${pad(p.length)} →</p>`
-      : '<div class="ph mono">PHOTOS TO BE ADDED</div>'}</section>`;
-  }).join('')}</main>`;
+  const filters = [['all', 'All Frames', photos.length], ...sets.map(([k, t]) => [k, t, photos.filter(p => p.set === k).length])];
+  return `
+    <main>
+      ${pageHeader('02 // STILL ARCHIVE', 'Photo', 'Stills', pad(photos.length) + ' UNALTERED FRAMES', 'CLICK ANY FRAME FOR FULLSCREEN')}
+      <div class="wrap">
+        <div class="filter-bar" role="tablist" aria-label="Photo series">
+          ${filters.map(([k, t, count]) => `
+            <button class="fbtn mono ${activeSet === k ? 'on' : ''}" data-filter="${k}">
+              ${t} (${pad(count)})
+            </button>`).join('')}
+        </div>
+        <div class="contact-sheet" id="photo-grid">
+          ${renderPhotosGrid(activeSet)}
+        </div>
+      </div>
+    </main>`;
 }
-const dlist = () => `<div class="dpage"><div class="wrap">${head('Design', pad(designs.length) + ' POSTERS')}
-  <div class="collage">${designs.map(d => `<button class="po" data-lb="${d.src}" aria-label="View larger: ${d.alt}"><img src="${d.src}" alt="${d.alt}" loading="lazy"></button>`).join('')}</div></div></div>`;
+
+function dlist() {
+  return `
+    <main>
+      ${pageHeader('03 // GRAPHIC ARCHIVE', 'Poster', 'Design', pad(designs.length) + ' WORKS', 'PRINT & DIGITAL EXPERIMENTS')}
+      <div class="wrap">
+        <div class="poster-grid">
+          ${designs.map((d, i) => `
+            <button class="poster-card" data-lb-design="${i}" aria-label="View larger: ${esc(d.alt)}">
+              <img src="${d.src}" alt="${esc(d.alt)}" loading="lazy">
+              <div class="pcap mono">
+                <span>PL-${pad(i + 1)}</span>
+                <span>VIEW FULL ↗</span>
+              </div>
+            </button>`).join('')}
+        </div>
+      </div>
+    </main>`;
+}
 
 function about() {
-  return `<main><div class="wrap">${bgw('About')}<div class="about2" style="margin-top:40px"><div class="left"><h1 class="sr">About</h1>
-  <p>I make films, photographs and designs. I shoot, edit and design my own work, and I’m still working out what it all adds up to.</p>
-  <p>I’m interested in where storytelling meets visual experiments, and in making things that don’t have to ask permission.</p>
-  <p>Creativity should stay personal and experimental, not shaped by formulas or expectations.</p></div>
-  <button data-lb="img/rome.jpg" aria-label="View larger: Rome poster"><img src="img/rome.jpg" alt="Poster: Rome wasn’t built in a day, neither will I be. Ady, filmmaker, photographer, designer, in the making."></button></div></div>
-  <section class="wrap"><span class="lab mono" style="margin-top:56px">PIXEL STUDIES</span><div class="dual">
-  <button data-lb="img/pixel-a.png" aria-label="View larger: dithered ladder, pixel study 01"><img src="img/pixel-a.png" alt="Pixel study 01: the ladder photograph dithered into turquoise pixels on dark blue" loading="lazy"><span class="mono">STUDY 01 · THE LADDER</span></button>
-  <button data-lb="img/pixel-alley.png" aria-label="View larger: dithered alley, pixel study 02"><img src="img/pixel-alley.png" alt="Pixel study 02: the alley photograph dithered into turquoise pixels on dark blue" loading="lazy"><span class="mono">STUDY 02 · THE ALLEY</span></button></div></section>
-  <div class="band2" style="margin-top:80px"><div class="wrap"><p>Creativity has been corporatized. Take it back.</p><p class="mono" style="margin-top:24px">Expression is not a product.</p></div></div>
-  <section class="wrap"><div class="head"><span class="mono">ACHIEVEMENTS</span></div>
-  <div class="ach"><b>DRISHYAM</b><div>Photography competition, JCC College. Winner. <a href="#/photography" style="color:var(--sea)">Winning photograph: Teekhi Sabzi ↗</a></div></div>
-  <div class="ach"><b>WTF STOP</b><div>Reel-making competition by Invictus, Sri Guru Gobind Singh College (online). Winner. <a href="#/videography/creativity" style="color:var(--sea)">Winning reel: Creativity ↗</a></div></div></section></main>`;
-}
-function bcd() {
-  return `<main class="wrap">${bgw('BCD')}<div style="margin-top:24px"><img src="img/bcd-logo.jpg" alt="BCD logo" style="width:200px;margin:0 auto 24px;border:1px solid var(--grey)"><h1 class="page" style="margin:0;font-size:clamp(32px,6vw,72px)">Bureau of Cinematic Design</h1><p class="mono" style="margin-top:12px">IDEAS FIND PEOPLE. PEOPLE MAKE THINGS.</p></div>
-  <section style="padding-bottom:24px"><p style="max-width:62ch;margin:0 auto">A Delhi-based creative collective of about 20 people: filmmakers, photographers, designers and editors. BCD connects creative people, shares project ideas and pitches, helps people find collaborators and runs creative competitions.</p></section>
-  <div class="strip">${bcdPosters.map(p => `<button data-lb="${p[0]}" style="background:none;border:0;cursor:zoom-in"><img src="${p[0]}" alt="${p[1]}" loading="lazy"></button>`).join('')}</div>
-  <section><div class="head"><span class="mono">ACTIVITIES</span></div>
-  ${competitions.map((c, i) => `<h2 class="mono" style="font-size:14px;margin-bottom:12px">${pad(i + 1)} ${c.title}</h2><div class="ent">${[c.poster, ...c.entries].map(s => `<button data-lb="${s}" style="background:none;border:0;cursor:zoom-in"><img src="${s}" alt="${c.title}" loading="lazy"></button>`).join('')}</div>`).join('')}
-  <h2 class="mono" style="font-size:14px;margin-bottom:12px">03 DOUBLE EXPOSURE COLLABORATION</h2>
-  <p style="max-width:62ch;margin:0 auto 16px">After a group discussion, two members collaborated on a double-exposure photograph, published on BCD’s Instagram.</p>
-  <button data-lb="img/double-exposure.jpg" style="background:none;border:0;cursor:zoom-in;width:min(100%,760px)"><img src="img/double-exposure.jpg" alt="Double-exposure photograph: a silhouette watching fireworks over a city skyline" style="width:100%;border:1px solid var(--grey)" loading="lazy"></button></section></main>`;
-}
-function contact() {
-  return `<main class="wrap">${bgw('Contact')}<h1 class="sr">Contact</h1><div class="mono" style="font-size:16px;line-height:2.2;margin-top:24px">
-  <div>INSTAGRAM <a href="${IG}" target="_blank" rel="noopener" style="color:var(--sea)">@adywasonaroll ↗</a></div>
-  <div>EMAIL ${EMAIL ? `<a href="mailto:${EMAIL}" style="color:var(--sea)">${EMAIL}</a>` : '<span class="cap">[TO BE ADDED]</span>'}</div>
-  <div>OTHER LINKS <span class="cap">[TO BE ADDED]</span></div></div></main>`;
-}
-const footer = () => `<footer class="mono"><span>© ACID TM® — STILL IN THE MAKING.</span><span class="cap">CREATIVITY WITHOUT PERMISSION.</span></footer>`;
+  return `
+    <main>
+      ${pageHeader('04 // DOSSIER', 'About', 'ADY', 'FILMMAKER · PHOTOGRAPHER · DESIGNER', 'DELHI, INDIA')}
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="about-body">
+            <p>I make films, photographs and designs. I shoot, edit and design my own work, and I’m still working out what it all adds up to.</p>
+            <p>I’m interested in where storytelling meets visual experiments, and in making things that don’t have to ask permission.</p>
+            <p>Creativity should stay personal and experimental, not shaped by formulas or expectations.</p>
+          </div>
+          <button class="about-poster" data-lb-single="img/rome.jpg" data-lb-cap="Rome wasn’t built in a day, neither will I be — ADY" aria-label="View larger: Rome poster">
+            <img src="img/rome.jpg" alt="Poster: Rome wasn’t built in a day, neither will I be. Ady, filmmaker, photographer, designer, in the making.">
+          </button>
+        </div>
+      </div>
 
-/* ===== ADY: grainy gradient letters, jittery outline ===== */
+      <div class="manifesto-band">
+        <div class="wrap">
+          <p>Creativity has been corporatized. Take it back.</p>
+          <span class="mono" style="display:block;margin-top:16px">EXPRESSION IS NOT A PRODUCT.</span>
+        </div>
+      </div>
+
+      <section class="wrap" style="padding-top:16px">
+        ${lab('PIXEL STUDIES', 'DITHERED EXPERIMENTS')}
+        <div class="dual">
+          <button class="study-card" data-lb-single="img/pixel-a.png" data-lb-cap="STUDY 01 · THE LADDER" aria-label="View larger: dithered ladder, pixel study 01">
+            <img src="img/pixel-a.png" alt="Pixel study 01: the ladder photograph dithered into turquoise pixels on dark blue" loading="lazy">
+            <span class="mono" style="color:var(--sea)">STUDY 01 · THE LADDER</span>
+          </button>
+          <button class="study-card" data-lb-single="img/pixel-alley.png" data-lb-cap="STUDY 02 · THE ALLEY" aria-label="View larger: dithered alley, pixel study 02">
+            <img src="img/pixel-alley.png" alt="Pixel study 02: the alley photograph dithered into turquoise pixels on dark blue" loading="lazy">
+            <span class="mono" style="color:var(--sea)">STUDY 02 · THE ALLEY</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="wrap" style="padding-top:16px">
+        ${lab('RECOGNITION', 'SELECTED WINS')}
+        <div class="ach">
+          <b>DRISHYAM</b>
+          <div>Photography competition, JCC College — Winner. <a href="#/photography">Winning photograph: Teekhi Sabzi ↗</a></div>
+        </div>
+        <div class="ach">
+          <b>WTF STOP</b>
+          <div>Reel-making competition by Invictus, Sri Guru Gobind Singh College (online) — Winner. <a href="#/videography/creativity">Winning reel: Creativity ↗</a></div>
+        </div>
+      </section>
+    </main>`;
+}
+
+function bcd() {
+  return `
+    <main>
+      ${pageHeader('05 // COLLECTIVE', 'Bureau of', 'Cinematic Design', 'IDEAS FIND PEOPLE. PEOPLE MAKE THINGS.', 'DELHI · ~20 CREATIVES')}
+      <div class="wrap">
+        <div class="bcd-head">
+          <img src="img/bcd-logo.jpg" alt="BCD logo">
+          <p style="font-size:19px;max-width:62ch">A Delhi-based creative collective of about 20 people: filmmakers, photographers, designers and editors. BCD connects creative people, shares project ideas and pitches, helps people find collaborators and runs creative competitions.</p>
+        </div>
+
+        <section style="padding-bottom:24px">
+          ${lab('MANIFESTO POSTERS', 'BCD PRINT SERIES')}
+          <div class="strip">
+            ${bcdPosters.map((p, i) => `
+              <button data-lb-single="${p[0]}" data-lb-cap="${esc(p[1])}" aria-label="View larger: ${esc(p[1])}">
+                <img src="${p[0]}" alt="${esc(p[1])}" loading="lazy">
+              </button>`).join('')}
+          </div>
+        </section>
+
+        <section style="padding-top:24px">
+          ${lab('COMMUNITY ACTIVITIES', 'COMPETITIONS & COLLABS')}
+          ${competitions.map((c, i) => `
+            <h2 class="mono" style="color:var(--sea);margin-bottom:12px">${pad(i + 1)} // ${c.title}</h2>
+            <div class="ent">
+              ${[c.poster, ...c.entries].map(s => `
+                <button data-lb-single="${s}" data-lb-cap="${esc(c.title)}" aria-label="View larger: ${esc(c.title)}">
+                  <img src="${s}" alt="${esc(c.title)}" loading="lazy">
+                </button>`).join('')}
+            </div>`).join('')}
+
+          <h2 class="mono" style="color:var(--sea);margin-bottom:10px">03 // DOUBLE EXPOSURE COLLABORATION</h2>
+          <p class="cap" style="max-width:62ch">After a group discussion, two members collaborated on a double-exposure photograph, published on BCD’s Instagram.</p>
+          <button class="collab-box" data-lb-single="img/double-exposure.jpg" data-lb-cap="BCD Double Exposure Collaboration" aria-label="View larger: Double-exposure photograph">
+            <img src="img/double-exposure.jpg" alt="Double-exposure photograph: a silhouette watching fireworks over a city skyline" loading="lazy">
+          </button>
+        </section>
+      </div>
+    </main>`;
+}
+
+function contact() {
+  return `
+    <main>
+      ${pageHeader('06 // TRANSMISSION', 'Get In', 'Touch', 'DIRECT CHANNELS', 'DELHI, INDIA')}
+      <div class="wrap">
+        <div class="contact-table">
+          <div class="crow">
+            <span class="mono" style="color:var(--sea)">INSTAGRAM</span>
+            <a href="${IG}" target="_blank" rel="noopener">@adywasonaroll ↗</a>
+            <span class="mono cap">ACTIVE</span>
+          </div>
+          <div class="crow">
+            <span class="mono" style="color:var(--sea)">EMAIL</span>
+            ${EMAIL
+              ? `<a href="mailto:${EMAIL}">${EMAIL}</a><button class="btn" id="copy-email" data-email="${esc(EMAIL)}">Copy</button>`
+              : `<span class="mono cap">[TO BE ADDED IN APP.JS]</span><span></span>`}
+          </div>
+          <div class="crow">
+            <span class="mono" style="color:var(--sea)">COLLECTIVE</span>
+            <a href="#/bcd">Bureau of Cinematic Design →</a>
+            <span class="mono cap">DELHI</span>
+          </div>
+        </div>
+      </div>
+    </main>`;
+}
+
+const footer = () => `
+  <footer class="mono">
+    <div class="foot-in">
+      <span style="color:var(--sea)">© ACID TM® — STILL IN THE MAKING.</span>
+      <span class="cap">CREATIVITY WITHOUT PERMISSION.</span>
+    </div>
+  </footer>`;
+
+/* ===== ADY HERO CANVAS ===== */
 let heroStop = null;
 function heroStart() {
   if (heroStop) { heroStop(); heroStop = null; }
@@ -161,93 +452,167 @@ function heroStart() {
   let J = { ax: 0, ay: 0, bx: 0, by: 0, lx: 0, ly: 0 };
   const F = s => s + 'px "Archivo Black"';
   const rnd = a => (Math.random() * 2 - 1) * a;
+
   function size() {
-    d = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = off.width = W * d; cv.height = off.height = H * d;
-    ctx.setTransform(d, 0, 0, d, 0, 0); o.setTransform(d, 0, 0, d, 0, 0);
-    ctx.font = F(100); fs = 100 * W / ctx.measureText('ADY').width * 0.95;
+    d = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth;
+    H = cv.clientHeight;
+    cv.width = off.width = W * d;
+    cv.height = off.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    o.setTransform(d, 0, 0, d, 0, 0);
+    ctx.font = F(100);
+    fs = 100 * W / ctx.measureText('ADY').width * 0.92;
     ctx.font = o.font = F(fs);
-    const m = ctx.measureText('ADY'); bw = m.width; bh = m.actualBoundingBoxAscent; bx = (W - bw) / 2; by = H / 2 + bh / 2 - 12;
+    const m = ctx.measureText('ADY');
+    bw = m.width;
+    bh = m.actualBoundingBoxAscent;
+    bx = (W - bw) / 2;
+    by = H / 2 + bh / 2 - 10;
     if (sub) sub.style.top = (by + Math.max(18, fs * 0.07)) + 'px';
   }
+
   function paint(im, alpha, now) {
     if (!(im.complete && im.naturalWidth)) return;
-    const s = Math.max(bw * 1.12 / im.naturalWidth, bh / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+    const s = Math.max(bw * 1.12 / im.naturalWidth, bh / im.naturalHeight);
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
     const drift = Math.sin(now / 3200) * (w - bw) / 2;
-    o.globalAlpha = alpha; o.drawImage(im, bx + (bw - w) / 2 + drift, by - bh + (bh - h) / 2, w, h); o.globalAlpha = 1;
+    o.globalAlpha = alpha;
+    o.drawImage(im, bx + (bw - w) / 2 + drift, by - bh + (bh - h) / 2, w, h);
+    o.globalAlpha = 1;
   }
+
   function draw(now) {
-    const el = now - t0, cur = Math.floor(el / HOLD) % imgs.length, ph = el % HOLD, mix = ph > HOLD - FADE ? (ph - (HOLD - FADE)) / FADE : 0;
-    o.clearRect(0, 0, W, H); o.globalCompositeOperation = 'source-over'; o.fillStyle = '#fff'; o.fillText('ADY', bx, by);
-    o.globalCompositeOperation = 'source-in'; paint(imgs[cur], 1, now);
-    if (mix > 0) { o.globalCompositeOperation = 'source-atop'; paint(imgs[(cur + 1) % imgs.length], mix, now); }
+    const el = now - t0, cur = Math.floor(el / HOLD) % imgs.length, ph = el % HOLD;
+    const mix = ph > HOLD - FADE ? (ph - (HOLD - FADE)) / FADE : 0;
+    o.clearRect(0, 0, W, H);
     o.globalCompositeOperation = 'source-over';
+    o.fillStyle = '#fff';
+    o.fillText('ADY', bx, by);
+    o.globalCompositeOperation = 'source-in';
+    paint(imgs[cur], 1, now);
+    if (mix > 0) {
+      o.globalCompositeOperation = 'source-atop';
+      paint(imgs[(cur + 1) % imgs.length], mix, now);
+    }
+    o.globalCompositeOperation = 'source-over';
+
     ctx.clearRect(0, 0, W, H);
-    ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2, fs * 0.007);
-    ctx.strokeStyle = '#64DBE8'; ctx.strokeText('ADY', bx + J.ax, by + J.ay);
-    ctx.globalAlpha = .9; ctx.strokeStyle = '#FF6D04'; ctx.strokeText('ADY', bx + J.bx, by + J.by); ctx.globalAlpha = 1;
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = Math.max(2, fs * 0.007);
+    ctx.strokeStyle = '#64DBE8';
+    ctx.strokeText('ADY', bx + J.ax, by + J.ay);
+    ctx.globalAlpha = 0.9;
+    ctx.strokeStyle = '#FF6D04';
+    ctx.strokeText('ADY', bx + J.bx, by + J.by);
+    ctx.globalAlpha = 1;
+
     const dx = burst ? 8 + Math.random() * 10 : 3;
-    ctx.fillStyle = '#FF6D04'; ctx.fillText('ADY', bx - dx, by);
-    ctx.fillStyle = '#64DBE8'; ctx.fillText('ADY', bx + dx, by);
+    ctx.fillStyle = '#FF6D04';
+    ctx.fillText('ADY', bx - dx, by);
+    ctx.fillStyle = '#64DBE8';
+    ctx.fillText('ADY', bx + dx, by);
     ctx.drawImage(off, J.lx, J.ly, W, H);
-    if (burst) for (let k = 0; k < 5; k++) {
-      const sy = by - bh + Math.random() * bh, sh = 4 + Math.random() * 24;
-      ctx.drawImage(cv, 0, sy * d, cv.width, sh * d, rnd(60), sy, W, sh);
+
+    if (burst) {
+      for (let k = 0; k < 5; k++) {
+        const sy = by - bh + Math.random() * bh, sh = 4 + Math.random() * 24;
+        ctx.drawImage(cv, 0, sy * d, cv.width, sh * d, rnd(60), sy, W, sh);
+      }
     }
   }
+
   function tick(now) {
-    if (dead) return; raf = requestAnimationFrame(tick);
-    if (now - tDraw < 40) return; tDraw = now;
+    if (dead) return;
+    raf = requestAnimationFrame(tick);
+    if (now - tDraw < 40) return;
+    tDraw = now;
     if (now - tJit > 80) {
-      tJit = now; const a = fs * 0.007;
-      J = { ax: rnd(a), ay: rnd(a), bx: rnd(a * 1.4), by: rnd(a * 1.4), lx: rnd(1.2), ly: rnd(1.2) };
+      tJit = now;
+      const a = fs * 0.006;
+      J = { ax: rnd(a), ay: rnd(a), bx: rnd(a * 1.4), by: rnd(a * 1.4), lx: rnd(1.1), ly: rnd(1.1) };
       if (burst) burst--;
     }
-    if (now > tBurst) { burst = 5; tBurst = now + 2200 + Math.random() * 2600; }
+    if (now > tBurst) {
+      burst = 5;
+      tBurst = now + 2400 + Math.random() * 2600;
+    }
     draw(now);
   }
+
   const onResize = () => { size(); draw(performance.now()); };
   window.addEventListener('resize', onResize);
   heroStop = () => { dead = true; cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); };
   (document.fonts ? document.fonts.load(F(100), 'ADY') : Promise.resolve()).then(() => {
-    if (dead) return; size(); draw(performance.now());
+    if (dead) return;
+    size();
+    draw(performance.now());
     imgs[0].onload = () => { if (!dead) draw(performance.now()); };
     if (!still) raf = requestAnimationFrame(tick);
   });
 }
 
-/* ===== helpers ===== */
-function fitWords() {
-  document.querySelectorAll('.bgword').forEach(el => {
-    const s = el.firstElementChild; s.style.fontSize = '100px';
-    const w = s.getBoundingClientRect().width, cw = el.clientWidth;
-    if (w && cw) s.style.fontSize = Math.min(100 * cw * 0.98 / w, 360) + 'px';
-  });
-}
-let cycle = null;
-function startCycle() {
-  clearInterval(cycle);
-  const fr = [...document.querySelectorAll('.frame')];
-  if (!fr.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  cycle = setInterval(() => fr.forEach(f => {
-    const im = [...f.querySelectorAll('img')]; if (im.length < 2) return;
-    const i = im.findIndex(x => x.classList.contains('on')); im[i].classList.remove('on'); im[(i + 1) % im.length].classList.add('on');
-  }), 2600);
-}
+/* ===== LIGHTBOX ===== */
 let lb = null;
-function openLB(list, k) {
+function openLB(items, k) {
   closeLB();
-  const el = document.createElement('div'); el.className = 'lb';
-  el.innerHTML = `<img alt="">${list.length > 1 ? '<button class="lbn p" aria-label="Previous">‹</button><button class="lbn n" aria-label="Next">›</button><span class="mono cnt"></span>' : ''}`;
-  lb = { el, list, k, show() { el.querySelector('img').src = this.list[this.k]; const c = el.querySelector('.cnt'); if (c) c.textContent = pad(this.k + 1) + ' / ' + pad(this.list.length); },
-    go(n) { this.k = (this.k + n + this.list.length) % this.list.length; this.show(); } };
-  el.onclick = e => { const b = e.target.closest('.lbn'); if (b) { e.stopPropagation(); lb.go(b.classList.contains('n') ? 1 : -1); } else closeLB(); };
-  document.body.appendChild(el); lb.show();
+  const el = document.createElement('div');
+  el.className = 'lb';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.innerHTML = `
+    <button class="lbx mono" aria-label="Close">ESC ✕</button>
+    <img alt="">
+    ${items.length > 1 ? '<button class="lbn p" aria-label="Previous">‹</button><button class="lbn n" aria-label="Next">›</button>' : ''}
+    <div class="lb-bar mono">
+      <span class="cnt" style="color:var(--sea)"></span>
+      <span class="cap lcap"></span>
+    </div>`;
+
+  lb = {
+    el,
+    items,
+    k,
+    show() {
+      const cur = this.items[this.k];
+      const img = el.querySelector('img');
+      img.src = cur.src;
+      img.alt = cur.alt || '';
+      el.querySelector('.cnt').textContent = this.items.length > 1 ? `${pad(this.k + 1)} / ${pad(this.items.length)}` : 'FULL VIEW';
+      el.querySelector('.lcap').textContent = cur.alt || '';
+    },
+    go(n) {
+      this.k = (this.k + n + this.items.length) % this.items.length;
+      this.show();
+    }
+  };
+
+  el.onclick = e => {
+    const b = e.target.closest('.lbn');
+    if (b) { e.stopPropagation(); lb.go(b.classList.contains('n') ? 1 : -1); return; }
+    if (e.target.tagName === 'IMG') return;
+    closeLB();
+  };
+
+  document.body.appendChild(el);
+  lb.show();
 }
-function closeLB() { if (lb) { lb.el.remove(); lb = null; } }
+
+function closeLB() {
+  if (lb) { lb.el.remove(); lb = null; }
+}
 
 /* ===== ROUTER ===== */
-const routes = { '': home, work: home, videography: vlist, photography: plist, design: dlist, about, bcd, contact };
+const routes = {
+  '': home,
+  work: home,
+  videography: vlist,
+  photography: plist,
+  design: dlist,
+  about,
+  bcd,
+  contact
+};
 const app = document.getElementById('app');
 
 function render() {
@@ -256,48 +621,140 @@ function render() {
   const v = a === 'videography' && b && videos.find(x => x.slug === b);
   app.innerHTML = (v ? vdetail(v) : (routes[a] || home)()) + footer();
   document.title = (v ? v.title : a ? a.toUpperCase() : 'ADY') + ' — ACID TM®';
-  if (a === 'work') document.getElementById('work').scrollIntoView(); else window.scrollTo(0, 0);
-  heroStart(); fitWords(); startCycle();
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.classList.toggle('active', link.dataset.nav === (a || 'work'));
+  });
+
+  if (a === 'work') {
+    const w = document.getElementById('work');
+    if (w) w.scrollIntoView();
+  } else {
+    window.scrollTo(0, 0);
+  }
+
+  heroStart();
+
   document.querySelectorAll('video').forEach(el => el.addEventListener('error', () => {
-    if (el.dataset.failed) return; el.dataset.failed = 1; const s = el.getAttribute('src');
-    el.insertAdjacentHTML('afterend', `<p class="ph mono" style="margin-top:12px">COULD NOT LOAD <a href="${s}" style="color:var(--sea)">${s}</a>. CHECK THAT THE video FOLDER IS AT THE TOP OF THE REPOSITORY AND THE FILE NAME MATCHES EXACTLY.</p>`);
+    if (el.dataset.failed) return;
+    el.dataset.failed = 1;
+    const s = el.getAttribute('src');
+    el.insertAdjacentHTML('afterend', `<p class="mono" style="padding:20px;color:var(--orange)">COULD NOT LOAD <a href="${s}" style="text-decoration:underline">${s}</a>. VERIFY THE video/ FOLDER AT REPO ROOT.</p>`);
   }));
 }
+
 document.addEventListener('click', e => {
+  // VHS Shelf controls
   const sh = e.target.closest('[data-shelf]');
-  if (sh) { const S = SHELVES[sh.dataset.shelf], n = S.items.length; S.i = sh.dataset.i !== undefined ? +sh.dataset.i : (S.i + +sh.dataset.d + n) % n; document.getElementById('shelfw-' + sh.dataset.shelf).innerHTML = shelfHTML(sh.dataset.shelf); return; }
-  const s = e.target.closest('[data-set]');
-  if (s) { openLB(photos.filter(p => p.set === s.dataset.set).map(p => p.src), 0); return; }
-  const t = e.target.closest('[data-lb]');
-  if (t) openLB([t.dataset.lb], 0);
+  if (sh) {
+    const S = SHELVES[sh.dataset.shelf], n = S.items.length;
+    S.i = sh.dataset.i !== undefined ? +sh.dataset.i : (S.i + +sh.dataset.d + n) % n;
+    document.getElementById('shelfw-' + sh.dataset.shelf).innerHTML = shelfHTML(sh.dataset.shelf);
+    return;
+  }
+
+  // Photo category filter
+  const fb = e.target.closest('[data-filter]');
+  if (fb) {
+    activeSet = fb.dataset.filter;
+    document.querySelectorAll('.fbtn').forEach(b => b.classList.toggle('on', b.dataset.filter === activeSet));
+    const grid = document.getElementById('photo-grid');
+    if (grid) grid.innerHTML = renderPhotosGrid(activeSet);
+    return;
+  }
+
+  // Photo gallery lightbox
+  const lbs = e.target.closest('[data-lb-set]');
+  if (lbs) {
+    const f = lbs.dataset.lbSet;
+    const list = f === 'all' ? photos : photos.filter(p => p.set === f);
+    openLB(list, +lbs.dataset.lbIdx);
+    return;
+  }
+
+  // Design gallery lightbox
+  const lbd = e.target.closest('[data-lb-design]');
+  if (lbd) {
+    openLB(designs, +lbd.dataset.lbDesign);
+    return;
+  }
+
+  // Single image lightbox
+  const single = e.target.closest('[data-lb-single]');
+  if (single) {
+    openLB([{ src: single.dataset.lbSingle, alt: single.dataset.lbCap || '' }], 0);
+    return;
+  }
+
+  // Copy email helper
+  const cp = e.target.closest('#copy-email');
+  if (cp && navigator.clipboard) {
+    navigator.clipboard.writeText(cp.dataset.email).then(() => {
+      cp.textContent = 'Copied ✓';
+      setTimeout(() => { cp.textContent = 'Copy'; }, 2000);
+    });
+  }
 });
+
 document.addEventListener('keydown', e => {
   if (!lb) return;
-  if (e.key === 'Escape') closeLB(); else if (e.key === 'ArrowRight') lb.go(1); else if (e.key === 'ArrowLeft') lb.go(-1);
+  if (e.key === 'Escape') closeLB();
+  else if (e.key === 'ArrowRight') lb.go(1);
+  else if (e.key === 'ArrowLeft') lb.go(-1);
 });
+
 window.addEventListener('hashchange', render);
-window.addEventListener('resize', fitWords);
-if (document.fonts) document.fonts.ready.then(fitWords);
 render();
 
 /* ===== MUSIC PLAYER ===== */
 (function () {
-  const el = document.getElementById('player'); if (!el) return;
-  const au = new Audio(); au.preload = 'none'; let ti = 0, ready = false;
+  const el = document.getElementById('player');
+  if (!el) return;
+  const au = new Audio();
+  au.preload = 'none';
+  let ti = 0, ready = false;
   const fmt = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
-  el.innerHTML = `<button class="pbtn" aria-label="Open music player"><img class="spin" src="logo.svg" alt=""></button>
-  <div class="pcard" role="region" aria-label="Music player"><div class="ptop"><span class="lab mono" style="margin:0">NOW PLAYING</span><button class="px" aria-label="Close player">✕</button></div>
-  <div class="arch"><img class="spin" src="logo.svg" alt=""></div><div class="pill mono" id="pt">${TRACKS.length ? '' : 'NO TRACKS YET'}</div>
-  <div class="bar" id="pb"><i></i></div><div class="times mono"><span id="pc">0:00</span><span id="pd">0:00</span></div>
-  <div class="ctl"><button id="pp" aria-label="Previous track">‹‹</button><button id="pl" class="big" aria-label="Play">▶</button><button id="pn" aria-label="Next track">››</button></div>
-  <div class="tl">${TRACKS.map((t, i) => `<button data-t="${i}">${pad(i + 1)} ${t.title}</button>`).join('')}</div></div>`;
+
+  el.innerHTML = `
+    <button class="pbtn" aria-label="Open music player"><img class="spin" src="logo.svg" alt=""></button>
+    <div class="pcard" role="region" aria-label="Music player">
+      <div class="ptop">
+        <span class="mono">AUDIO DECK</span>
+        <button class="px mono" aria-label="Close player">✕</button>
+      </div>
+      <div class="arch"><img class="spin" src="logo.svg" alt=""></div>
+      <div class="pill mono" id="pt">${TRACKS.length ? '' : 'NO TRACKS YET'}</div>
+      <div class="bar" id="pb"><i></i></div>
+      <div class="times mono"><span id="pc">0:00</span><span id="pd">0:00</span></div>
+      <div class="ctl">
+        <button id="pp" class="mono" aria-label="Previous track">‹‹</button>
+        <button id="pl" class="big mono" aria-label="Play">▶</button>
+        <button id="pn" class="mono" aria-label="Next track">››</button>
+      </div>
+      <div class="tl">${TRACKS.map((t, i) => `<button class="mono" data-t="${i}">${pad(i + 1)} ${esc(t.title)}</button>`).join('')}</div>
+    </div>`;
+
   const $ = s => el.querySelector(s);
-  function load(i) { ti = (i + TRACKS.length) % TRACKS.length; au.src = TRACKS[ti].src; ready = true; $('#pt').textContent = TRACKS[ti].title; el.querySelectorAll('.tl button').forEach((b, j) => b.classList.toggle('on', j === ti)); }
-  function toggle() { if (!TRACKS.length) return; if (!ready) load(0); au.paused ? au.play().catch(() => {}) : au.pause(); }
+  function load(i) {
+    ti = (i + TRACKS.length) % TRACKS.length;
+    au.src = TRACKS[ti].src;
+    ready = true;
+    $('#pt').textContent = TRACKS[ti].title;
+    el.querySelectorAll('.tl button').forEach((b, j) => b.classList.toggle('on', j === ti));
+  }
+  function toggle() {
+    if (!TRACKS.length) return;
+    if (!ready) load(0);
+    au.paused ? au.play().catch(() => {}) : au.pause();
+  }
   au.onplay = () => { el.classList.add('playing'); $('#pl').textContent = '❚❚'; };
   au.onpause = () => { el.classList.remove('playing'); $('#pl').textContent = '▶'; };
   au.onended = () => { load(ti + 1); au.play().catch(() => {}); };
-  au.ontimeupdate = () => { $('#pc').textContent = fmt(au.currentTime); $('#pd').textContent = fmt(au.duration); $('#pb i').style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + '%'; };
+  au.ontimeupdate = () => {
+    $('#pc').textContent = fmt(au.currentTime);
+    $('#pd').textContent = fmt(au.duration);
+    $('#pb i').style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + '%';
+  };
   $('#pb').onclick = e => { if (au.duration) au.currentTime = au.duration * (e.offsetX / e.currentTarget.clientWidth); };
   $('#pl').onclick = toggle;
   $('#pp').onclick = () => { if (TRACKS.length) { load(ti - 1); au.play().catch(() => {}); } };

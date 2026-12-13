@@ -7,17 +7,36 @@
 <meta name="description" content="ADY is a filmmaker, photographer and designer based in Delhi. ACID TM®: creativity without permission.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="crt-bg" aria-hidden="true"></div>
+
 <nav aria-label="Main">
-  <a href="#/"><img class="nl" src="logo.svg" alt="">ACID TM®</a>
-  <div><a href="#/work">Work</a><a href="#/about">About</a><a href="#/bcd">BCD</a><a href="#/contact">Contact</a></div>
+  <a class="brand" href="#/">
+    <img class="nl" src="logo.svg" alt="">
+    <span>ACID TM®</span>
+    <span class="sys-dot" aria-hidden="true"></span>
+  </a>
+  <div class="nav-links">
+    <a href="#/work" data-nav="work">Work</a>
+    <a href="#/videography" data-nav="videography">Film</a>
+    <a href="#/photography" data-nav="photography">Stills</a>
+    <a href="#/design" data-nav="design">Design</a>
+    <a href="#/about" data-nav="about">About</a>
+    <a href="#/bcd" data-nav="bcd">BCD</a>
+    <a href="#/contact" data-nav="contact">Contact</a>
+  </div>
 </nav>
+
 <div id="app"></div>
-<noscript><p style="padding:120px 24px">This site needs JavaScript. Find ADY on Instagram: @adywasonaroll</p></noscript>
+
+<noscript>
+  <p class="noscript">This archive requires JavaScript. Find ADY on Instagram: @adywasonaroll</p>
+</noscript>
+
 <aside id="player" aria-label="Music"></aside>
 <script src="app.js"></script>
 </body>
