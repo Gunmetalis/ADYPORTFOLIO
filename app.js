@@ -2,7 +2,7 @@
 
 /* ===== DATA ===== */
 const IG = 'https://www.instagram.com/adywasonaroll/';
-const EMAIL = ''; // put your email here, e.g. 'you@example.com'
+const EMAIL = 'adhvikaggarwalgno@gmail.com'; // put your email here, e.g. 'you@example.com'
 const CREDIT = 'CONCEPTUALISED · SHOT · DESIGNED · EDITED BY ADY';
 
 const videos = [
