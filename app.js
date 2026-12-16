@@ -1,4 +1,4 @@
-/* ACID TM® — portfolio. To add or change work, edit the DATA section only. */
+/* ADY — portfolio. To add or change work, edit the DATA section only. */
 
 /* ===== DATA ===== */
 const IG = 'https://www.instagram.com/adywasonaroll/';
@@ -6,11 +6,11 @@ const EMAIL = ''; // put your email here, e.g. 'you@example.com'
 const CREDIT = 'CONCEPTUALISED · SHOT · DESIGNED · EDITED BY ADY';
 
 const videos = [
-  { slug: '4-raws', n: 'V-001', title: '4 RAWS', cover: 'img/cover-4-raws.jpg', url: '', tag: 'COMING SOON', featured: true },
+  { slug: 'creativity', video: 'video/creativity.mp4', n: 'V-001', title: 'CREATIVITY', cover: 'img/cover-creativity.jpg', url: 'https://www.instagram.com/share/_vlcsTGZO', tag: 'WTF STOP WINNER', featured: true },
   { slug: 'comic-con', video: 'video/comic-con.mp4', n: 'V-002', title: 'COMIC CON', cover: 'img/cover-comic-con.jpg', url: 'https://www.instagram.com/share/BAYbtczjYl' },
-  { slug: 'creativity', video: 'video/creativity.mp4', n: 'V-003', title: 'CREATIVITY', cover: 'img/cover-creativity.jpg', url: 'https://www.instagram.com/share/_vlcsTGZO', tag: 'WTF STOP WINNER' },
-  { slug: 'jugni-ji', video: 'video/jugni-ji.mp4', n: 'V-004', title: 'JUGNI JI', cover: 'img/cover-jugni-ji.jpg', url: 'https://www.instagram.com/share/_mzB2jAqj' },
-  { slug: 'touch-the-sky', video: 'video/touch-the-sky.mp4', n: 'V-005', title: 'TOUCH THE SKY', cover: 'img/cover-touch-the-sky.jpg', url: 'https://www.instagram.com/share/_p_K4ObS-', tag: 'SCHOOL ANNUAL DAY · PERSONAL' },
+  { slug: 'jugni-ji', video: 'video/jugni-ji.mp4', n: 'V-003', title: 'JUGNI JI', cover: 'img/cover-jugni-ji.jpg', url: 'https://www.instagram.com/share/_mzB2jAqj' },
+  { slug: 'touch-the-sky', video: 'video/touch-the-sky.mp4', n: 'V-004', title: 'TOUCH THE SKY', cover: 'img/cover-touch-the-sky.jpg', url: 'https://www.instagram.com/share/_p_K4ObS-', tag: 'SCHOOL ANNUAL DAY · PERSONAL' },
+  { slug: '4-raws', n: 'V-005', title: '4 RAWS', cover: 'img/cover-4-raws.jpg', url: '', tag: 'COMING SOON' },
 ];
 
 // set: 'bw' (black & white), 'color', or 'jaipur'
@@ -19,8 +19,26 @@ const photos = [
   { src: 'img/photo-2.jpg', set: 'bw', alt: 'Black and white portrait of a vegetable vendor looking over his shoulder' },
   { src: 'img/photo-3.jpg', set: 'bw', alt: 'A narrow shuttered alley with a strip of light' },
   { src: 'img/photo-6.jpg', set: 'bw', alt: 'Black and white portrait with half the face in shadow beside a lattice window' },
+  { src: 'img/photo-9.jpg', set: 'bw', alt: 'Black and white close-up of a stray dog asleep on a jute sack' },
+  { src: 'img/photo-17.jpg', set: 'bw', alt: 'Black and white view of a bamboo ladder and leaning panel seen through a window' },
   { src: 'img/photo-4.jpg', set: 'color', alt: 'Flames and sparks rising from a metal fire bowl' },
   { src: 'img/photo-5.jpg', set: 'color', alt: 'A street sweeper in a green shirt sweeping fallen leaves' },
+  { src: 'img/photo-7.jpg', set: 'color', alt: 'Ornate black street lamps glowing amber against an orange sunset sky beside a white tent peak' },
+  { src: 'img/photo-8.jpg', set: 'color', alt: 'A slate roof with a lattice cupola under pink clouds at dusk' },
+  { src: 'img/photo-10.jpg', set: 'color', alt: 'A boy in a hoodie resting his head on his hand in the back seat of a moving car' },
+  { src: 'img/photo-11.jpg', set: 'color', alt: 'A glowing orange cloud emerging from behind the edge of a dark building' },
+  { src: 'img/photo-12.jpg', set: 'color', alt: 'A bird crossing a heavy grey sky lit orange at the edges above rooftop water tanks' },
+  { src: 'img/photo-13.jpg', set: 'color', alt: 'Dark clouds and a small red sun low over a rooftop water tank at dusk' },
+  { src: 'img/photo-14.jpg', set: 'color', alt: 'A bright white cloud against deep blue sky with dark clouds below' },
+  { src: 'img/photo-15.jpg', set: 'color', alt: 'Sun rays fanning through clouds over rooftop silhouettes' },
+  { src: 'img/photo-16.jpg', set: 'color', alt: 'An old black bicycle parked in low sun beside a green mesh fence' },
+  { src: 'img/photo-18.jpg', set: 'color', alt: 'Dark storm clouds with orange light breaking through' },
+  { src: 'img/photo-19.jpg', set: 'color', alt: 'Sun rays and clouds seen through a car windshield above silhouetted trees' },
+  { src: 'img/photo-20.jpg', set: 'color', alt: 'Glowing orange clouds on deep navy sky, framed with camera settings' },
+  { src: 'img/photo-21.jpg', set: 'color', alt: 'A single sunlit cloud over rooftops in a blue sky, framed with camera settings' },
+  { src: 'img/photo-22.jpg', set: 'color', alt: 'An auto rickshaw on a tree-lined road in golden morning haze' },
+  { src: 'img/photo-23.jpg', set: 'color', alt: 'A metro platform at sunrise with curved roof ribs and tracks running into the haze' },
+  { src: 'img/photo-24.jpg', set: 'color', alt: 'Portrait with glasses and a festival participant badge in front of a red staircase' },
   { src: 'img/jaipur-1.jpg', set: 'jaipur', alt: 'A red-lit gateway at night beside a traffic light' },
   { src: 'img/jaipur-2.jpg', set: 'jaipur', alt: 'Sunlight through a carved stone lattice window above a busy street' },
   { src: 'img/jaipur-3.jpg', set: 'jaipur', alt: 'Painted wooden doors in an arched frame behind a green bench' },
@@ -57,12 +75,43 @@ const competitions = [
   { title: 'CAT PHOTOGRAPHY COMPETITION', poster: 'img/cat-poster.jpg', entries: ['img/cat-1.jpg', 'img/cat-2.jpg', 'img/cat-3.jpg'] },
 ];
 
-
 const sets = [
   ['bw', 'Black & White'],
   ['color', 'Colour'],
   ['jaipur', 'Jaipur']
 ];
+
+const SET_LABELS = Object.fromEntries(sets);
+
+const CHANNEL_LABELS = {
+  '': 'CH-01 // HOME',
+  work: 'CH-01 // WORK',
+  videography: 'CH-02 // VIDEO',
+  photography: 'CH-03 // PHOTO',
+  design: 'CH-04 // DESIGN',
+  about: 'CH-05 // ABOUT',
+  bcd: 'CH-06 // BCD',
+  contact: 'CH-07 // COMMS'
+};
+
+/* ===== INLINE 3D WIREFRAME VECTORS (FALLBACKS + CLAUDE ASSET HOOKS) ===== */
+const VECTOR_3D_CUBE = `
+  <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <polygon points="60,12 104,36 104,84 60,108 16,84 16,36" stroke="#64DBE8" stroke-width="1.4"/>
+    <polyline points="16,36 60,60 104,36" stroke="#64DBE8" stroke-width="1.4"/>
+    <line x1="60" y1="60" x2="60" y2="108" stroke="#64DBE8" stroke-width="1.4"/>
+    <polygon points="60,28 88,44 88,76 60,92 32,76 32,44" stroke="#FF6D04" stroke-width="1" stroke-dasharray="3 3"/>
+  </svg>`;
+
+const VECTOR_3D_TOPO = `
+  <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <ellipse cx="60" cy="68" rx="48" ry="22" stroke="#64DBE8" stroke-width="1.2"/>
+    <ellipse cx="60" cy="60" rx="40" ry="18" stroke="#FF6D04" stroke-width="1.2"/>
+    <ellipse cx="60" cy="52" rx="30" ry="13" stroke="#64DBE8" stroke-width="1.2"/>
+    <ellipse cx="60" cy="44" rx="18" ry="8" stroke="#FF6D04" stroke-width="1.2"/>
+    <line x1="12" y1="68" x2="108" y2="68" stroke="#64DBE8" stroke-width="0.8" stroke-dasharray="2 4"/>
+    <line x1="60" y1="24" x2="60" y2="96" stroke="#64DBE8" stroke-width="0.8" stroke-dasharray="2 4"/>
+  </svg>`;
 
 /* ===== HELPERS & SHARED UI ===== */
 const pad = n => String(n).padStart(2, '0');
@@ -87,6 +136,21 @@ const pageHeader = (kicker, title, outlineWord, metaLeft, metaRight) => `
     </div>
   </header>`;
 
+function showToast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.className = 'toast';
+    t.setAttribute('role', 'status');
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
 /* ===== HORIZONTAL VHS RACK (ALL TAPES START CLOSED) ===== */
 const SHELVES = {};
 function shelfHTML(id) {
@@ -95,7 +159,7 @@ function shelfHTML(id) {
     ? `<div class="hcase">
         <div class="hcase-band">
           <span>VHS // ${x.n} — TAPE LOADED</span>
-          <button class="hcase-close mono" data-shelf="${id}" data-i="-1" aria-label="Close ${esc(x.t)}">CLOSE TAPE ✕</button>
+          <button class="hcase-close mono" data-shelf="${id}" data-i="-1" aria-label="Close ${esc(x.t)}">CLOSE ✕</button>
         </div>
         <div class="hcase-body">
           <a class="hcase-art" href="${x.href}">
@@ -103,7 +167,7 @@ function shelfHTML(id) {
           </a>
           <div class="hcase-info">
             <div>
-              <span class="mono" style="color:var(--sea)">${x.n}</span>
+              <span class="mono c-signal">${x.n}</span>
               <h3>${x.t}</h3>
               <p class="mono cap">${x.sub}</p>
             </div>
@@ -123,76 +187,152 @@ function shelfHTML(id) {
 
   return `
     <div class="hshelf">${rows}</div>
-    <p class="shelf-foot mono">${k >= 0 ? `TAPE ${pad(k + 1)} / ${pad(it.length)} LOADED` : `${pad(it.length)} TAPES ON RACK — CLICK ANY SPINE TO OPEN`}</p>`;
+    <p class="shelf-foot mono">${k >= 0 ? `TAPE ${pad(k + 1)} / ${pad(it.length)} LOADED` : `${pad(it.length)} TAPES ON RACK — SELECT ANY SPINE TO OPEN`}</p>`;
 }
 
 /* ===== PAGES ===== */
 function home() {
   SHELVES.home = {
-    i: -1, // Starts closed so visitor chooses which tape to open
+    i: -1,
     items: [
-      { t: 'VIDEOGRAPHY', n: '01', sub: pad(videos.length) + ' REELS · MOTION ARCHIVE', img: videos[2].cover, href: '#/videography', cta: 'Enter Film Archive →', c: 'a' },
+      { t: 'VIDEOGRAPHY', n: '01', sub: pad(videos.length) + ' REELS · MOTION ARCHIVE', img: videos[0].cover, href: '#/videography', cta: 'Enter Film Archive →', c: 'a' },
       { t: 'PHOTOGRAPHY', n: '02', sub: pad(photos.length) + ' STILLS · 35MM / DIGITAL', img: photos[0].src, href: '#/photography', cta: 'View Contact Sheet →', c: 'b' },
       { t: 'DESIGN', n: '03', sub: pad(designs.length) + ' POSTERS · EVIDENCE BOARD', img: designs[0].src, href: '#/design', cta: 'Inspect Board →', c: 'c' }
     ]
   };
 
+  const featuredReel = videos[0];
+
   return `
-    <header class="hero">
+    <header class="hero" id="hero">
+      <div class="hero-vector-bg" aria-hidden="true"></div>
+      <div class="hero-ruler mono" aria-hidden="true">
+        <div class="ruler-scale">
+          <span>00</span><span>05</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span>
+        </div>
+      </div>
       <div class="hero-top mono">
         <span>ARCHIVE // DELHI, IN</span>
-        <span>CH-01 · REC ●</span>
+        <span>CH-01 · LIVE ●</span>
       </div>
-      <h1 class="sr">ADY — ACID TM®</h1>
+      <h1 class="sr">ADY</h1>
       <canvas id="adycv" aria-hidden="true"></canvas>
-      <div class="sub">FILMMAKER · PHOTOGRAPHER · DESIGNER</div>
-      <div class="hint mono">
-        <span>CREATIVITY WITHOUT PERMISSION</span>
-        <span>SCROLL ↓</span>
+      <div class="hero-z-bottom">
+        <div class="hero-prop">
+          <div class="sub">FILMMAKER · PHOTOGRAPHER · DESIGNER</div>
+          <p class="hero-lead">Storytelling, street stills, and visual experiments—still in the making.</p>
+        </div>
+        <a class="btn accent" href="#/work">Explore Archive ↓</a>
       </div>
-      <button class="motion-btn mono" id="motion-btn" aria-pressed="false">PAUSE MOTION</button>
     </header>
 
-    <div class="ticker">
-      <span>CREATIVITY HAS BEEN CORPORATIZED. TAKE IT BACK.</span>
-      <span>EXPRESSION IS NOT A PRODUCT.</span>
-    </div>
+    <!-- BRUTALIST TERMINAL BENTO GRID -->
+    <section id="work" class="wrap bento-section">
+      <div class="bento-grid">
 
-    <section id="work" class="wrap" style="padding-top:44px">
-      ${lab('01 ARCHIVE DECK', 'SELECT A TAPE TO INSPECT')}
-      <div id="shelfw-home">${shelfHTML('home')}</div>
-    </section>
+        <!-- Bento Tile 01: Interactive VHS Archive Deck (7 cols) -->
+        <article class="bento-tile bento-archive">
+          <span class="bento-notch mono">SYS // DIRECTORY</span>
+          <div>
+            ${lab('01 ARCHIVE DECK', '3 MEDIUMS')}
+            <div id="shelfw-home">${shelfHTML('home')}</div>
+          </div>
+        </article>
 
-    <section class="wrap" style="padding-top:16px">
-      <div class="manifesto-grid">
-        <div>
-          <span class="mono glow" style="color:var(--sea)">// 02 MANIFESTO</span>
-          <h2 class="manifesto-quote">Creativity has been <em>corporatized.</em> Take it back.</h2>
-          <p class="manifesto-copy">I shoot, edit and design my own work—interested in where storytelling meets visual experiments, and making things that don’t ask permission.</p>
-          <a class="btn accent" href="#/about">Read Statement →</a>
-        </div>
-        <a class="rome-card" href="#/about" aria-label="About ADY">
-          <img src="img/rome.jpg" alt="Poster: Rome wasn’t built in a day, neither will I be. Ady, filmmaker, photographer, designer, in the making.">
-        </a>
+        <!-- Bento Tile 02: ADY Profile + Rome Poster (5 cols) -->
+        <article class="bento-tile bento-profile">
+          <span class="bento-notch mono">USER // ADY</span>
+          <div>
+            ${lab('02 DOSSIER', 'DELHI, IN')}
+            <div class="bento-profile-split">
+              <div>
+                <h2 class="bento-title mb-2">Still in the making.</h2>
+                <p class="cap">I shoot, edit and design my own work—interested in where storytelling meets visual experiments, and making things that don’t have to ask permission.</p>
+              </div>
+              <a class="bento-rome" href="#/about" aria-label="About ADY">
+                <img src="img/rome.jpg" alt="Poster: Rome wasn’t built in a day, neither will I be. Ady, filmmaker, photographer, designer, in the making." loading="lazy">
+              </a>
+            </div>
+          </div>
+          <div class="bento-actions">
+            <a class="btn" href="#/about">About ADY →</a>
+          </div>
+        </article>
+
+        <!-- Bento Tile 03: Featured Winning Reel (4 cols) -->
+        <article class="bento-tile bento-featured">
+          <span class="bento-notch mono">REEL // ${featuredReel.n}</span>
+          <div>
+            ${lab('03 FEATURED TAPE', 'SCREENING')}
+            <a class="bento-thumb mb-2" href="#/videography/${featuredReel.slug}">
+              <img src="${featuredReel.cover}" alt="Cover frame from ${esc(featuredReel.title)}" loading="lazy">
+            </a>
+            <div class="mb-1">${tagOf(featuredReel)}</div>
+            <h2 class="bento-title">${featuredReel.title}</h2>
+          </div>
+          <div>
+            <a class="btn accent" href="#/videography/${featuredReel.slug}">Watch Reel →</a>
+          </div>
+        </article>
+
+        <!-- Bento Tile 04: BCD Collective + 3D Wireframe Vector (4 cols) -->
+        <article class="bento-tile bento-bcd">
+          <span class="bento-notch mono">HUB // BCD</span>
+          <div class="bento-vector-slot">${VECTOR_3D_CUBE}</div>
+          <div>
+            ${lab('04 COLLECTIVE', '~20 CREATIVES')}
+            <div class="bento-bcd-code mb-1">BCD</div>
+            <p class="mono c-signal mb-1">BUREAU OF CINEMATIC DESIGN</p>
+            <p class="cap">Delhi-based hub for filmmakers, photographers, designers and editors. Ideas find people. People make things.</p>
+          </div>
+          <div>
+            <a class="btn" href="#/bcd">Enter Collective →</a>
+          </div>
+        </article>
+
+        <!-- Bento Tile 05: Recognition Log + 3D Wireframe Vector (4 cols) -->
+        <article class="bento-tile bento-log">
+          <span class="bento-notch mono">LOG // WINS</span>
+          <div class="bento-vector-slot">${VECTOR_3D_TOPO}</div>
+          <div>
+            ${lab('05 RECOGNITION', 'SELECTED WINS')}
+            <div class="bento-log-list">
+              <div class="bento-log-row">
+                <span class="mono c-signal">DRISHYAM // WINNER</span>
+                <p class="cap">JCC College photography competition — <a href="#/photography">Teekhi Sabzi ↗</a></p>
+              </div>
+              <div class="bento-log-row">
+                <span class="mono c-signal">WTF STOP // WINNER</span>
+                <p class="cap">Invictus SGGSCC reel competition — <a href="#/videography/creativity">Creativity ↗</a></p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <a class="btn" href="#/about">Full Dossier →</a>
+          </div>
+        </article>
+
+        <!-- Bento Tile 06: Direct Transmission / Contact + Flat Wireframe BG (12 cols) -->
+        <article class="bento-tile bento-contact">
+          <span class="bento-notch mono">COMMS // 06</span>
+          <div class="bento-contact-bg" aria-hidden="true"></div>
+          <div>
+            <span class="mono c-accent">// 06 TRANSMISSION</span>
+            <h2 class="bento-title mt-2">Open for films, stills & design collaborations.</h2>
+          </div>
+          <div class="bento-actions">
+            <a class="btn accent" href="#/contact">Get In Touch →</a>
+            <a class="btn" href="${IG}" target="_blank" rel="noopener">Instagram ↗</a>
+          </div>
+        </article>
+
       </div>
-    </section>
-
-    <section class="wrap" style="padding-top:16px">
-      ${lab('03 COLLECTIVE', 'DELHI CREATIVE HUB')}
-      <a class="bcdbar" href="#/bcd">
-        <b>BCD</b>
-        <div class="bcd-mid">
-          <span class="mono">BUREAU OF CINEMATIC DESIGN</span>
-          <strong>IDEAS FIND PEOPLE. PEOPLE MAKE THINGS.</strong>
-        </div>
-        <span class="btn">Enter Collective →</span>
-      </a>
     </section>`;
 }
 
 function vlist() {
   SHELVES.vid = {
-    i: -1, // Starts closed so visitor chooses which reel to open
+    i: -1,
     items: videos.map((v, i) => ({
       t: v.title,
       n: v.n,
@@ -219,18 +359,16 @@ function vlist() {
     </a>`).join('');
 
   return `
-    <main>
-      ${pageHeader('01 // MOTION ARCHIVE', 'Film &', 'Reels', pad(videos.length) + ' TAPES CATALOGUED', 'DELHI / INDIA')}
-      <div class="wrap">
-        ${lab('TAPE RACK', 'CLICK A SPINE TO OPEN')}
-        <div id="shelfw-vid">${shelfHTML('vid')}</div>
+    ${pageHeader('01 // MOTION ARCHIVE', 'Film &', 'Reels', pad(videos.length) + ' TAPES CATALOGUED', 'DELHI / INDIA')}
+    <div class="wrap">
+      ${lab('TAPE RACK', 'CLICK A SPINE TO OPEN')}
+      <div id="shelfw-vid">${shelfHTML('vid')}</div>
 
-        <div style="margin-top:72px">
-          ${lab('FULL INDEX', 'CENTERED CATALOGUE')}
-          <div class="vgrid">${cards}</div>
-        </div>
+      <div class="mt-8">
+        ${lab('FULL INDEX', 'CENTERED CATALOGUE')}
+        <div class="vgrid">${cards}</div>
       </div>
-    </main>`;
+    </div>`;
 }
 
 function vdetail(v) {
@@ -240,10 +378,10 @@ function vdetail(v) {
     : (v.url ? `<a href="${v.url}" target="_blank" rel="noopener">${posterImg}</a>` : posterImg);
 
   return `
-    <main class="wrap">
+    <div class="wrap">
       <a class="back mono" href="#/videography">← BACK TO FILM ARCHIVE</a>
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-        <span class="mono" style="color:var(--sea)">${v.n}</span>
+      <div class="vdetail-meta">
+        <span class="mono c-signal">${v.n}</span>
         ${tagOf(v)}
       </div>
       <h1 class="display-title">${v.title}</h1>
@@ -253,77 +391,85 @@ function vdetail(v) {
       <div class="vspec">
         <span class="mono cap">${v.n} · ${CREDIT}</span>
         ${v.url
-          ? `<a class="btn" href="${v.url}" target="_blank" rel="noopener">Watch on Instagram ↗</a>`
+          ? `<a class="btn accent" href="${v.url}" target="_blank" rel="noopener">Watch on Instagram ↗</a>`
           : `<span class="btn off">Release Coming Soon</span>`}
       </div>
-    </main>`;
+    </div>`;
 }
 
 let activeSet = 'all';
+function getColumnCount() {
+  if (window.innerWidth <= 560) return 1;
+  if (window.innerWidth <= 960) return 2;
+  return 3;
+}
+
 function renderPhotosGrid(filter) {
   const list = filter === 'all' ? photos : photos.filter(p => p.set === filter);
   if (!list.length) return `<p class="mono cap">NO IMAGES IN THIS SET YET.</p>`;
-  return list.map((p, i) => {
-    const label = sets.find(s => s[0] === p.set)?.[1] || p.set;
-    return `
+
+  const colCount = getColumnCount();
+  const cols = Array.from({ length: colCount }, () => []);
+
+  list.forEach((p, i) => {
+    const label = SET_LABELS[p.set] || p.set;
+    cols[i % colCount].push(`
       <button class="shot" data-lb-set="${filter}" data-lb-idx="${i}" aria-label="View larger: ${esc(p.alt)}">
-        <img src="${p.src}" alt="${esc(p.alt)}" loading="${i < 6 ? 'eager' : 'lazy'}">
+        <img src="${p.src}" alt="${esc(p.alt)}" loading="${i < 6 ? 'eager' : 'lazy'}" decoding="async">
         <div class="shot-cap mono">
           <span>#${pad(i + 1)} · ${label}</span>
           <span>EXPAND ↗</span>
         </div>
-      </button>`;
-  }).join('');
+      </button>`);
+  });
+
+  return `<div class="masonry-cols">${cols.map(c => `<div class="masonry-col">${c.join('')}</div>`).join('')}</div>`;
 }
 
 function plist() {
   const filters = [['all', 'All Frames', photos.length], ...sets.map(([k, t]) => [k, t, photos.filter(p => p.set === k).length])];
   return `
-    <main>
-      ${pageHeader('02 // STILL ARCHIVE', 'Photo', 'Stills', pad(photos.length) + ' UNALTERED FRAMES', 'CLICK ANY FRAME FOR FULLSCREEN')}
-      <div class="wrap">
-        <div class="filter-bar" role="group" aria-label="Photo series">
-          ${filters.map(([k, t, count]) => `
-            <button class="fbtn mono ${activeSet === k ? 'on' : ''}" data-filter="${k}" aria-pressed="${activeSet === k}">
-              ${t} (${pad(count)})
-            </button>`).join('')}
-        </div>
-        <div class="contact-sheet" id="photo-grid">
-          ${renderPhotosGrid(activeSet)}
-        </div>
+    ${pageHeader('02 // STILL ARCHIVE', 'Photo', 'Stills', pad(photos.length) + ' UNALTERED FRAMES', 'CLICK ANY FRAME FOR FULLSCREEN')}
+    <div class="wrap">
+      <div class="filter-bar" role="tablist" aria-label="Photo series">
+        ${filters.map(([k, t, count]) => `
+          <button class="fbtn mono ${activeSet === k ? 'on' : ''}" data-filter="${k}">
+            ${t} (${pad(count)})
+          </button>`).join('')}
       </div>
-    </main>`;
+      <div id="photo-grid">
+        ${renderPhotosGrid(activeSet)}
+      </div>
+    </div>`;
 }
 
 function dlist() {
   return `
-    <main>
-      ${pageHeader('03 // CASE FILE: GRAPHICS', 'Evidence', 'Board', pad(designs.length) + ' PINNED EXHIBITS', 'CLICK ANY EXHIBIT TO INSPECT FULLSIZE')}
-      <div class="wrap">
-        <div class="detective-board" id="detective-board">
-          <div class="board-top mono">
-            <span>CASE // ACID-TM-DESIGN-01</span>
-            <span>CONNECTIONS: ACTIVE — CLICK PINNED WORK TO ENLARGE</span>
-          </div>
-          <svg class="board-strings" id="board-strings" aria-hidden="true"></svg>
-          <div class="board-grid">
-            ${designs.map((d, i) => `
-              <button class="ev-item" data-lb-design="${i}" aria-label="Inspect evidence ${pad(i + 1)}: ${esc(d.alt)}">
-                <span class="ev-pin" aria-hidden="true"></span>
-                <div class="ev-head mono">
-                  <span>EVIDENCE #${pad(i + 1)}</span>
-                  <span>[ EXHIBIT ]</span>
-                </div>
-                <img src="${d.src}" alt="${esc(d.alt)}" loading="lazy">
-                <div class="ev-foot mono">
-                  <span>${esc(d.alt.replace(/^Poster:\s*/i, ''))}</span>
-                  <span>↗</span>
-                </div>
-              </button>`).join('')}
-          </div>
+    ${pageHeader('03 // CASE FILE: GRAPHICS', 'Evidence', 'Board', pad(designs.length) + ' PINNED EXHIBITS', 'CLICK ANY EXHIBIT TO INSPECT FULLSIZE')}
+    <div class="wrap">
+      <div class="detective-board" id="detective-board">
+        <div class="board-top mono">
+          <span>CASE // ADY-DESIGN-01</span>
+          <span>CONNECTIONS: ACTIVE — CLICK PINNED WORK TO ENLARGE</span>
+        </div>
+        <svg class="board-strings" id="board-strings" aria-hidden="true"></svg>
+        <div class="board-grid">
+          ${designs.map((d, i) => `
+            <button class="ev-item" data-lb-design="${i}" aria-label="Inspect evidence ${pad(i + 1)}: ${esc(d.alt)}">
+              <span class="ev-pin" aria-hidden="true"></span>
+              <div class="ev-head mono">
+                <span>EVIDENCE #${pad(i + 1)}</span>
+                <span>[ EXHIBIT ]</span>
+              </div>
+              <img src="${d.src}" alt="${esc(d.alt)}" loading="lazy" decoding="async">
+              <div class="ev-foot mono">
+                <span>${esc(d.alt.replace(/^Poster:\s*/i, ''))}</span>
+                <span>↗</span>
+              </div>
+            </button>`).join('')}
         </div>
       </div>
-    </main>`;
+    </div>`;
 }
 
 function drawBoardStrings() {
@@ -344,7 +490,6 @@ function drawBoardStrings() {
     };
   });
 
-  // Investigation links connecting exhibits across the board
   const links = [
     [0, 1, '#FF6D04', ''],
     [0, 2, '#64DBE8', '6 5'],
@@ -357,7 +502,7 @@ function drawBoardStrings() {
   svg.innerHTML = links.map(([a, b, color, dash]) => {
     const p1 = pts[a], p2 = pts[b];
     const mx = (p1.x + p2.x) / 2;
-    const my = (p1.y + p2.y) / 2 + 24; // slight realistic string sag
+    const my = (p1.y + p2.y) / 2 + 24;
     return `<path d="M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}"
       fill="none" stroke="${color}" stroke-width="1.6" stroke-opacity="0.72" ${dash ? `stroke-dasharray="${dash}"` : ''} />`;
   }).join('');
@@ -365,150 +510,132 @@ function drawBoardStrings() {
 
 function about() {
   return `
-    <main>
-      ${pageHeader('04 // DOSSIER', 'About', 'ADY', 'FILMMAKER · PHOTOGRAPHER · DESIGNER', 'DELHI, INDIA')}
-      <div class="wrap">
-        <div class="about-grid">
-          <div class="about-body">
-            <p>I make films, photographs and designs. I shoot, edit and design my own work, and I’m still working out what it all adds up to.</p>
-            <p>I’m interested in where storytelling meets visual experiments, and in making things that don’t have to ask permission.</p>
-            <p>Creativity should stay personal and experimental, not shaped by formulas or expectations.</p>
-          </div>
-          <button class="about-poster" data-lb-single="img/rome.jpg" data-lb-cap="Rome wasn’t built in a day, neither will I be — ADY" aria-label="View larger: Rome poster">
-            <img src="img/rome.jpg" alt="Poster: Rome wasn’t built in a day, neither will I be. Ady, filmmaker, photographer, designer, in the making.">
-          </button>
+    ${pageHeader('04 // DOSSIER', 'About', 'ADY', 'FILMMAKER · PHOTOGRAPHER · DESIGNER', 'DELHI, INDIA')}
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-body">
+          <p>I make films, photographs and designs. I shoot, edit and design my own work, and I’m still working out what it all adds up to.</p>
+          <p>I’m interested in where storytelling meets visual experiments, and in making things that don’t have to ask permission.</p>
+          <p>Personal, experimental, and still in the making.</p>
         </div>
+        <button class="about-poster" data-lb-single="img/rome.jpg" data-lb-cap="Rome wasn’t built in a day, neither will I be — ADY" aria-label="View larger: Rome poster">
+          <img src="img/rome.jpg" alt="Poster: Rome wasn’t built in a day, neither will I be. Ady, filmmaker, photographer, designer, in the making.">
+        </button>
       </div>
+    </div>
 
-      <div class="manifesto-band">
-        <div class="wrap">
-          <p>Creativity has been corporatized. Take it back.</p>
-          <span class="mono" style="display:block;margin-top:16px">EXPRESSION IS NOT A PRODUCT.</span>
-        </div>
+    <section class="wrap pt-3">
+      ${lab('PIXEL STUDIES', 'DITHERED EXPERIMENTS')}
+      <div class="dual">
+        <button class="study-card" data-lb-single="img/pixel-a.png" data-lb-cap="STUDY 01 · THE LADDER" aria-label="View larger: dithered ladder, pixel study 01">
+          <img src="img/pixel-a.png" alt="Pixel study 01: the ladder photograph dithered into turquoise pixels on dark blue" loading="lazy">
+          <span class="mono c-signal">STUDY 01 · THE LADDER</span>
+        </button>
+        <button class="study-card" data-lb-single="img/pixel-alley.png" data-lb-cap="STUDY 02 · THE ALLEY" aria-label="View larger: dithered alley, pixel study 02">
+          <img src="img/pixel-alley.png" alt="Pixel study 02: the alley photograph dithered into turquoise pixels on dark blue" loading="lazy">
+          <span class="mono c-signal">STUDY 02 · THE ALLEY</span>
+        </button>
       </div>
+    </section>
 
-      <section class="wrap" style="padding-top:16px">
-        ${lab('PIXEL STUDIES', 'DITHERED EXPERIMENTS')}
-        <div class="dual">
-          <button class="study-card" data-lb-single="img/pixel-a.png" data-lb-cap="STUDY 01 · THE LADDER" aria-label="View larger: dithered ladder, pixel study 01">
-            <img src="img/pixel-a.png" alt="Pixel study 01: the ladder photograph dithered into turquoise pixels on dark blue" loading="lazy">
-            <span class="mono" style="color:var(--sea)">STUDY 01 · THE LADDER</span>
-          </button>
-          <button class="study-card" data-lb-single="img/pixel-alley.png" data-lb-cap="STUDY 02 · THE ALLEY" aria-label="View larger: dithered alley, pixel study 02">
-            <img src="img/pixel-alley.png" alt="Pixel study 02: the alley photograph dithered into turquoise pixels on dark blue" loading="lazy">
-            <span class="mono" style="color:var(--sea)">STUDY 02 · THE ALLEY</span>
-          </button>
-        </div>
-      </section>
-
-      <section class="wrap" style="padding-top:16px">
-        ${lab('RECOGNITION', 'SELECTED WINS')}
-        <div class="ach">
-          <b>DRISHYAM</b>
-          <div>Photography competition, JCC College — Winner. <a href="#/photography">Winning photograph: Teekhi Sabzi ↗</a></div>
-        </div>
-        <div class="ach">
-          <b>WTF STOP</b>
-          <div>Reel-making competition by Invictus, Sri Guru Gobind Singh College (online) — Winner. <a href="#/videography/creativity">Winning reel: Creativity ↗</a></div>
-        </div>
-      </section>
-    </main>`;
+    <section class="wrap pt-2">
+      ${lab('RECOGNITION', 'SELECTED WINS')}
+      <div class="ach">
+        <b>DRISHYAM</b>
+        <div>Photography competition, JCC College — Winner. <a href="#/photography">Winning photograph: Teekhi Sabzi ↗</a></div>
+      </div>
+      <div class="ach">
+        <b>WTF STOP</b>
+        <div>Reel-making competition by Invictus, Sri Guru Gobind Singh College (online) — Winner. <a href="#/videography/creativity">Winning reel: Creativity ↗</a></div>
+      </div>
+    </section>`;
 }
 
 function bcd() {
   return `
-    <main>
-      ${pageHeader('05 // COLLECTIVE', 'Bureau of', 'Cinematic Design', 'IDEAS FIND PEOPLE. PEOPLE MAKE THINGS.', 'DELHI · ~20 CREATIVES')}
-      <div class="wrap">
-        <div class="bcd-head">
-          <img src="img/bcd-logo.jpg" alt="BCD logo">
-          <p style="font-size:19px;max-width:62ch">A Delhi-based creative collective of about 20 people: filmmakers, photographers, designers and editors. BCD connects creative people, shares project ideas and pitches, helps people find collaborators and runs creative competitions.</p>
-        </div>
-
-        <section style="padding-bottom:24px">
-          ${lab('MANIFESTO POSTERS', 'BCD PRINT SERIES')}
-          <div class="strip">
-            ${bcdPosters.map(p => `
-              <button data-lb-single="${p[0]}" data-lb-cap="${esc(p[1])}" aria-label="View larger: ${esc(p[1])}">
-                <img src="${p[0]}" alt="${esc(p[1])}" loading="lazy">
-              </button>`).join('')}
-          </div>
-        </section>
-
-        <section style="padding-top:24px">
-          ${lab('COMMUNITY ACTIVITIES', 'COMPETITIONS & COLLABS')}
-          ${competitions.map((c, i) => `
-            <h2 class="mono" style="color:var(--sea);margin-bottom:12px">${pad(i + 1)} // ${c.title}</h2>
-            <div class="ent">
-              ${[c.poster, ...c.entries].map(s => `
-                <button data-lb-single="${s}" data-lb-cap="${esc(c.title)}" aria-label="View larger: ${esc(c.title)}">
-                  <img src="${s}" alt="${esc(c.title)}" loading="lazy">
-                </button>`).join('')}
-            </div>`).join('')}
-
-          <h2 class="mono" style="color:var(--sea);margin-bottom:10px">03 // DOUBLE EXPOSURE COLLABORATION</h2>
-          <p class="cap" style="max-width:62ch">After a group discussion, two members collaborated on a double-exposure photograph, published on BCD’s Instagram.</p>
-          <button class="collab-box" data-lb-single="img/double-exposure.jpg" data-lb-cap="BCD Double Exposure Collaboration" aria-label="View larger: Double-exposure photograph">
-            <img src="img/double-exposure.jpg" alt="Double-exposure photograph: a silhouette watching fireworks over a city skyline" loading="lazy">
-          </button>
-        </section>
+    ${pageHeader('05 // COLLECTIVE', 'Bureau of', 'Cinematic Design', 'IDEAS FIND PEOPLE. PEOPLE MAKE THINGS.', 'DELHI · ~20 CREATIVES')}
+    <div class="wrap">
+      <div class="bcd-head">
+        <img src="img/bcd-logo.jpg" alt="BCD logo">
+        <p class="copy-measure">A Delhi-based creative collective of about 20 people: filmmakers, photographers, designers and editors. BCD connects creative people, shares project ideas and pitches, helps people find collaborators and runs creative competitions.</p>
       </div>
-    </main>`;
+
+      <section class="pb-3">
+        ${lab('MANIFESTO POSTERS', 'BCD PRINT SERIES')}
+        <div class="strip">
+          ${bcdPosters.map(p => `
+            <button data-lb-single="${p[0]}" data-lb-cap="${esc(p[1])}" aria-label="View larger: ${esc(p[1])}">
+              <img src="${p[0]}" alt="${esc(p[1])}" loading="lazy">
+            </button>`).join('')}
+        </div>
+      </section>
+
+      <section class="pt-3">
+        ${lab('COMMUNITY ACTIVITIES', 'COMPETITIONS & COLLABS')}
+        ${competitions.map((c, i) => `
+          <h2 class="mono c-signal mb-2">${pad(i + 1)} // ${c.title}</h2>
+          <div class="ent">
+            ${[c.poster, ...c.entries].map(s => `
+              <button data-lb-single="${s}" data-lb-cap="${esc(c.title)}" aria-label="View larger: ${esc(c.title)}">
+                <img src="${s}" alt="${esc(c.title)}" loading="lazy">
+              </button>`).join('')}
+          </div>`).join('')}
+
+        <h2 class="mono c-signal mb-1">03 // DOUBLE EXPOSURE COLLABORATION</h2>
+        <p class="cap copy-measure">After a group discussion, two members collaborated on a double-exposure photograph, published on BCD’s Instagram.</p>
+        <button class="collab-box" data-lb-single="img/double-exposure.jpg" data-lb-cap="BCD Double Exposure Collaboration" aria-label="View larger: Double-exposure photograph">
+          <img src="img/double-exposure.jpg" alt="Double-exposure photograph: a silhouette watching fireworks over a city skyline" loading="lazy">
+        </button>
+      </section>
+    </div>`;
 }
 
 function contact() {
   return `
-    <main>
-      ${pageHeader('06 // TRANSMISSION', 'Get In', 'Touch', 'DIRECT CHANNELS', 'DELHI, INDIA')}
-      <div class="wrap">
-        <div class="contact-table">
-          <div class="crow">
-            <span class="mono" style="color:var(--sea)">INSTAGRAM</span>
-            <a href="${IG}" target="_blank" rel="noopener">@adywasonaroll ↗</a>
-            <span class="mono cap">ACTIVE</span>
-          </div>
-          <div class="crow">
-            <span class="mono" style="color:var(--sea)">EMAIL</span>
-            ${EMAIL
-              ? `<a href="mailto:${EMAIL}">${EMAIL}</a><button class="btn" id="copy-email" data-email="${esc(EMAIL)}">Copy</button>`
-              : `<span class="mono cap">[TO BE ADDED IN APP.JS]</span><span></span>`}
-          </div>
-          <div class="crow">
-            <span class="mono" style="color:var(--sea)">COLLECTIVE</span>
-            <a href="#/bcd">Bureau of Cinematic Design →</a>
-            <span class="mono cap">DELHI</span>
-          </div>
+    ${pageHeader('06 // TRANSMISSION', 'Get In', 'Touch', 'DIRECT CHANNELS', 'DELHI, INDIA')}
+    <div class="wrap">
+      <div class="contact-table">
+        <div class="crow">
+          <span class="mono c-signal">INSTAGRAM</span>
+          <a href="${IG}" target="_blank" rel="noopener" id="ig-link">@adywasonaroll ↗</a>
+          <a class="btn accent" href="${IG}" target="_blank" rel="noopener">Message ↗</a>
+        </div>
+        <div class="crow">
+          <span class="mono c-signal">EMAIL</span>
+          ${EMAIL
+            ? `<a href="mailto:${EMAIL}">${EMAIL}</a><button class="btn" id="copy-email" data-email="${esc(EMAIL)}">Copy Address</button>`
+            : `<span class="mono cap">[TO BE ADDED IN APP.JS]</span><span></span>`}
+        </div>
+        <div class="crow">
+          <span class="mono c-signal">COLLECTIVE</span>
+          <a href="#/bcd">Bureau of Cinematic Design →</a>
+          <span class="mono cap">DELHI</span>
         </div>
       </div>
-    </main>`;
+    </div>`;
 }
 
 const footer = () => `
   <footer class="mono">
     <div class="foot-in">
-      <span style="color:var(--sea)">© ACID TM® — STILL IN THE MAKING.</span>
-      <span class="cap">CREATIVITY WITHOUT PERMISSION.</span>
+      <span class="c-signal">© ADY — STILL IN THE MAKING.</span>
+      <span class="cap">DELHI, INDIA</span>
     </div>
   </footer>`;
 
-/* ===== ADY HERO CANVAS (HIGH-CONTRAST BLACK + CYAN & ORANGE EDGE HIGHLIGHTS) ===== */
+/* ===== ADY HERO CANVAS (KUBO DISPLAY + CONTINUOUS CRT MOTION) ===== */
 let heroStop = null;
-let motionPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function applyMotion() {
-  document.body.classList.toggle('motion-off', motionPaused);
-  const b = document.getElementById('motion-btn');
-  if (b) { b.textContent = motionPaused ? 'PLAY MOTION' : 'PAUSE MOTION'; b.setAttribute('aria-pressed', String(motionPaused)); }
-}
 function heroStart() {
   if (heroStop) { heroStop(); heroStop = null; }
   const cv = document.getElementById('adycv');
-  if (!cv) return;
+  const heroEl = document.getElementById('hero');
+  if (!cv || !heroEl) return;
+
   const ctx = cv.getContext('2d');
-  const sub = document.querySelector('.sub');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W, H, d, fs, bx, by, bw, bh, raf = 0, dead = false, t0 = performance.now(), tDraw = 0, tJit = 0, burst = 0, tBurst = t0 + 2400;
+  let W, H, d, fs, bx, by, bw, bh, raf = 0, dead = false, visible = true;
+  let t0 = performance.now(), tDraw = 0, tJit = 0, burst = 0, tBurst = t0 + 2400;
   let J = { ax: 0, ay: 0, bx: 0, by: 0, lx: 0, ly: 0 };
-  const F = s => s + 'px "Archivo Black"';
+  const F = s => `400 ${s}px "Kubo", "Archivo Black", sans-serif`;
   const rnd = a => (Math.random() * 2 - 1) * a;
 
   function size() {
@@ -519,22 +646,20 @@ function heroStart() {
     cv.height = H * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
     ctx.font = F(100);
-    fs = 100 * W / ctx.measureText('ADY').width * 0.92;
+    fs = Math.min(100 * W / ctx.measureText('ADY').width * 0.86, H * 0.42);
     ctx.font = F(fs);
     const m = ctx.measureText('ADY');
     bw = m.width;
     bh = m.actualBoundingBoxAscent;
     bx = (W - bw) / 2;
-    by = H / 2 + bh / 2 - 10;
-    if (sub) sub.style.top = (by + Math.max(18, fs * 0.07)) + 'px';
+    by = H * 0.48 + bh / 2;
   }
 
-  function draw(now) {
+  function draw() {
     ctx.clearRect(0, 0, W, H);
     ctx.lineJoin = 'round';
     ctx.lineWidth = Math.max(2.5, fs * 0.008);
 
-    // Cyan & Orange electric edge outlines
     ctx.strokeStyle = '#64DBE8';
     ctx.strokeText('ADY', bx + J.ax - 2, by + J.ay);
     ctx.globalAlpha = 0.95;
@@ -542,15 +667,13 @@ function heroStart() {
     ctx.strokeText('ADY', bx + J.bx + 2, by + J.by);
     ctx.globalAlpha = 1;
 
-    // Chromatic RGB split behind solid black core
     const dx = burst ? 9 + Math.random() * 10 : 4;
     ctx.fillStyle = '#FF6D04';
     ctx.fillText('ADY', bx - dx, by);
     ctx.fillStyle = '#64DBE8';
     ctx.fillText('ADY', bx + dx, by);
 
-    // Pure deep black core so only the cyan & orange edge highlights pop
-    ctx.fillStyle = '#02070B';
+    ctx.fillStyle = '#010407';
     ctx.fillText('ADY', bx + J.lx, by + J.ly);
 
     if (burst) {
@@ -562,9 +685,8 @@ function heroStart() {
   }
 
   function tick(now) {
-    if (dead) return;
+    if (dead || !visible) return;
     raf = requestAnimationFrame(tick);
-    if (motionPaused) return;
     if (now - tDraw < 40) return;
     tDraw = now;
     if (now - tJit > 80) {
@@ -577,37 +699,54 @@ function heroStart() {
       burst = 5;
       tBurst = now + 2400 + Math.random() * 2600;
     }
-    draw(now);
+    draw();
   }
 
-  const onResize = () => { size(); draw(performance.now()); };
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        if (visible && !dead) {
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(tick);
+        }
+      }, { threshold: 0.05 })
+    : null;
+  if (io) io.observe(heroEl);
+
+  const onResize = () => { size(); draw(); };
   window.addEventListener('resize', onResize);
-  heroStop = () => { dead = true; cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); };
+  heroStop = () => {
+    dead = true;
+    cancelAnimationFrame(raf);
+    window.removeEventListener('resize', onResize);
+    if (io) io.disconnect();
+  };
+
   (document.fonts ? document.fonts.load(F(100), 'ADY') : Promise.resolve()).then(() => {
     if (dead) return;
     size();
-    draw(performance.now());
-    raf = requestAnimationFrame(tick);
+    draw();
+    if (visible) raf = requestAnimationFrame(tick);
   });
-  applyMotion();
 }
 
-/* ===== LIGHTBOX (PURE FULL-RESOLUTION ARTWORK VIEW) ===== */
+/* ===== LIGHTBOX ===== */
 let lb = null;
 function openLB(items, k) {
-  closeLB();
+  const trigger = document.activeElement;
+  closeLB(false);
+
   const el = document.createElement('div');
   el.className = 'lb';
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-modal', 'true');
   el.setAttribute('aria-label', 'Image viewer');
-  const opener = document.activeElement;
   el.innerHTML = `
-    <button class="lbx mono" aria-label="Close">ESC ✕</button>
+    <button class="lbx mono" aria-label="Close viewer">ESC ✕</button>
     <img alt="">
-    ${items.length > 1 ? '<button class="lbn p" aria-label="Previous">‹</button><button class="lbn n" aria-label="Next">›</button>' : ''}
+    ${items.length > 1 ? '<button class="lbn p" aria-label="Previous image">‹</button><button class="lbn n" aria-label="Next image">›</button>' : ''}
     <div class="lb-bar mono">
-      <span class="cnt" style="color:var(--sea)"></span>
+      <span class="cnt c-signal"></span>
       <span class="cap lcap"></span>
     </div>`;
 
@@ -615,6 +754,7 @@ function openLB(items, k) {
     el,
     items,
     k,
+    trigger,
     show() {
       const cur = this.items[this.k];
       const img = el.querySelector('img');
@@ -636,18 +776,19 @@ function openLB(items, k) {
     closeLB();
   };
 
-  lb.opener = opener;
+  document.body.classList.add('lb-open');
   document.body.appendChild(el);
   lb.show();
   el.querySelector('.lbx').focus();
 }
 
-function closeLB() {
-  if (lb) {
-    const o = lb.opener;
-    lb.el.remove(); lb = null;
-    if (o && document.contains(o) && o.focus) o.focus();
-  }
+function closeLB(restoreFocus = true) {
+  if (!lb) return;
+  const { el, trigger } = lb;
+  el.remove();
+  lb = null;
+  document.body.classList.remove('lb-open');
+  if (restoreFocus && trigger && typeof trigger.focus === 'function') trigger.focus();
 }
 
 /* ===== ROUTER ===== */
@@ -662,17 +803,21 @@ const routes = {
   contact
 };
 const app = document.getElementById('app');
+let lastCols = getColumnCount();
 
 function render() {
-  closeLB();
+  closeLB(false);
   const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
-  const v = a === 'videography' && b && videos.find(x => x.slug === b);
+  const v = a === 'videography' && b ? videos.find(x => x.slug === b) : null;
   app.innerHTML = (v ? vdetail(v) : (routes[a] || home)()) + footer();
-  const mn = app.querySelector('main'); if (mn) { mn.id = 'main'; mn.tabIndex = -1; }
-  document.title = (v ? v.title : a ? a.toUpperCase() : 'ADY') + ' — ACID TM®';
+  document.title = v ? `${v.title} — ADY` : (a && a !== 'work' ? `${a.toUpperCase()} — ADY` : 'ADY');
 
+  const chEl = document.getElementById('crt-ch');
+  if (chEl) chEl.textContent = v ? `CH-02 // ${v.n}` : (CHANNEL_LABELS[a || ''] || 'CH-01 // HOME');
+
+  const navGroup = ['videography', 'photography', 'design', 'work', ''].includes(a || '') ? 'work' : a;
   document.querySelectorAll('.nav-links a').forEach(link => {
-    link.classList.toggle('active', link.dataset.nav === (a || 'work'));
+    link.classList.toggle('active', link.dataset.nav === navGroup);
   });
 
   if (a === 'work') {
@@ -689,18 +834,18 @@ function render() {
     app.querySelectorAll('#detective-board img').forEach(im => {
       if (!im.complete) im.addEventListener('load', drawBoardStrings, { once: true });
     });
+    if (document.fonts) document.fonts.ready.then(drawBoardStrings);
   }
 
   document.querySelectorAll('video').forEach(el => el.addEventListener('error', () => {
     if (el.dataset.failed) return;
     el.dataset.failed = 1;
     const s = el.getAttribute('src');
-    el.insertAdjacentHTML('afterend', `<p class="mono" style="padding:20px;color:var(--orange)">COULD NOT LOAD <a href="${s}" style="text-decoration:underline">${s}</a>. VERIFY THE video/ FOLDER AT REPO ROOT.</p>`);
+    el.insertAdjacentHTML('afterend', `<p class="mono c-accent" style="padding:24px">COULD NOT LOAD <a href="${s}" style="text-decoration:underline">${s}</a>. VERIFY THE video/ FOLDER AT REPO ROOT.</p>`);
   }));
 }
 
 document.addEventListener('click', e => {
-  // Horizontal VHS Rack controls
   const sh = e.target.closest('[data-shelf]');
   if (sh) {
     const S = SHELVES[sh.dataset.shelf];
@@ -709,7 +854,6 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Photo category filter
   const fb = e.target.closest('[data-filter]');
   if (fb) {
     activeSet = fb.dataset.filter;
@@ -719,7 +863,6 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Photo gallery lightbox
   const lbs = e.target.closest('[data-lb-set]');
   if (lbs) {
     const f = lbs.dataset.lbSet;
@@ -728,44 +871,48 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Design evidence board lightbox
   const lbd = e.target.closest('[data-lb-design]');
   if (lbd) {
     openLB(designs, +lbd.dataset.lbDesign);
     return;
   }
 
-  // Single image lightbox
   const single = e.target.closest('[data-lb-single]');
   if (single) {
     openLB([{ src: single.dataset.lbSingle, alt: single.dataset.lbCap || '' }], 0);
     return;
   }
 
-  // Copy email helper
   const cp = e.target.closest('#copy-email');
   if (cp && navigator.clipboard) {
     navigator.clipboard.writeText(cp.dataset.email).then(() => {
       cp.textContent = 'Copied ✓';
-      setTimeout(() => { cp.textContent = 'Copy'; }, 2000);
+      showToast('SIGNAL LOCKED — EMAIL COPIED TO CLIPBOARD');
+      setTimeout(() => { cp.textContent = 'Copy Address'; }, 2200);
     });
   }
 });
 
 document.addEventListener('keydown', e => {
   if (!lb) return;
-  if (e.key === 'Tab') {
-    const f = [...lb.el.querySelectorAll('button')];
-    const i = f.indexOf(document.activeElement);
-    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
-    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
-  }
-  else if (e.key === 'Escape') closeLB();
+  if (e.key === 'Escape') closeLB();
   else if (e.key === 'ArrowRight') lb.go(1);
   else if (e.key === 'ArrowLeft') lb.go(-1);
 });
 
-document.addEventListener('click', e => { if (e.target.closest('#motion-btn')) { motionPaused = !motionPaused; applyMotion(); return; } if (e.target.closest('.skip')) { e.preventDefault(); const m = document.getElementById('main'); if (m) m.focus(); } });
+let resizeRaf = 0;
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(resizeRaf);
+  resizeRaf = requestAnimationFrame(() => {
+    drawBoardStrings();
+    const cols = getColumnCount();
+    if (cols !== lastCols) {
+      lastCols = cols;
+      const grid = document.getElementById('photo-grid');
+      if (grid) grid.innerHTML = renderPhotosGrid(activeSet);
+    }
+  });
+});
+
 window.addEventListener('hashchange', render);
-window.addEventListener('resize', drawBoardStrings);
 render();

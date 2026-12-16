@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ADY — ACID TM®</title>
-<meta name="description" content="ADY is a filmmaker, photographer and designer based in Delhi. ACID TM®: creativity without permission.">
+<meta name="theme-color" content="#02080C">
+<title>ADY</title>
+<meta name="description" content="ADY is a filmmaker, photographer and designer based in Delhi. Still in the making.">
+<meta property="og:title" content="ADY">
+<meta property="og:description" content="Filmmaker, photographer and designer based in Delhi. Still in the making.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -12,27 +16,38 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="crt-bg" aria-hidden="true"></div>
+
+<!-- Full-Viewport CRT Monitor Housing & Glass Overlay -->
+<div class="crt-glass" aria-hidden="true"></div>
+<div class="crt-tv-frame" aria-hidden="true">
+  <div class="crt-bezel-bottom">
+    <div class="crt-controls mono">
+      <span class="crt-badge">ADY-MONITOR // AV-1</span>
+      <div class="crt-knobs">
+        <span class="crt-tick">GRID-80</span>
+        <span class="crt-tick">V-HOLD</span>
+        <span class="crt-tick" id="crt-ch">CH-01 // HOME</span>
+        <span class="crt-pwr"><i class="crt-led"></i> POWER</span>
+      </div>
+    </div>
+  </div>
+</div>
 
 <nav aria-label="Main">
   <a class="brand" href="#/">
-    <img class="nl" src="logo.svg" alt="">
-    <span>ACID TM®</span>
+    <img class="nl" src="logo.svg" alt="" width="24" height="24">
+    <span>ADY</span>
     <span class="sys-dot" aria-hidden="true"></span>
   </a>
   <div class="nav-links">
     <a href="#/work" data-nav="work">Work</a>
-    <a href="#/videography" data-nav="videography">Film</a>
-    <a href="#/photography" data-nav="photography">Stills</a>
-    <a href="#/design" data-nav="design">Design</a>
     <a href="#/about" data-nav="about">About</a>
     <a href="#/bcd" data-nav="bcd">BCD</a>
     <a href="#/contact" data-nav="contact">Contact</a>
   </div>
 </nav>
 
-<div id="app"></div>
+<main id="app"></main>
 
 <noscript>
   <p class="noscript">This archive requires JavaScript. Find ADY on Instagram: @adywasonaroll</p>
