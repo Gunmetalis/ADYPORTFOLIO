@@ -98,6 +98,17 @@ const sets = [
 
 const SET_LABELS = Object.fromEntries(sets);
 
+const CHANNEL_LABELS = {
+  '': 'CH-01 // HOME',
+  work: 'CH-01 // WORK',
+  videography: 'CH-02 // VIDEO',
+  photography: 'CH-03 // PHOTO',
+  design: 'CH-04 // DESIGN',
+  about: 'CH-05 // ABOUT',
+  bcd: 'CH-06 // BCD',
+  contact: 'CH-07 // COMMS'
+};
+
 /* ===== 3D VECTOR SHAPES (sliced from v827-aew-01, transparent PNG) ===== */
 const VECTOR_3D_CUBE = `<img src="img/shapes/shape-01.png" alt="" width="148" height="148" loading="lazy" decoding="async">`;
 const VECTOR_3D_TOPO = `<img src="img/shapes/shape-05.png" alt="" width="148" height="148" loading="lazy" decoding="async">`;
@@ -147,8 +158,8 @@ function shelfHTML(id) {
   const rows = it.map((x, j) => j === k
     ? `<div class="hcase">
         <div class="hcase-band">
-          <span>VHS // ${x.n} — TAPE LOADED</span>
-          <button class="hcase-close mono" data-shelf="${id}" data-i="-1" aria-label="Close ${esc(x.t)}">CLOSE ✕</button>
+          <span>VHS // ${x.n} — Tape Loaded</span>
+          <button class="hcase-close mono" data-shelf="${id}" data-i="-1" aria-label="Close ${esc(x.t)}">Close ✕</button>
         </div>
         <div class="hcase-body">
           <a class="hcase-art" href="${x.href}">
@@ -170,13 +181,13 @@ function shelfHTML(id) {
     : `<button class="hspine c-${x.c}" data-shelf="${id}" data-i="${j}" aria-label="Open ${esc(x.t)}">
         <span class="sn mono">${x.n}</span>
         <span class="st">${x.t}</span>
-        <span class="act mono">[ OPEN ▶ ]</span>
+        <span class="act mono">Open ▶</span>
       </button>`
   ).join('');
 
   return `
     <div class="hshelf">${rows}</div>
-    <p class="shelf-foot mono">${k >= 0 ? `TAPE ${pad(k + 1)} / ${pad(it.length)} LOADED` : `${pad(it.length)} TAPES ON RACK — SELECT ANY SPINE TO OPEN`}</p>`;
+    <p class="shelf-foot mono">${k >= 0 ? `Tape ${pad(k + 1)} / ${pad(it.length)} loaded` : `${pad(it.length)} tapes on rack — select any spine to open`}</p>`;
 }
 
 /* ===== PAGES ===== */
@@ -184,9 +195,9 @@ function home() {
   SHELVES.home = {
     i: -1,
     items: [
-      { t: 'VIDEOGRAPHY', n: '01', sub: pad(videos.length) + ' REELS · MOTION ARCHIVE', img: videos[0].cover, href: '#/videography', cta: 'Enter Film Archive →', c: 'a' },
-      { t: 'PHOTOGRAPHY', n: '02', sub: pad(photos.length) + ' STILLS · 35MM / DIGITAL', img: photos[0].src, href: '#/photography', cta: 'View Contact Sheet →', c: 'b' },
-      { t: 'DESIGN', n: '03', sub: pad(designs.length) + ' POSTERS · EVIDENCE BOARD', img: designs[0].src, href: '#/design', cta: 'Inspect Board →', c: 'c' }
+      { t: 'Videography', n: '01', sub: pad(videos.length) + ' reels · Motion archive', img: videos[0].cover, href: '#/videography', cta: 'Enter Film Archive →', c: 'a' },
+      { t: 'Photography', n: '02', sub: pad(photos.length) + ' stills · B&W / Colour / Jaipur', img: photos[0].src, href: '#/photography', cta: 'View Contact Sheet →', c: 'b' },
+      { t: 'Design', n: '03', sub: pad(designs.length) + ' posters · Evidence board', img: designs[0].src, href: '#/design', cta: 'Inspect Board →', c: 'c' }
     ]
   };
 
@@ -201,21 +212,21 @@ function home() {
         </div>
       </div>
       <div class="hero-top mono">
-        <span>ARCHIVE // DELHI, IN</span>
-        <span>CH-03 · LIVE ●</span>
+        <span>Archive // Delhi, IN</span>
+        <span>CH-01 · Live ●</span>
       </div>
       <h1 class="sr">ADY</h1>
       <canvas id="adycv" aria-hidden="true"></canvas>
       <div class="hero-z-bottom">
         <div class="hero-prop">
-          <div class="sub">FILMMAKER · PHOTOGRAPHER · DESIGNER</div>
+          <div class="sub">Filmmaker · Photographer · Designer</div>
           <p class="hero-lead">Storytelling, street stills, and visual experiments—still in the making.</p>
         </div>
         <a class="btn accent" href="#/work">Explore Archive ↓</a>
       </div>
     </header>
 
-    <!-- BRUTALIST TERMINAL BENTO GRID -->
+    <!-- BENTO GRID -->
     <section id="work" class="wrap bento-section">
       <div class="bento-grid">
 
@@ -223,7 +234,7 @@ function home() {
         <article class="bento-tile bento-archive">
           <span class="bento-notch mono">SYS // DIRECTORY</span>
           <div>
-            ${lab('01 ARCHIVE DECK', '3 MEDIUMS')}
+            ${lab('01 Archive Deck', '3 mediums')}
             <div id="shelfw-home">${shelfHTML('home')}</div>
           </div>
         </article>
@@ -232,11 +243,11 @@ function home() {
         <article class="bento-tile bento-profile">
           <span class="bento-notch mono">USER // ADY</span>
           <div>
-            ${lab('02 DOSSIER', 'DELHI, IN')}
+            ${lab('02 About', 'Delhi, IN')}
             <div class="bento-profile-split">
               <div>
                 <h2 class="bento-title mb-2">Still in the making.</h2>
-                <p class="cap">I shoot, edit and design my own work—interested in where storytelling meets visual experiments, and making things that don’t have to ask permission.</p>
+                <p class="cap">I make films, stills, and designs to pull ideas out of my head and into the world—personal, experimental, and still figuring itself out.</p>
               </div>
               <a class="bento-rome" href="#/about" aria-label="About ADY">
                 <img src="img/rome.jpg" alt="Poster: Rome wasn’t built in a day, neither will I be. Ady, filmmaker, photographer, designer, in the making." loading="lazy">
@@ -244,7 +255,7 @@ function home() {
             </div>
           </div>
           <div class="bento-actions">
-            <a class="btn" href="#/about">About ADY →</a>
+            <a class="btn" href="#/about">Why I make things →</a>
           </div>
         </article>
 
@@ -252,7 +263,7 @@ function home() {
         <article class="bento-tile bento-featured">
           <span class="bento-notch mono">REEL // ${featuredReel.n}</span>
           <div>
-            ${lab('03 FEATURED TAPE', 'SCREENING')}
+            ${lab('03 Featured Tape', 'Screening')}
             <a class="bento-thumb mb-2" href="#/videography/${featuredReel.slug}">
               <img src="${featuredReel.cover}" alt="Cover frame from ${esc(featuredReel.title)}" loading="lazy">
             </a>
@@ -264,14 +275,14 @@ function home() {
           </div>
         </article>
 
-        <!-- Bento Tile 04: BCD Collective + 3D Wireframe Vector (4 cols) -->
+        <!-- Bento Tile 04: BCD Collective (keeps Kubo accent) -->
         <article class="bento-tile bento-bcd">
           <span class="bento-notch mono">HUB // BCD</span>
           <div class="bento-vector-slot">${VECTOR_3D_CUBE}</div>
           <div>
-            ${lab('04 COLLECTIVE', '~20 CREATIVES')}
+            ${lab('04 Collective', '~20 creatives')}
             <div class="bento-bcd-code mb-1">BCD</div>
-            <p class="mono c-signal mb-1">BUREAU OF CINEMATIC DESIGN</p>
+            <p class="mono c-signal mb-1">Bureau of Cinematic Design</p>
             <p class="cap">Delhi-based hub for filmmakers, photographers, designers and editors. Ideas find people. People make things.</p>
           </div>
           <div>
@@ -279,12 +290,12 @@ function home() {
           </div>
         </article>
 
-        <!-- Bento Tile 05: Recognition Log + 3D Wireframe Vector (4 cols) -->
+        <!-- Bento Tile 05: Recognition Log -->
         <article class="bento-tile bento-log">
           <span class="bento-notch mono">LOG // WINS</span>
           <div class="bento-vector-slot">${VECTOR_3D_TOPO}</div>
           <div>
-            ${lab('05 RECOGNITION', 'SELECTED WINS')}
+            ${lab('05 Recognition', 'Selected wins')}
             <div class="bento-log-list">
               <div class="bento-log-row">
                 <span class="mono c-signal">DRISHYAM // WINNER</span>
@@ -301,11 +312,12 @@ function home() {
           </div>
         </article>
 
-        <!-- Bento Tile 06: Direct Transmission / Contact + Flat Wireframe BG (12 cols) -->
+        <!-- Bento Tile 06: Direct Transmission / Contact -->
         <article class="bento-tile bento-contact">
+          <span class="bento-notch mono">COMMS // 06</span>
           <div class="bento-contact-bg" aria-hidden="true"></div>
           <div>
-            <span class="mono c-accent">// 06 TRANSMISSION</span>
+            <span class="mono c-accent">// 06 Transmission</span>
             <h2 class="bento-title mt-2">Open for films, stills & design collaborations.</h2>
           </div>
           <div class="bento-actions">
@@ -324,7 +336,7 @@ function vlist() {
     items: videos.map((v, i) => ({
       t: v.title,
       n: v.n,
-      sub: v.tag || 'SCREENING REEL',
+      sub: v.tag || 'Screening reel',
       img: v.cover,
       href: '#/videography/' + v.slug,
       cta: 'Watch Tape →',
@@ -347,13 +359,13 @@ function vlist() {
     </a>`).join('');
 
   return `
-    ${pageHeader('01 // MOTION ARCHIVE', 'Film &', 'Reels', pad(videos.length) + ' TAPES CATALOGUED', 'DELHI / INDIA')}
+    ${pageHeader('01 // Motion archive', 'Film &', 'Reels', pad(videos.length) + ' tapes catalogued', 'Delhi / India')}
     <div class="wrap">
-      ${lab('TAPE RACK', 'CLICK A SPINE TO OPEN')}
+      ${lab('Tape rack', 'Click a spine to open')}
       <div id="shelfw-vid">${shelfHTML('vid')}</div>
 
       <div class="mt-8">
-        ${lab('FULL INDEX', 'CENTERED CATALOGUE')}
+        ${lab('Full index', 'All reels')}
         <div class="vgrid">${cards}</div>
       </div>
     </div>`;
@@ -367,7 +379,7 @@ function vdetail(v) {
 
   return `
     <div class="wrap">
-      <a class="back mono" href="#/videography">← BACK TO FILM ARCHIVE</a>
+      <a class="back mono" href="#/videography">← Back to film archive</a>
       <div class="vdetail-meta">
         <span class="mono c-signal">${v.n}</span>
         ${tagOf(v)}
@@ -394,7 +406,7 @@ function getColumnCount() {
 
 function renderPhotosGrid(filter) {
   const list = filter === 'all' ? photos : photos.filter(p => p.set === filter);
-  if (!list.length) return `<p class="mono cap">NO IMAGES IN THIS SET YET.</p>`;
+  if (!list.length) return `<p class="mono cap">No images in this set yet.</p>`;
 
   const colCount = getColumnCount();
   const cols = Array.from({ length: colCount }, () => []);
@@ -406,7 +418,7 @@ function renderPhotosGrid(filter) {
         <img src="${p.src}" alt="${esc(p.alt)}" loading="${i < 6 ? 'eager' : 'lazy'}" decoding="async">
         <div class="shot-cap mono">
           <span>#${pad(i + 1)} · ${label}</span>
-          <span>EXPAND ↗</span>
+          <span>Expand ↗</span>
         </div>
       </button>`);
   });
@@ -417,7 +429,7 @@ function renderPhotosGrid(filter) {
 function plist() {
   const filters = [['all', 'All Frames', photos.length], ...sets.map(([k, t]) => [k, t, photos.filter(p => p.set === k).length])];
   return `
-    ${pageHeader('02 // STILL ARCHIVE', 'Photo', 'Stills', pad(photos.length) + ' UNALTERED FRAMES', 'CLICK ANY FRAME FOR FULLSCREEN')}
+    ${pageHeader('02 // Still archive', 'Photo', 'Stills', pad(photos.length) + ' unaltered frames', 'Click any frame for fullscreen')}
     <div class="wrap">
       <div class="filter-bar" role="tablist" aria-label="Photo series">
         ${filters.map(([k, t, count]) => `
@@ -433,12 +445,12 @@ function plist() {
 
 function dlist() {
   return `
-    ${pageHeader('03 // CASE FILE: GRAPHICS', 'Evidence', 'Board', pad(designs.length) + ' PINNED EXHIBITS', 'CLICK ANY EXHIBIT TO INSPECT FULLSIZE')}
+    ${pageHeader('03 // Case file: graphics', 'Evidence', 'Board', pad(designs.length) + ' pinned exhibits', 'Click any exhibit to inspect fullsize')}
     <div class="wrap">
       <div class="detective-board" id="detective-board">
         <div class="board-top mono">
-          <span>CASE // ADY-DESIGN-01</span>
-          <span>CONNECTIONS: ACTIVE — CLICK PINNED WORK TO ENLARGE</span>
+          <span>Case // ADY-DESIGN-01</span>
+          <span>Connections active — click pinned work to enlarge</span>
         </div>
         <svg class="board-strings" id="board-strings" aria-hidden="true"></svg>
         <div class="board-grid">
@@ -446,11 +458,11 @@ function dlist() {
             <button class="ev-item" data-lb-design="${i}" aria-label="Inspect evidence ${pad(i + 1)}: ${esc(d.alt)}">
               <span class="ev-pin" aria-hidden="true"></span>
               <div class="ev-head mono">
-                <span>EVIDENCE #${pad(i + 1)}</span>
-                <span>[ EXHIBIT ]</span>
+                <span>Exhibit #${pad(i + 1)}</span>
+                <span>Inspect</span>
               </div>
               <img src="${d.src}" alt="${esc(d.alt)}" loading="lazy" decoding="async">
-              <div class="ev-foot mono">
+              <div class="ev-foot">
                 <span>${esc(d.alt.replace(/^Poster:\s*/i, ''))}</span>
                 <span>↗</span>
               </div>
@@ -479,12 +491,12 @@ function drawBoardStrings() {
   });
 
   const links = [
-    [0, 1, '#FF6D04', ''],
-    [0, 2, '#64DBE8', '6 5'],
-    [1, 3, '#FF6D04', ''],
-    [1, 4, '#64DBE8', '6 5'],
-    [2, 3, '#FF6D04', ''],
-    [3, 4, '#FF6D04', '']
+    [0, 1, '#F26B21', ''],
+    [0, 2, '#79C2CB', '6 5'],
+    [1, 3, '#F26B21', ''],
+    [1, 4, '#79C2CB', '6 5'],
+    [2, 3, '#F26B21', ''],
+    [3, 4, '#F26B21', '']
   ].filter(([a, b]) => pts[a] && pts[b]);
 
   svg.innerHTML = links.map(([a, b, color, dash]) => {
@@ -492,28 +504,49 @@ function drawBoardStrings() {
     const mx = (p1.x + p2.x) / 2;
     const my = (p1.y + p2.y) / 2 + 24;
     return `<path d="M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}"
-      fill="none" stroke="${color}" stroke-width="1.6" stroke-opacity="0.72" ${dash ? `stroke-dasharray="${dash}"` : ''} />`;
+      fill="none" stroke="${color}" stroke-width="1.5" stroke-opacity="0.6" ${dash ? `stroke-dasharray="${dash}"` : ''} />`;
   }).join('');
 }
 
 function about() {
   return `
-    ${pageHeader('04 // DOSSIER', 'About', 'ADY', 'FILMMAKER · PHOTOGRAPHER · DESIGNER', 'DELHI, INDIA')}
+    ${pageHeader('04 // About', 'About', 'ADY', 'Filmmaker · Photographer · Designer', 'Delhi, India')}
     <div class="wrap">
       <div class="about-grid">
         <div class="about-body">
-          <p>I make films, photographs and designs. I shoot, edit and design my own work, and I’m still working out what it all adds up to.</p>
-          <p>I’m interested in where storytelling meets visual experiments, and in making things that don’t have to ask permission.</p>
-          <p>Personal, experimental, and still in the making.</p>
+          <span class="about-kicker mono c-accent">Why I make things</span>
+          <h2 class="about-lead">I don’t think ideas are meant to stay trapped inside your head.</h2>
+          <p>I make films, design, and take photographs because an idea only really counts once it leaves your mind and enters the world. Keeping things bottled up just turns them into noise. Putting them out there—even imperfectly—is how you make the world a little better, more creative, and less restricted.</p>
+          <p>On a more personal level, it’s also my escape. I spend a lot of time talking to people, listening, and moving around, and there’s usually too much running through my head at once. Behind a camera or in front of a blank canvas, I finally get to slow down, pull those thoughts out into the open, and turn them into something real I can actually look at.</p>
+          <p>I conceptualise, shoot, design, and edit my own work. Some of it is storytelling, some of it is visual experiment, and most of it is still figuring itself out—still in the making.</p>
+
+          <div class="about-pillars">
+            <div class="pillar">
+              <span class="mono c-signal">01 // Film</span>
+              <p>Putting thoughts in motion and giving ideas a shape that lasts past the moment.</p>
+            </div>
+            <div class="pillar">
+              <span class="mono c-signal">02 // Stills</span>
+              <p>A quieter way to slow down, pay attention, and step outside the noise.</p>
+            </div>
+            <div class="pillar">
+              <span class="mono c-signal">03 // Design</span>
+              <p>Building visual experiments that don’t ask permission to exist.</p>
+            </div>
+          </div>
         </div>
-        <button class="about-poster" data-lb-single="img/rome.jpg" data-lb-cap="Rome wasn’t built in a day, neither will I be — ADY" aria-label="View larger: Rome poster">
-          <img src="img/rome.jpg" alt="Poster: Rome wasn’t built in a day, neither will I be. Ady, filmmaker, photographer, designer, in the making.">
-        </button>
+
+        <figure class="about-aside">
+          <button class="about-poster" data-lb-single="img/rome.jpg" data-lb-cap="Rome wasn’t built in a day, neither will I be — ADY" aria-label="View larger: Rome poster">
+            <img src="img/rome.jpg" alt="Poster: Rome wasn’t built in a day, neither will I be. Ady, filmmaker, photographer, designer, in the making.">
+          </button>
+          <figcaption class="about-cap mono">Poster · Still in the making (click to enlarge)</figcaption>
+        </figure>
       </div>
     </div>
 
-    <section class="wrap pt-2">
-      ${lab('RECOGNITION', 'SELECTED WINS')}
+    <section class="wrap pt-6">
+      ${lab('Recognition', 'Selected wins')}
       <div class="ach">
         <b>DRISHYAM</b>
         <div>Photography competition, JCC College — Winner. <a href="#/photography">Winning photograph: Teekhi Sabzi ↗</a></div>
@@ -527,7 +560,7 @@ function about() {
 
 function bcd() {
   return `
-    ${pageHeader('05 // COLLECTIVE', 'Bureau of', 'Cinematic Design', 'IDEAS FIND PEOPLE. PEOPLE MAKE THINGS.', 'DELHI · ~20 CREATIVES')}
+    ${pageHeader('05 // Collective', 'Bureau of', 'Cinematic Design', 'Ideas find people. People make things.', 'Delhi · ~20 creatives')}
     <div class="wrap">
       <div class="bcd-head">
         <img src="img/bcd-logo.jpg" alt="BCD logo">
@@ -535,7 +568,7 @@ function bcd() {
       </div>
 
       <section class="pb-3">
-        ${lab('MANIFESTO POSTERS', 'BCD PRINT SERIES')}
+        ${lab('Manifesto posters', 'BCD print series')}
         <div class="strip">
           ${bcdPosters.map(p => `
             <button data-lb-single="${p[0]}" data-lb-cap="${esc(p[1])}" aria-label="View larger: ${esc(p[1])}">
@@ -545,7 +578,7 @@ function bcd() {
       </section>
 
       <section class="pt-3">
-        ${lab('COMMUNITY ACTIVITIES', 'COMPETITIONS & COLLABS')}
+        ${lab('Community activities', 'Competitions & collabs')}
         ${competitions.map((c, i) => `
           <h2 class="mono c-signal mb-2">${pad(i + 1)} // ${c.title}</h2>
           <div class="ent">
@@ -555,7 +588,7 @@ function bcd() {
               </button>`).join('')}
           </div>`).join('')}
 
-        <h2 class="mono c-signal mb-1">03 // DOUBLE EXPOSURE COLLABORATION</h2>
+        <h2 class="mono c-signal mb-1">03 // Double exposure collaboration</h2>
         <p class="cap copy-measure">After a group discussion, two members collaborated on a double-exposure photograph, published on BCD’s Instagram.</p>
         <button class="collab-box" data-lb-single="img/double-exposure.jpg" data-lb-cap="BCD Double Exposure Collaboration" aria-label="View larger: Double-exposure photograph">
           <img src="img/double-exposure.jpg" alt="Double-exposure photograph: a silhouette watching fireworks over a city skyline" loading="lazy">
@@ -566,24 +599,24 @@ function bcd() {
 
 function contact() {
   return `
-    ${pageHeader('06 // TRANSMISSION', 'Get In', 'Touch', 'DIRECT CHANNELS', 'DELHI, INDIA')}
+    ${pageHeader('06 // Transmission', 'Get In', 'Touch', 'Direct channels', 'Delhi, India')}
     <div class="wrap">
       <div class="contact-table">
         <div class="crow">
-          <span class="mono c-signal">INSTAGRAM</span>
+          <span class="mono c-signal">Instagram</span>
           <a href="${IG}" target="_blank" rel="noopener" id="ig-link">@adywasonaroll ↗</a>
           <a class="btn accent" href="${IG}" target="_blank" rel="noopener">Message ↗</a>
         </div>
         <div class="crow">
-          <span class="mono c-signal">EMAIL</span>
+          <span class="mono c-signal">Email</span>
           ${EMAIL
             ? `<a href="mailto:${EMAIL}">${EMAIL}</a><button class="btn" id="copy-email" data-email="${esc(EMAIL)}">Copy Address</button>`
-            : `<span class="mono cap">[TO BE ADDED IN APP.JS]</span><span></span>`}
+            : `<span class="mono cap">[To be added in app.js]</span><span></span>`}
         </div>
         <div class="crow">
-          <span class="mono c-signal">COLLECTIVE</span>
+          <span class="mono c-signal">Collective</span>
           <a href="#/bcd">Bureau of Cinematic Design →</a>
-          <span class="mono cap">DELHI</span>
+          <span class="mono cap">Delhi</span>
         </div>
       </div>
     </div>`;
@@ -592,12 +625,12 @@ function contact() {
 const footer = () => `
   <footer class="mono">
     <div class="foot-in">
-      <span class="c-signal">© ADY — STILL IN THE MAKING.</span>
-      <span class="cap">DELHI, INDIA</span>
+      <span class="c-signal">© ADY — Still in the making.</span>
+      <span class="cap">Delhi, India</span>
     </div>
   </footer>`;
 
-/* ===== ADY HERO CANVAS (KUBO DISPLAY + CONTINUOUS CRT MOTION) ===== */
+/* ===== ADY HERO CANVAS (KUBO DISPLAY + GLITCH MOTION) ===== */
 let heroStop = null;
 function heroStart() {
   if (heroStop) { heroStop(); heroStop = null; }
@@ -609,7 +642,7 @@ function heroStart() {
   let W, H, d, fs, bx, by, bw, bh, raf = 0, dead = false, visible = true;
   let t0 = performance.now(), tDraw = 0, tJit = 0, burst = 0, tBurst = t0 + 2400;
   let J = { ax: 0, ay: 0, bx: 0, by: 0, lx: 0, ly: 0 };
-  const F = s => `700 ${s}px "Kubo", "Archivo Black", sans-serif`;
+  const F = s => `400 ${s}px "Kubo", "Archivo Black", sans-serif`;
   const rnd = a => (Math.random() * 2 - 1) * a;
 
   function size() {
@@ -620,7 +653,7 @@ function heroStart() {
     cv.height = H * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
     ctx.font = F(100);
-    fs = 100 * W / ctx.measureText('ADY').width * 0.86;
+    fs = Math.min(100 * W / ctx.measureText('ADY').width * 0.86, H * 0.44);
     ctx.font = F(fs);
     const m = ctx.measureText('ADY');
     bw = m.width;
@@ -647,7 +680,7 @@ function heroStart() {
     ctx.fillStyle = '#64DBE8';
     ctx.fillText('ADY', bx + dx, by);
 
-    ctx.fillStyle = '#010407';
+    ctx.fillStyle = '#090B0D';
     ctx.fillText('ADY', bx + J.lx, by + J.ly);
 
     if (burst) {
@@ -721,7 +754,7 @@ function openLB(items, k) {
     ${items.length > 1 ? '<button class="lbn p" aria-label="Previous image">‹</button><button class="lbn n" aria-label="Next image">›</button>' : ''}
     <div class="lb-bar mono">
       <span class="cnt c-signal"></span>
-      <span class="cap lcap"></span>
+      <span class="lcap"></span>
     </div>`;
 
   lb = {
@@ -734,7 +767,7 @@ function openLB(items, k) {
       const img = el.querySelector('img');
       img.src = cur.src;
       img.alt = cur.alt || '';
-      el.querySelector('.cnt').textContent = this.items.length > 1 ? `${pad(this.k + 1)} / ${pad(this.items.length)}` : 'FULL VIEW';
+      el.querySelector('.cnt').textContent = this.items.length > 1 ? `${pad(this.k + 1)} / ${pad(this.items.length)}` : 'Full view';
       el.querySelector('.lcap').textContent = cur.alt || '';
     },
     go(n) {
@@ -782,9 +815,16 @@ let lastCols = getColumnCount();
 function render() {
   closeLB(false);
   const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
-  const v = a === 'videography' && b && videos.find(x => x.slug === b);
-  app.innerHTML = (v ? vdetail(v) : (routes[a] || home)()) + footer();
+  const v = a === 'videography' && b ? videos.find(x => x.slug === b) : null;
+  const pageFn = v ? () => vdetail(v) : (routes[a] || home);
+  const pageKey = v ? 'video-detail' : (routes[a] ? (a || 'home') : 'home');
+
+  document.body.dataset.page = pageKey;
+  app.innerHTML = pageFn() + footer();
   document.title = v ? `${v.title} — ADY` : (a && a !== 'work' ? `${a.toUpperCase()} — ADY` : 'ADY');
+
+  const chEl = document.getElementById('crt-ch');
+  if (chEl) chEl.textContent = v ? `CH-02 // ${v.n}` : (CHANNEL_LABELS[a || ''] || 'CH-01 // HOME');
 
   const navGroup = ['videography', 'photography', 'design', 'work', ''].includes(a || '') ? 'work' : a;
   document.querySelectorAll('.nav-links a').forEach(link => {
@@ -812,7 +852,7 @@ function render() {
     if (el.dataset.failed) return;
     el.dataset.failed = 1;
     const s = el.getAttribute('src');
-    el.insertAdjacentHTML('afterend', `<p class="mono c-accent" style="padding:24px">COULD NOT LOAD <a href="${s}" style="text-decoration:underline">${s}</a>. VERIFY THE video/ FOLDER AT REPO ROOT.</p>`);
+    el.insertAdjacentHTML('afterend', `<p class="mono c-accent" style="padding:24px">Could not load <a href="${s}" style="text-decoration:underline">${s}</a>. Verify the video/ folder at repo root.</p>`);
   }));
 }
 
@@ -858,7 +898,7 @@ document.addEventListener('click', e => {
   if (cp && navigator.clipboard) {
     navigator.clipboard.writeText(cp.dataset.email).then(() => {
       cp.textContent = 'Copied ✓';
-      showToast('SIGNAL LOCKED — EMAIL COPIED TO CLIPBOARD');
+      showToast('Email copied to clipboard');
       setTimeout(() => { cp.textContent = 'Copy Address'; }, 2200);
     });
   }
