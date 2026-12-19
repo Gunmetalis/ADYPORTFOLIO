@@ -1,11 +1,10 @@
-/* ===== CUSTOM DISPLAY FONT HOOK (CLAUDE: UPDATE FILENAME TO MATCH UPLOADED KUBO FILE) ===== */
+/* ===== CUSTOM DISPLAY FONT: KUBO (SIL OFL, files in /fonts) ===== */
 @font-face {
   font-family: 'Kubo';
   src:
-    url('fonts/Kubo.woff2') format('woff2'),
-    url('fonts/Kubo.otf') format('opentype'),
-    url('fonts/Kubo.ttf') format('truetype');
-  font-weight: 400;
+    url('fonts/kubo.woff2') format('woff2'),
+    url('fonts/kubo.otf') format('opentype');
+  font-weight: 400 900;
   font-style: normal;
   font-display: swap;
 }
@@ -337,7 +336,7 @@ nav {
   gap: var(--s-1);
   min-height: 48px;
   padding-right: var(--s-2);
-  font: 400 var(--step-1) var(--display);
+  font: 700 var(--step-1) var(--display);
   letter-spacing: 0.08em;
   color: var(--signal);
   text-shadow: 0 0 8px rgba(100, 219, 232, 0.45);
@@ -520,7 +519,6 @@ nav {
   border-bottom: 1px solid var(--line-strong);
   font-size: 11px;
   color: var(--signal);
-  z-index: 2;
 }
 
 .bento-archive { grid-column: span 7; }
@@ -534,7 +532,6 @@ nav {
   align-items: center;
   flex-wrap: wrap;
   border-top: 2px solid var(--accent-10);
-  padding-top: calc(var(--s-4) + var(--s-1));
 }
 
 /* Vector Graphics Integration inside Empty Bento Corners */
@@ -574,7 +571,7 @@ nav {
 }
 
 .bento-title {
-  font: 400 var(--step-2)/1.05 var(--display);
+  font: 700 var(--step-2)/1.05 var(--display);
   text-transform: uppercase;
   letter-spacing: 0.02em;
   color: var(--txt-primary);
@@ -620,7 +617,7 @@ nav {
 }
 
 .bento-bcd-code {
-  font: 400 var(--step-4)/0.9 var(--display);
+  font: 700 var(--step-4)/0.9 var(--display);
   color: var(--signal);
   letter-spacing: 0.02em;
 }
@@ -691,7 +688,7 @@ section {
 }
 
 .display-title {
-  font: 400 var(--step-4)/0.95 var(--display);
+  font: 700 var(--step-4)/0.95 var(--display);
   text-transform: uppercase;
   letter-spacing: 0.01em;
   color: var(--txt-primary);
@@ -766,8 +763,7 @@ section {
   align-items: center;
   gap: var(--s-1);
   min-height: 48px;
-  padding-top: var(--s-12);
-  margin-bottom: var(--s-2);
+  margin: var(--s-12) 0 var(--s-2);
   color: var(--signal);
   transition: color var(--t-fast) var(--ease-snap), transform var(--t-fast) var(--ease-snap);
 }
@@ -836,7 +832,7 @@ section {
 }
 
 .hspine .st {
-  font: 400 var(--step-1)/1.1 var(--display);
+  font: 700 var(--step-1)/1.1 var(--display);
   text-transform: uppercase;
 }
 
@@ -916,7 +912,7 @@ section {
 }
 
 .hcase-info h3 {
-  font: 400 var(--step-2)/1.05 var(--display);
+  font: 700 var(--step-2)/1.05 var(--display);
   text-transform: uppercase;
   margin: 4px 0;
 }
@@ -1006,7 +1002,7 @@ section {
 }
 
 .vcard h2 {
-  font: 400 var(--step-2)/1.05 var(--display);
+  font: 700 var(--step-2)/1.05 var(--display);
   text-transform: uppercase;
 }
 
@@ -1270,32 +1266,6 @@ section {
 
 .about-poster:hover {
   transform: translate(-3px, -3px);
-}
-
-.dual {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s-4);
-}
-
-.study-card {
-  background: var(--surface-30);
-  border: 1px solid var(--line);
-  padding: var(--s-2);
-  text-align: left;
-  cursor: zoom-in;
-  transition: transform var(--t-fast) var(--ease-snap), border-color var(--t-fast) var(--ease-snap);
-}
-
-.study-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent-10);
-}
-
-.study-card img {
-  width: 100%;
-  image-rendering: pixelated;
-  margin-bottom: var(--s-2);
 }
 
 .ach {
@@ -1564,7 +1534,7 @@ footer {
     border-radius: 14px;
   }
 
-  .crt-tick:not(#crt-ch) {
+  .crt-tick {
     display: none;
   }
 
@@ -1576,8 +1546,7 @@ footer {
   }
 
   .bento-profile-split,
-  .about-grid,
-  .dual {
+  .about-grid {
     grid-template-columns: 1fr;
   }
 

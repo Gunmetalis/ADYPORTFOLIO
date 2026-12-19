@@ -2,7 +2,7 @@
 
 /* ===== DATA ===== */
 const IG = 'https://www.instagram.com/adywasonaroll/';
-const EMAIL = 'adhvikaggarwalgno@gmail.com'; // put your email here, e.g. 'you@example.com'
+const EMAIL = ''; // put your email here, e.g. 'you@example.com'
 const CREDIT = 'CONCEPTUALISED · SHOT · DESIGNED · EDITED BY ADY';
 
 const videos = [
@@ -21,6 +21,9 @@ const photos = [
   { src: 'img/photo-6.jpg', set: 'bw', alt: 'Black and white portrait with half the face in shadow beside a lattice window' },
   { src: 'img/photo-9.jpg', set: 'bw', alt: 'Black and white close-up of a stray dog asleep on a jute sack' },
   { src: 'img/photo-17.jpg', set: 'bw', alt: 'Black and white view of a bamboo ladder and leaning panel seen through a window' },
+  { src: 'img/photo-32.jpg', set: 'bw', alt: 'Black and white still life of a clay pot on a granite floor beside a paper flower on black cloth' },
+  { src: 'img/photo-34.jpg', set: 'bw', alt: 'Black and white portrait of a white ox with long horns in a dark shed' },
+  { src: 'img/photo-39.jpg', set: 'bw', alt: 'Black and white full moon centred against a black sky' },
   { src: 'img/photo-4.jpg', set: 'color', alt: 'Flames and sparks rising from a metal fire bowl' },
   { src: 'img/photo-5.jpg', set: 'color', alt: 'A street sweeper in a green shirt sweeping fallen leaves' },
   { src: 'img/photo-7.jpg', set: 'color', alt: 'Ornate black street lamps glowing amber against an orange sunset sky beside a white tent peak' },
@@ -39,6 +42,18 @@ const photos = [
   { src: 'img/photo-22.jpg', set: 'color', alt: 'An auto rickshaw on a tree-lined road in golden morning haze' },
   { src: 'img/photo-23.jpg', set: 'color', alt: 'A metro platform at sunrise with curved roof ribs and tracks running into the haze' },
   { src: 'img/photo-24.jpg', set: 'color', alt: 'Portrait with glasses and a festival participant badge in front of a red staircase' },
+  { src: 'img/photo-25.jpg', set: 'color', alt: 'An open Sanskrit prayer book beside plates of offerings and an orange-clad figure at a ritual' },
+  { src: 'img/photo-26.jpg', set: 'color', alt: 'The tail fin of an aircraft on the tarmac with a hazy sun overhead' },
+  { src: 'img/photo-27.jpg', set: 'color', alt: 'Heavy blue-grey dusk clouds above a rooftop, a pole and a sagging wire' },
+  { src: 'img/photo-28.jpg', set: 'color', alt: 'A single glowing red-orange cloud rising against a deep blue sky' },
+  { src: 'img/photo-29.jpg', set: 'color', alt: 'A grainy sunlit cloud with a bird of prey in silhouette against blue dusk' },
+  { src: 'img/photo-30.jpg', set: 'color', alt: 'Grainy amber dusk sky with a bird gliding above rooftop water tanks' },
+  { src: 'img/photo-31.jpg', set: 'color', alt: 'View over an auto rickshaw driver’s shoulder, in a patterned cap, on a flyover in warm light' },
+  { src: 'img/photo-33.jpg', set: 'color', alt: 'Golden sunlight streaming through a tree canopy onto a street with students and an e-rickshaw' },
+  { src: 'img/photo-35.jpg', set: 'color', alt: 'Dusk sky of deep blue and amber clouds above silhouetted rooftops' },
+  { src: 'img/photo-36.jpg', set: 'color', alt: 'Two clouds lit orange and yellow against a saturated blue sky' },
+  { src: 'img/photo-37.jpg', set: 'color', alt: 'A blurred metro train sliding past a platform under skylights flooded with light' },
+  { src: 'img/photo-38.jpg', set: 'color', alt: 'Golden evening light on the doors of a metro train at a platform' },
   { src: 'img/jaipur-1.jpg', set: 'jaipur', alt: 'A red-lit gateway at night beside a traffic light' },
   { src: 'img/jaipur-2.jpg', set: 'jaipur', alt: 'Sunlight through a carved stone lattice window above a busy street' },
   { src: 'img/jaipur-3.jpg', set: 'jaipur', alt: 'Painted wooden doors in an arched frame behind a green bench' },
@@ -83,35 +98,9 @@ const sets = [
 
 const SET_LABELS = Object.fromEntries(sets);
 
-const CHANNEL_LABELS = {
-  '': 'CH-01 // HOME',
-  work: 'CH-01 // WORK',
-  videography: 'CH-02 // VIDEO',
-  photography: 'CH-03 // PHOTO',
-  design: 'CH-04 // DESIGN',
-  about: 'CH-05 // ABOUT',
-  bcd: 'CH-06 // BCD',
-  contact: 'CH-07 // COMMS'
-};
-
-/* ===== INLINE 3D WIREFRAME VECTORS (FALLBACKS + CLAUDE ASSET HOOKS) ===== */
-const VECTOR_3D_CUBE = `
-  <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
-    <polygon points="60,12 104,36 104,84 60,108 16,84 16,36" stroke="#64DBE8" stroke-width="1.4"/>
-    <polyline points="16,36 60,60 104,36" stroke="#64DBE8" stroke-width="1.4"/>
-    <line x1="60" y1="60" x2="60" y2="108" stroke="#64DBE8" stroke-width="1.4"/>
-    <polygon points="60,28 88,44 88,76 60,92 32,76 32,44" stroke="#FF6D04" stroke-width="1" stroke-dasharray="3 3"/>
-  </svg>`;
-
-const VECTOR_3D_TOPO = `
-  <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
-    <ellipse cx="60" cy="68" rx="48" ry="22" stroke="#64DBE8" stroke-width="1.2"/>
-    <ellipse cx="60" cy="60" rx="40" ry="18" stroke="#FF6D04" stroke-width="1.2"/>
-    <ellipse cx="60" cy="52" rx="30" ry="13" stroke="#64DBE8" stroke-width="1.2"/>
-    <ellipse cx="60" cy="44" rx="18" ry="8" stroke="#FF6D04" stroke-width="1.2"/>
-    <line x1="12" y1="68" x2="108" y2="68" stroke="#64DBE8" stroke-width="0.8" stroke-dasharray="2 4"/>
-    <line x1="60" y1="24" x2="60" y2="96" stroke="#64DBE8" stroke-width="0.8" stroke-dasharray="2 4"/>
-  </svg>`;
+/* ===== 3D VECTOR SHAPES (sliced from v827-aew-01, transparent PNG) ===== */
+const VECTOR_3D_CUBE = `<img src="img/shapes/shape-01.png" alt="" width="148" height="148" loading="lazy" decoding="async">`;
+const VECTOR_3D_TOPO = `<img src="img/shapes/shape-05.png" alt="" width="148" height="148" loading="lazy" decoding="async">`;
 
 /* ===== HELPERS & SHARED UI ===== */
 const pad = n => String(n).padStart(2, '0');
@@ -213,7 +202,7 @@ function home() {
       </div>
       <div class="hero-top mono">
         <span>ARCHIVE // DELHI, IN</span>
-        <span>CH-01 · LIVE ●</span>
+        <span>CH-03 · LIVE ●</span>
       </div>
       <h1 class="sr">ADY</h1>
       <canvas id="adycv" aria-hidden="true"></canvas>
@@ -314,7 +303,6 @@ function home() {
 
         <!-- Bento Tile 06: Direct Transmission / Contact + Flat Wireframe BG (12 cols) -->
         <article class="bento-tile bento-contact">
-          <span class="bento-notch mono">COMMS // 06</span>
           <div class="bento-contact-bg" aria-hidden="true"></div>
           <div>
             <span class="mono c-accent">// 06 TRANSMISSION</span>
@@ -524,20 +512,6 @@ function about() {
       </div>
     </div>
 
-    <section class="wrap pt-3">
-      ${lab('PIXEL STUDIES', 'DITHERED EXPERIMENTS')}
-      <div class="dual">
-        <button class="study-card" data-lb-single="img/pixel-a.png" data-lb-cap="STUDY 01 · THE LADDER" aria-label="View larger: dithered ladder, pixel study 01">
-          <img src="img/pixel-a.png" alt="Pixel study 01: the ladder photograph dithered into turquoise pixels on dark blue" loading="lazy">
-          <span class="mono c-signal">STUDY 01 · THE LADDER</span>
-        </button>
-        <button class="study-card" data-lb-single="img/pixel-alley.png" data-lb-cap="STUDY 02 · THE ALLEY" aria-label="View larger: dithered alley, pixel study 02">
-          <img src="img/pixel-alley.png" alt="Pixel study 02: the alley photograph dithered into turquoise pixels on dark blue" loading="lazy">
-          <span class="mono c-signal">STUDY 02 · THE ALLEY</span>
-        </button>
-      </div>
-    </section>
-
     <section class="wrap pt-2">
       ${lab('RECOGNITION', 'SELECTED WINS')}
       <div class="ach">
@@ -635,7 +609,7 @@ function heroStart() {
   let W, H, d, fs, bx, by, bw, bh, raf = 0, dead = false, visible = true;
   let t0 = performance.now(), tDraw = 0, tJit = 0, burst = 0, tBurst = t0 + 2400;
   let J = { ax: 0, ay: 0, bx: 0, by: 0, lx: 0, ly: 0 };
-  const F = s => `400 ${s}px "Kubo", "Archivo Black", sans-serif`;
+  const F = s => `700 ${s}px "Kubo", "Archivo Black", sans-serif`;
   const rnd = a => (Math.random() * 2 - 1) * a;
 
   function size() {
@@ -646,7 +620,7 @@ function heroStart() {
     cv.height = H * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
     ctx.font = F(100);
-    fs = Math.min(100 * W / ctx.measureText('ADY').width * 0.86, H * 0.42);
+    fs = 100 * W / ctx.measureText('ADY').width * 0.86;
     ctx.font = F(fs);
     const m = ctx.measureText('ADY');
     bw = m.width;
@@ -808,12 +782,9 @@ let lastCols = getColumnCount();
 function render() {
   closeLB(false);
   const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
-  const v = a === 'videography' && b ? videos.find(x => x.slug === b) : null;
+  const v = a === 'videography' && b && videos.find(x => x.slug === b);
   app.innerHTML = (v ? vdetail(v) : (routes[a] || home)()) + footer();
   document.title = v ? `${v.title} — ADY` : (a && a !== 'work' ? `${a.toUpperCase()} — ADY` : 'ADY');
-
-  const chEl = document.getElementById('crt-ch');
-  if (chEl) chEl.textContent = v ? `CH-02 // ${v.n}` : (CHANNEL_LABELS[a || ''] || 'CH-01 // HOME');
 
   const navGroup = ['videography', 'photography', 'design', 'work', ''].includes(a || '') ? 'work' : a;
   document.querySelectorAll('.nav-links a').forEach(link => {
