@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-fx="full">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090B0D">
+<meta name="theme-color" content="#07090B" id="meta-theme">
 <title>ADY</title>
 <meta name="description" content="ADY is a filmmaker, photographer and designer based in Delhi. Still in the making.">
 <meta property="og:title" content="ADY">
@@ -11,45 +11,56 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Subtle CRT Monitor Housing & Glass Overlay -->
-<div class="crt-glass" aria-hidden="true"></div>
-<div class="crt-tv-frame" aria-hidden="true">
-  <div class="crt-bezel-bottom">
-    <div class="crt-controls mono">
-      <span class="crt-badge">ADY-MONITOR // AV-1</span>
-      <div class="crt-knobs">
-        <span class="crt-tick">V-HOLD</span>
-        <span class="crt-tick" id="crt-ch">CH-01 // HOME</span>
-        <span class="crt-pwr"><i class="crt-led"></i> POWER</span>
-      </div>
-    </div>
+<!-- Integrated CRT Glass / Tactile Paper Overlay -->
+<div class="crt-glass" aria-hidden="true">
+  <div class="crt-grille"></div>
+  <div class="crt-sweep"></div>
+</div>
+<div class="paper-grain" aria-hidden="true"></div>
+
+<!-- Physical Bezel Housing -->
+<div class="crt-housing" aria-hidden="true">
+  <div class="crt-tube-edge"></div>
+</div>
+
+<!-- Hardware Control Bar (Bottom Bezel) -->
+<div class="crt-bezel-bar" role="region" aria-label="Display controls">
+  <div class="crt-bar-left mono">
+    <span class="crt-brand-plate">ADY // AV-1</span>
+    <span class="crt-readout" id="crt-ch">CH-01</span>
+  </div>
+  <div class="crt-bar-right mono">
+    <button type="button" class="crt-ctrl-btn" id="fx-toggle" title="Toggle CRT overlay intensity">FX: FULL</button>
+    <button type="button" class="crt-ctrl-btn" id="theme-toggle" title="Switch between CRT and Paper">CRT</button>
+    <span class="crt-pwr"><i class="crt-led" aria-hidden="true"></i></span>
   </div>
 </div>
 
-<nav aria-label="Main">
+<!-- Sticky Top Bar -->
+<header class="site-nav">
   <a class="brand" href="#/">
-    <img class="nl" src="logo.svg" alt="" width="24" height="24">
+    <img class="brand-logo" src="logo.svg" alt="" width="24" height="24">
     <span>ADY</span>
-    <span class="sys-dot" aria-hidden="true"></span>
+    <span class="brand-dot" aria-hidden="true"></span>
   </a>
-  <div class="nav-links">
+  <nav class="nav-links" aria-label="Main">
     <a href="#/work" data-nav="work">Work</a>
     <a href="#/about" data-nav="about">About</a>
-    <a href="#/bcd" data-nav="bcd">BCD</a>
+    <a href="#/resume" data-nav="resume">Resume</a>
     <a href="#/contact" data-nav="contact">Contact</a>
-  </div>
-</nav>
+  </nav>
+</header>
 
-<main id="app"></main>
+<main id="app" tabindex="-1"></main>
 
 <noscript>
-  <p class="noscript">This archive requires JavaScript. Find ADY on Instagram: @adywasonaroll</p>
+  <p class="noscript">Enable JavaScript to view this site. Instagram: @adywasonaroll</p>
 </noscript>
 
 <script src="app.js"></script>
