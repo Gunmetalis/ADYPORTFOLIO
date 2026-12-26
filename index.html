@@ -3,21 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07090B" id="meta-theme">
+<meta name="theme-color" content="#180306" id="meta-theme">
 <title>ADY</title>
-<meta name="description" content="ADY is a filmmaker, photographer and designer based in Delhi. Still in the making.">
+<meta name="description" content="ADY — filmmaker, photographer and designer based in Delhi. Ideas shouldn’t be trapped in our heads.">
 <meta property="og:title" content="ADY">
-<meta property="og:description" content="Filmmaker, photographer and designer based in Delhi. Still in the making.">
+<meta property="og:description" content="Filmmaker, photographer and designer based in Delhi. Ideas shouldn’t be trapped in our heads.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="img/og-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ADY">
+<meta name="twitter:description" content="Filmmaker, photographer and designer based in Delhi. Ideas shouldn’t be trapped in our heads.">
+<meta name="twitter:image" content="img/og-preview.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Integrated CRT Glass / Tactile Paper Overlay -->
+<!-- Inline SVG Duotone Gradient Map: Oxblood shadows -> Aqua Splash highlights -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="duotone-ox-aqua" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        0.2126 0.7152 0.0722 0 0
+        0.2126 0.7152 0.0722 0 0
+        0.2126 0.7152 0.0722 0 0
+        0      0      0      1 0" />
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.16 0.48 0.10 0.76" />
+        <feFuncG type="table" tableValues="0.02 0.07 0.85 0.99" />
+        <feFuncB type="table" tableValues="0.04 0.12 0.80 0.96" />
+      </feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
+
+<!-- Integrated CRT Glass + Subtle Scanlines / Tactile Paper Overlay -->
 <div class="crt-glass" aria-hidden="true">
   <div class="crt-grille"></div>
   <div class="crt-sweep"></div>
@@ -29,32 +52,33 @@
   <div class="crt-tube-edge"></div>
 </div>
 
-<!-- Hardware Control Bar (Bottom Bezel) -->
+<!-- Bottom Bezel Control Bar -->
 <div class="crt-bezel-bar" role="region" aria-label="Display controls">
   <div class="crt-bar-left mono">
-    <span class="crt-brand-plate">ADY // AV-1</span>
+    <span class="crt-brand-plate">ADY // AV-01</span>
     <span class="crt-readout" id="crt-ch">CH-01</span>
   </div>
   <div class="crt-bar-right mono">
     <button type="button" class="crt-ctrl-btn" id="fx-toggle" title="Toggle CRT overlay intensity">FX: FULL</button>
     <button type="button" class="crt-ctrl-btn" id="theme-toggle" title="Switch between CRT and Paper">CRT</button>
-    <span class="crt-pwr"><i class="crt-led" aria-hidden="true"></i></span>
+    <span class="crt-pwr" title="Signal active"><i class="crt-led" aria-hidden="true"></i></span>
   </div>
 </div>
 
-<!-- Sticky Top Bar -->
+<!-- Minimal Top Navigation: Logo-only left + Centered links -->
 <header class="site-nav">
-  <a class="brand" href="#/">
-    <img class="brand-logo" src="logo.svg" alt="" width="24" height="24">
-    <span>ADY</span>
-    <span class="brand-dot" aria-hidden="true"></span>
+  <a class="brand" href="#/" aria-label="ADY Home">
+    <span class="brand-mark-wrap" id="brand-mark-wrap">
+      <img class="brand-logo" src="logo.svg" alt="" width="24" height="24" id="brand-logo-img">
+    </span>
   </a>
   <nav class="nav-links" aria-label="Main">
-    <a href="#/work" data-nav="work">Work</a>
+    <a href="#/" data-nav="home">Work</a>
     <a href="#/about" data-nav="about">About</a>
-    <a href="#/resume" data-nav="resume">Resume</a>
+    <a href="#/bcd" data-nav="bcd">BCD</a>
     <a href="#/contact" data-nav="contact">Contact</a>
   </nav>
+  <span class="nav-spacer" aria-hidden="true"></span>
 </header>
 
 <main id="app" tabindex="-1"></main>
