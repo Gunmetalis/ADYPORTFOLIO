@@ -25,6 +25,9 @@ const photos = [
   { src: 'img/photo-32.jpg', set: 'bw', alt: 'POTTERY IS A DEAD ART' },
   { src: 'img/photo-34.jpg', set: 'bw', alt: 'CONTRAST IS HIGH SO ARE THE FEELINGS' },
   { src: 'img/photo-39.jpg', set: 'bw', alt: 'MOONED UP' },
+  { src: 'img/photo-41.jpg', set: 'bw', alt: '' },
+  { src: 'img/photo-45.jpg', set: 'bw', alt: '' },
+  { src: 'img/photo-46.jpg', set: 'bw', alt: '' },
   { src: 'img/photo-4.jpg', set: 'color', alt: 'HAVAN OR HAVEN' },
   { src: 'img/photo-5.jpg', set: 'color', alt: 'THE MORNING SWEEP' },
   { src: 'img/photo-7.jpg', set: 'color', alt: '' },
@@ -55,6 +58,10 @@ const photos = [
   { src: 'img/photo-36.jpg', set: 'color', alt: '' },
   { src: 'img/photo-37.jpg', set: 'color', alt: 'CATCH THAT TRAIN' },
   { src: 'img/photo-38.jpg', set: 'color', alt: 'ONE MORE SEAT BEFORE HELL' },
+  { src: 'img/photo-40.jpg', set: 'color', alt: '' },
+  { src: 'img/photo-42.jpg', set: 'color', alt: '' },
+  { src: 'img/photo-43.jpg', set: 'color', alt: '' },
+  { src: 'img/photo-44.jpg', set: 'color', alt: '' },
   { src: 'img/jaipur-1.jpg', set: 'jaipur', alt: 'RED' },
   { src: 'img/jaipur-2.jpg', set: 'jaipur', alt: 'LIGHT THAT BREAKS THE STRUCTURE' },
   { src: 'img/jaipur-3.jpg', set: 'jaipur', alt: 'DOORS ON DOORS' },
@@ -77,6 +84,10 @@ const designs = [
   { src: 'img/design-3.jpg', alt: 'Poster: everything is art and everyone is an artist' },
   { src: 'img/design-4.jpg', alt: 'Poster: generic retro BlackBerry design' },
   { src: 'img/design-5.jpg', alt: 'Poster: generic retro Nokia design' },
+  { src: 'img/design-6.jpg', alt: 'Poster: I was created to create' },
+  { src: 'img/design-7.jpg', alt: 'Poster: The less you care, the more you live' },
+  { src: 'img/design-8.jpg', alt: 'Poster: The more you create, the more you live' },
+  { src: 'img/design-9.jpg', alt: 'Poster: North Pole da cheeta' },
 ];
 
 const bcdPosters = [
@@ -785,7 +796,11 @@ function drawBoardStrings() {
     [1, 3, 'var(--aqua)', ''],
     [1, 4, 'var(--muted)', '5 5'],
     [2, 3, 'var(--ox-hot)', ''],
-    [3, 4, 'var(--aqua)', '']
+    [3, 4, 'var(--aqua)', ''],
+    [4, 5, 'var(--ox-hot)', '5 5'],
+    [5, 6, 'var(--aqua)', ''],
+    [6, 7, 'var(--muted)', '5 5'],
+    [7, 8, 'var(--ox-hot)', '']
   ].filter(([a, b]) => pts[a] && pts[b]);
 
   svg.innerHTML = links.map(([a, b, color, dash]) => {
