@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-fx="full">
+<html lang="en" data-fx="full">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#180306" id="meta-theme">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#002626">
 <title>ADY</title>
 <meta name="description" content="ADY — filmmaker, photographer and designer based in Delhi. Ideas shouldn’t be trapped in our heads.">
 <meta property="og:title" content="ADY">
@@ -22,30 +23,28 @@
 </head>
 <body>
 
-<!-- Inline SVG Duotone Gradient Map: Oxblood shadows -> Aqua Splash highlights -->
+<!-- Inline SVG Duotone Gradient Map: Evergreen shadows -> Dark Teal -> Yellow Green highlights -->
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
   <defs>
-    <filter id="duotone-ox-aqua" color-interpolation-filters="sRGB">
+    <filter id="duotone-eg-lime" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="
         0.2126 0.7152 0.0722 0 0
         0.2126 0.7152 0.0722 0 0
         0.2126 0.7152 0.0722 0 0
         0      0      0      1 0" />
       <feComponentTransfer>
-        <feFuncR type="table" tableValues="0.16 0.48 0.10 0.76" />
-        <feFuncG type="table" tableValues="0.02 0.07 0.85 0.99" />
-        <feFuncB type="table" tableValues="0.04 0.12 0.80 0.96" />
+        <feFuncR type="table" tableValues="0.00 0.05 0.58 0.84" />
+        <feFuncG type="table" tableValues="0.15 0.28 0.78 0.92" />
+        <feFuncB type="table" tableValues="0.15 0.29 0.14 0.72" />
       </feComponentTransfer>
     </filter>
   </defs>
 </svg>
 
-<!-- Integrated CRT Glass + Subtle Scanlines / Tactile Paper Overlay -->
+<!-- Integrated CRT Glass + Scanlines (no looping sweep line, no paper grain) -->
 <div class="crt-glass" aria-hidden="true">
   <div class="crt-grille"></div>
-  <div class="crt-sweep"></div>
 </div>
-<div class="paper-grain" aria-hidden="true"></div>
 
 <!-- Physical Bezel Housing -->
 <div class="crt-housing" aria-hidden="true">
@@ -59,9 +58,8 @@
     <span class="crt-readout" id="crt-ch">CH-01</span>
   </div>
   <div class="crt-bar-right mono">
-    <button type="button" class="crt-ctrl-btn" id="fx-toggle" title="Toggle CRT overlay intensity">FX: FULL</button>
-    <button type="button" class="crt-ctrl-btn" id="theme-toggle" title="Switch between CRT and Paper">CRT</button>
-    <span class="crt-pwr" title="Signal active"><i class="crt-led" aria-hidden="true"></i></span>
+    <button type="button" class="crt-ctrl-btn" id="fx-toggle" title="Toggle CRT overlay intensity" aria-label="Toggle CRT overlay intensity">FX: FULL</button>
+    <span class="crt-pwr" aria-hidden="true"><i class="crt-led"></i></span>
   </div>
 </div>
 
@@ -87,6 +85,6 @@
   <p class="noscript">Enable JavaScript to view this site. Instagram: @adywasonaroll</p>
 </noscript>
 
-<script src="app.js"></script>
+<script src="app.js" defer></script>
 </body>
 </html>
